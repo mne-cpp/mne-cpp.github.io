@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-development/automation-architecture" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design proposal, not yet implemented. It replaces MNE Analyze Studio as the way"><meta data-rh="true" property="og:description" content="Design proposal, not yet implemented. It replaces MNE Analyze Studio as the way"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.5b76b575.css">
+<script src="/dev/assets/js/runtime~main.403b8eee.js" defer="defer"></script>
+<script src="/dev/assets/js/main.cd701e6f.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/dev/"><div class="navbar__logo"><img src="/dev/img/logo.svg" alt="MNE-CPP Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/dev/img/logo-dark.svg" alt="MNE-CPP Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate"></b></a><a class="navbar__item navbar__link" href="/dev/docs/overview/">Documentation</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/dev/docs/development/automation-architecture/">Development</a><a class="navbar__item navbar__link" href="/dev/docs/api/">API</a><a class="navbar__item navbar__link" href="/dev/docs/examples/">Examples</a><a class="navbar__item navbar__link" href="/dev/docs/performance/">Performance</a><a class="navbar__item navbar__link" href="/dev/download/">Download</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link navbar-version-dropdown">dev (latest)</a><ul class="dropdown__menu"><li><a href="https://mne-cpp.github.io/" target="_blank" rel="noopener noreferrer" class="dropdown__link">v2.4.0 (Stable)<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li><a href="https://mne-cpp.github.io/dev/" target="_blank" rel="noopener noreferrer" class="dropdown__link">dev (Latest Development)<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><a href="https://github.com/mne-tools/mne-cpp" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link header-github-link" aria-label="GitHub repository"></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/dev/docs/development/automation-architecture/"><span class="categoryLinkLabel_W154">Architecture</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/dev/docs/development/automation-architecture/"><span class="linkLabel_WmDU">Automation Architecture</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/dev/docs/development/buildguide-cmake/"><span class="categoryLinkLabel_W154">Build &amp; Deploy</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/dev/docs/development/contribute/"><span class="categoryLinkLabel_W154">Contributing</span></a><button aria-label="Expand sidebar category &#x27;Contributing&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/dev/docs/development/medical-device/"><span class="categoryLinkLabel_W154">Compliance</span></a><button aria-label="Expand sidebar category &#x27;Compliance&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/dev/docs/development/scan/"><span class="categoryLinkLabel_W154">Plugin Development</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/dev/docs/development/neural-interface/"><span class="categoryLinkLabel_W154">Research</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/dev/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Architecture</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Automation Architecture</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Automation Architecture (Design)</h1></header>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Status</div><div class="admonitionContent_BuS1"><p>Design proposal, not yet implemented. It replaces MNE Analyze Studio as the way
+agents work with MNE-CPP and describes how releases reach users.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="motivation">Motivation<a href="#motivation" class="hash-link" aria-label="Direct link to Motivation" title="Direct link to Motivation" translate="no">​</a></h2>
+<p>MNE-CPP is not a scripting library; MNE-Python already fills that role. MNE-CPP is a
+suite of <strong>applications and tools</strong>: analysis tools (about 85 command-line programs,
+MNE Browse, MNE Analyze, MNE Inspect) and real-time applications (MNE Scan,
+<code>mne_acq</code>), whose acquisition capabilities will grow substantially, with more
+devices, more modalities and longer real-time pipelines.</p>
+<p>Agents should be able to use all of it: the analysis tools throughout, the
+applications the way a user does, and acquisition under the operator&#x27;s control.</p>
+<p>MNE Analyze Studio put an agent host (Workbench, Neuro Kernel, Skill Host) inside
+MNE-CPP. Every capability had to be wrapped as a <em>skill</em> by hand, the agent&#x27;s user
+interface was ours to build, and the command-line tools and the real-time
+applications stayed out of reach.</p>
+<p>This design follows <a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener noreferrer" class="">PhotoCraft</a> and the
+ArtCraft suite instead: native applications whose every action is a command, so the
+user interface, the command line, scripts and agents all drive the same running
+engine.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="automation-first-agents-as-one-client">Automation first, agents as one client<a href="#automation-first-agents-as-one-client" class="hash-link" aria-label="Direct link to Automation first, agents as one client" title="Direct link to Automation first, agents as one client" translate="no">​</a></h3>
+<p>Whether every part of MNE-CPP <em>should</em> be driven by agents is an open question. The
+design does not depend on the answer. Its core is <strong>automation</strong>: every action is
+addressable, typed, validated, observable and recorded. That pays off without any
+agent:</p>
+<ul>
+<li class="">Lab automation: scripted experiments, remote operation of an acquisition, unattended
+overnight recordings with checks.</li>
+<li class="">Testing: every application can be driven and inspected in CI, including against
+replayed recordings.</li>
+<li class="">Reproducibility: a setup is a document that can be saved, compared and replayed.</li>
+<li class="">Documentation: screenshots and walkthroughs rendered by driving the real
+application.</li>
+</ul>
+<p>Agents are one more client of this, through a thin <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class="">MCP</a>
+adapter. If MCP is replaced by something else, only the adapter changes. Agent access
+is off by default, and in acquisition it starts as observe-only.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="principles">Principles<a href="#principles" class="hash-link" aria-label="Direct link to Principles" title="Direct link to Principles" translate="no">​</a></h2>
+<ol>
+<li class=""><strong>Applications are live engines.</strong> Each application or tool runs an engine that
+owns live state: devices, streams, the real-time pipeline, the recording and the
+views. Agents and scripts work <em>with the running engine</em>, the way a user does, not
+by calling library functions.</li>
+<li class=""><strong>Everything is a command.</strong> Every user-visible action, every device control and
+every pipeline parameter is a command or a control with a stable id and a typed,
+JSON Schema described parameter set, in one registry. Device controls appear in
+the registry at run time, when the device is opened.</li>
+<li class=""><strong>Three planes.</strong> Samples flow on the data plane with hard deadlines and never
+pass through automation. Commands go through the control plane. Status and quality
+flow on the observation plane. Agents use only the control and observation planes.
+Processing in the data plane can include trained models, such as decoders run
+with ONNX Runtime; agents are clients and never run there.</li>
+<li class=""><strong>State is a document.</strong> An engine&#x27;s setup (devices, streams, pipeline, paradigm,
+recording, views) is described declaratively. Changes are diffs that can be
+validated, reviewed, applied, undone and saved.</li>
+<li class=""><strong>Time is first-class.</strong> Every command, event and observation carries the sample
+index and the host time. Commands can be scheduled at a sample or at the next
+trigger, because no client, human or agent, reacts in real time.</li>
+<li class=""><strong>The engine enforces safety.</strong> Limits, permitted states, roles and rate limits
+are checked in the engine, not in a frontend, so no client can bypass them.</li>
+<li class=""><strong>The agent&#x27;s user interface is the client&#x27;s job.</strong> Claude, ChatGPT, Copilot,
+Cursor, LM Studio and others provide chat, planning, approval, tool search and
+sandboxes in which the model writes code that calls tools. MNE-CPP provides
+well-described tools with typed results, procedures (skills) and live views.</li>
+<li class=""><strong>Installing and updating is one click.</strong> Signed installers for every platform,
+update notices in the applications, and a maintenance tool that updates in place.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview">Overview<a href="#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-engine">The engine<a href="#the-engine" class="hash-link" aria-label="Direct link to The engine" title="Direct link to The engine" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="three-planes">Three planes<a href="#three-planes" class="hash-link" aria-label="Direct link to Three planes" title="Direct link to Three planes" translate="no">​</a></h3>
+<table><thead><tr><th>Plane</th><th>Carries</th><th>Timing</th><th>Mechanism today</th></tr></thead><tbody><tr><td>Data</td><td>Samples, triggers, real-time pipeline results</td><td>Hard deadlines, per block</td><td>Acquisition threads and ring memory in <a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/acq" target="_blank" rel="noopener noreferrer" class=""><code>mne_acq</code></a>, MNE Scan plugins</td></tr><tr><td>Control</td><td>Commands, parameter changes, start/stop, recording</td><td>Milliseconds to seconds; applied at a sample boundary</td><td><code>AcqDevice::write</code>/<code>invoke</code> through the control queue</td></tr><tr><td>Observation</td><td>Status, quality metrics, alerts, decimated previews, screenshots</td><td>1–10 Hz, on demand, or on a condition</td><td><code>AcqControlEvent</code>, device statistics</td></tr></tbody></table>
+<p>The data plane never waits for the control or observation plane. Commands are queued
+and applied by the acquisition thread at a block boundary; observations are
+published without locks and decimated before they leave the engine. External
+consumers that need samples (analysis in Python, closed-loop software) get them
+through LSL, the FieldTrip buffer, shared memory or DLPack, not through automation.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="setup-document">Setup document<a href="#setup-document" class="hash-link" aria-label="Direct link to Setup document" title="Direct link to Setup document" translate="no">​</a></h3>
+<p>An engine&#x27;s setup is a document, the way a layered image is a document in
+PhotoCraft. It is stored as MNA (JSON, or CBOR through the existing codecs) and
+extends <code>MnaProject</code>, which already holds pipeline nodes. The word <em>session</em> stays
+reserved for BIDS sessions (<code>MnaSession</code>).</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token property">&quot;devices&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">[</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;name&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;meg&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;uri&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;neuromag://&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;controls&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;hpi/enabled&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token boolean">true</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;name&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;stim&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;uri&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;lsl://Presentation&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(248, 248, 242)">]</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token property">&quot;pipeline&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;experiment.mna&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token property">&quot;paradigm&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;trigger_channel&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;STI101&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;events&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;auditory/left&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token number">1</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;auditory/right&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token number">2</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token property">&quot;recording&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"> </span><span class="token property">&quot;target&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;sub-01/ses-01/meg/sub-01_ses-01_task-aud_meg.fif&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token property">&quot;split_size&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;2GB&quot;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token property">&quot;views&quot;</span><span class="token operator">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">[</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;raw_browser&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;averaging&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;hpi&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">]</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><br></div></code></pre></div></div>
+<p>Clients read it (<code>mne_setup</code> <code>get</code>), propose a change as a patch (<code>plan</code>, which
+validates it and reports what would happen), and apply it (<code>apply</code>). The engine
+reconciles the running state with the document: it opens or closes devices, rewires
+the pipeline and changes controls, each at a safe point. Every applied patch is
+recorded, can be undone, and is saved with the setup, so an experiment can be set up
+again exactly.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="engine-api">Engine API<a href="#engine-api" class="hash-link" aria-label="Direct link to Engine API" title="Direct link to Engine API" translate="no">​</a></h3>
+<p>Every frontend uses one API. An <code>Engine</code> holds named data handles (an opened raw
+file, computed epochs, a forward solution, a device, a stream), runs commands as jobs
+with progress and cancellation, emits events, and records every invocation:</p>
+<div class="language-cpp codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-cpp codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">JobHandle </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">dispatch</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> CommandInvocation</span><span class="token operator">&amp;</span><span class="token plain"> invocation</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">   </span><span class="token comment" style="color:rgb(98, 114, 164)">// id + JSON params + input handles + at</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">PlanResult </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">plan</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> SetupPatch</span><span class="token operator">&amp;</span><span class="token plain"> patch</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">            </span><span class="token comment" style="color:rgb(98, 114, 164)">// validate a change, report what it would do</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">JobHandle </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">apply</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> SetupPatch</span><span class="token operator">&amp;</span><span class="token plain"> patch</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">                  </span><span class="token comment" style="color:rgb(98, 114, 164)">// reconcile the running state</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">DataInfo </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">inspect</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> DataHandle</span><span class="token operator">&amp;</span><span class="token plain"> handle</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">          </span><span class="token comment" style="color:rgb(98, 114, 164)">// JSON summary, no bulk data</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> CommandRegistry</span><span class="token operator">&amp;</span><span class="token plain"> </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">registry</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">EventStream </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">events</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">                                      </span><span class="token comment" style="color:rgb(98, 114, 164)">// progress, data changed, alerts</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">std</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token plain">vector</span><span class="token operator">&lt;</span><span class="token plain">CommandInvocation</span><span class="token operator">&gt;</span><span class="token plain"> </span><span class="token class-name">Engine</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">history</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain">            </span><span class="token comment" style="color:rgb(98, 114, 164)">// replayable</span><br></div></code></pre></div></div>
+<p>The history is an MNA graph: it saves as a reproducible pipeline, and an MNA file can
+be replayed through the same <code>dispatch</code>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-new-library">One new library<a href="#one-new-library" class="hash-link" aria-label="Direct link to One new library" title="Direct link to One new library" translate="no">​</a></h3>
+<p>The design adds one library, <code>mne_engine</code>, and no further granular ones. It holds the
+engine, the registry, setups, the control channel and the node interface, and it takes
+over the real-time nodes now in <code>mne_dsp</code> (<code>dsp/rt</code>) and the execution of MNA graphs,
+so offline and real-time graphs share one executor. Domain libraries keep their
+algorithms and expose them as streaming kernels; the engine wraps them as nodes. The
+MNA file format stays where it is.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="time">Time<a href="#time" class="hash-link" aria-label="Direct link to Time" title="Direct link to Time" translate="no">​</a></h3>
+<p>Every command, event and observation carries both the sample index of the reference
+stream and the host time, kept consistent by the clock model
+(<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/acq/acq_clock_model.h" target="_blank" rel="noopener noreferrer" class=""><code>AcqClockModel</code></a>). Commands take an
+<code>at</code> argument: <code>now</code>, a sample index, the next trigger of a given value, or the next
+stop. This is how slow clients, people and agents alike, make sample-accurate changes.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-registry">The registry<a href="#the-registry" class="hash-link" aria-label="Direct link to The registry" title="Direct link to The registry" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="static-commands-and-live-controls">Static commands and live controls<a href="#static-commands-and-live-controls" class="hash-link" aria-label="Direct link to Static commands and live controls" title="Direct link to Static commands and live controls" translate="no">​</a></h3>
+<p>The registry holds two kinds of entries with one shape:</p>
+<ul>
+<li class=""><strong>Static commands</strong>, registered at build time: application actions (<code>scan.start</code>,
+<code>recording.start</code>, <code>view.open</code>) and processing operations from the MNA operation
+registry (<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/mna/mna_op_schema.h" target="_blank" rel="noopener noreferrer" class=""><code>MnaOpSchema</code></a>).</li>
+<li class=""><strong>Live controls</strong>, registered at run time: the controls of each opened device and
+the parameters of each node in the real-time pipeline.</li>
+</ul>
+<p>The acquisition library already describes device controls the right way.
+<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/acq/acq_control.h" target="_blank" rel="noopener noreferrer" class=""><code>AcqControlInfo</code></a> has an id, label, group,
+description, kind (parameter, command, status), value type, unit, range, options, the
+device states in which it may be changed, and whether it changes the stream metadata.
+The registry adopts this shape for everything and adds what is missing:</p>
+<table><thead><tr><th>Field</th><th>Purpose</th><th>Source today</th></tr></thead><tbody><tr><td><code>id</code></td><td>Stable path: <code>scan.start</code>, <code>devices/meg/hpi/enabled</code>, <code>pipeline/averaging/n_averages</code>, <code>preprocessing.filter.bandpass</code></td><td><code>AcqControlInfo::id</code>, <code>MnaOpSchema::op_type</code></td></tr><tr><td><code>label</code>, <code>group</code>, <code>menu_path</code>, <code>default_shortcut</code>, <code>description</code></td><td>Menus, command palette, shortcuts, help and agent context</td><td><code>AcqControlInfo</code> (label, group), <code>MnaOpSchema</code> (description); menu path and shortcut missing</td></tr><tr><td><code>kind</code></td><td><code>parameter</code>, <code>command</code>, <code>status</code>; for application commands <code>instant</code>, <code>dialog</code>, <code>interactive</code> (hands control to a tool, such as picking in the 3-D view); <code>job</code> (long running, cancellable)</td><td><code>AcqControlKind</code></td></tr><tr><td><code>inputs</code>, <code>outputs</code></td><td>Data handles consumed and produced (<code>Raw</code>, <code>Epochs</code>, <code>Evoked</code>, <code>Covariance</code>, <code>Forward</code>, <code>Inverse</code>, <code>SourceEstimate</code>, streams)</td><td><code>MnaOpSchema::input_ports</code>, <code>output_ports</code></td></tr><tr><td><code>params</code></td><td>JSON Schema 2020-12, including units and ranges</td><td><code>AcqControlInfo</code> type, unit, range, options; <code>MnaOpSchema::attributes</code></td></tr><tr><td><code>result</code></td><td>JSON Schema of the structured result, so clients and model-written code get typed values</td><td>missing</td></tr><tr><td><code>ui_hints</code></td><td>Slider ranges, units, log scale and grouping for generated dialogs and panels</td><td>partly <code>AcqControlInfo</code> (unit, range)</td></tr><tr><td><code>enabled</code></td><td>Whether the command applies to the current state, e.g. it needs an open raw file</td><td>missing</td></tr><tr><td><code>examples</code></td><td>Valid example parameter sets, checked against <code>params</code> in CI</td><td>missing</td></tr><tr><td><code>when</code></td><td>States in which it may be changed (opened, running, stopped, recording)</td><td><code>AcqControlWhen</code></td></tr><tr><td><code>effects</code></td><td><code>observe</code>, <code>configure</code>, <code>acquire</code>, <code>record</code>, <code>stimulate</code>, <code>write_file</code>, <code>network</code></td><td>missing</td></tr><tr><td><code>apply</code></td><td><code>immediate</code>, <code>block_boundary</code>, <code>restart_required</code></td><td>partly <code>changesStreamInfo</code></td></tr><tr><td><code>version</code></td><td>Contract version, for deprecation</td><td><code>MnaOpSchema::version</code></td></tr><tr><td><code>binding</code></td><td><code>internal</code>, <code>cli</code> (an external program such as FreeSurfer, through a command template) or <code>script</code></td><td><code>MnaOpSchema::binding</code>, <code>executable</code>, <code>cli_template</code></td></tr></tbody></table>
+<p>The parameter schema, the command-line parser, the generated dialog and the MCP tool
+are all generated from the same C++ declaration, so they cannot disagree.</p>
+<p>Clients are notified when entries appear or disappear (a device is opened, a node is
+added), so a user interface panel, a command-line completion and an agent&#x27;s tool list
+stay current without code for each device.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adding-a-device">Adding a device<a href="#adding-a-device" class="hash-link" aria-label="Direct link to Adding a device" title="Direct link to Adding a device" translate="no">​</a></h3>
+<p>A device is added by implementing an <code>AcqBackend</code> in <code>mne_acq</code> and declaring its
+controls; vendor SDKs are loaded at run time, as today. Loading MNE-CPP backends from
+separate shared libraries is deferred until the backend interface has settled. The
+device then has a
+settings panel in MNE Scan, options in <code>mne_acq</code>, entries in the registry and MCP
+access with no further code. The synthetic backend and FIFF replay implement the same
+interface, so every device has a simulated twin with the same control surface.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="applications-tools-and-discovery">Applications, tools and discovery<a href="#applications-tools-and-discovery" class="hash-link" aria-label="Direct link to Applications, tools and discovery" title="Direct link to Applications, tools and discovery" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-engine-many-frontends">One engine, many frontends<a href="#one-engine-many-frontends" class="hash-link" aria-label="Direct link to One engine, many frontends" title="Direct link to One engine, many frontends" translate="no">​</a></h3>
+<ul>
+<li class="">
+<p><strong>Qt applications</strong> build menus, the command palette, settings panels and the
+dialogs of simple commands from the registry. Complex views (the raw browser, the
+3-D view, the Scan plugin graph) keep hand-written widgets but act through
+commands, so undo and redo work per invocation.</p>
+</li>
+<li class="">
+<p><strong>Real-time tools</strong> such as <code>mne_acq</code> are engines without a window. They run as
+long as needed and can be attached to by the control channel.</p>
+</li>
+<li class="">
+<p><strong>Standalone command-line tools</strong> stay standalone applications. A command is
+implemented once in a library; the standalone executable and the <code>mne</code> dispatcher
+both link it:</p>
+<div class="language-cpp codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-cpp codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">int</span><span class="token plain"> </span><span class="token function" style="color:rgb(80, 250, 123)">main</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">int</span><span class="token plain"> argc</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">char</span><span class="token operator">*</span><span class="token plain"> argv</span><span class="token punctuation" style="color:rgb(248, 248, 242)">[</span><span class="token punctuation" style="color:rgb(248, 248, 242)">]</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token punctuation" style="color:rgb(248, 248, 242)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">    </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">return</span><span class="token plain"> mne</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">run_standalone</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;fiff.anonymize&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> argc</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> argv</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token punctuation" style="color:rgb(248, 248, 242)">}</span><br></div></code></pre></div></div>
+<p>The schema maps parameters to each tool&#x27;s historic options (including the MNE-C
+spellings). Every tool also describes itself (<code>--describe-json</code>), can be attached to
+(<code>--control</code>) and can serve itself over MCP (<code>--mcp</code>).</p>
+<p>The <code>mne</code> dispatcher adds what a single tool cannot: discovery, several commands in
+one process without intermediate files, and batches over datasets:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">mne list                                    </span><span class="token comment" style="color:rgb(98, 114, 164)"># all commands, grouped by category</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">mne preprocessing.filter.bandpass </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--help</span><span class="token plain">    </span><span class="token comment" style="color:rgb(98, 114, 164)"># generated from the schema</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">mne run sample_raw.fif </span><span class="token punctuation" style="color:rgb(248, 248, 242)">\</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--cmd</span><span class="token plain"> preprocessing.filter.bandpass </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--params</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&#x27;{&quot;l_freq&quot;:1,&quot;h_freq&quot;:40}&#x27;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">\</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--cmd</span><span class="token plain"> epochs.from_events </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--params</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&#x27;{&quot;event_id&quot;:{&quot;auditory/left&quot;:1},&quot;tmin&quot;:-0.2,&quot;tmax&quot;:0.5}&#x27;</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(248, 248, 242)">\</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">  </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--out</span><span class="token plain"> sample-epo.fif</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">mne batch </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--pipeline</span><span class="token plain"> pipeline.mna </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--in</span><span class="token plain"> ./bids </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--out</span><span class="token plain"> ./derivatives</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">mne mcp                                     </span><span class="token comment" style="color:rgb(98, 114, 164)"># the MCP gateway</span><br></div></code></pre></div></div>
+<p>This changes what each command-line tool has to do, besides moving its logic out
+of <code>main</code>:</p>
+<ul>
+<li class=""><strong>Structured results.</strong> <code>--json</code> prints the result as JSON matching the
+command&#x27;s <code>result</code> schema. Information tools (<code>mne_show_fiff</code>, <code>mne_list_bem</code>,
+<code>mne_evoked_data_summary</code>, …) gain the most: their output becomes data instead
+of text to be parsed.</li>
+<li class=""><strong>Progress and errors as data.</strong> <code>--progress json</code> writes progress as JSON lines
+on stderr. Errors have a code, a message and a hint, and map to documented exit
+codes.</li>
+<li class=""><strong>No interaction.</strong> No prompts on stdin; everything is a parameter. Existing
+outputs are not overwritten unless <code>--overwrite</code> is given.</li>
+<li class=""><strong>Deterministic.</strong> The same inputs, parameters and seed give the same output, so
+results can be cached and retried.</li>
+</ul>
+</li>
+</ul>
+<p>Only one engine owns a device at a time. Long term, acquisition runs in a process of
+its own and the MNE Scan window attaches to it, so closing or restarting the window
+does not interrupt a recording.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="control-channel">Control channel<a href="#control-channel" class="hash-link" aria-label="Direct link to Control channel" title="Direct link to Control channel" translate="no">​</a></h3>
+<p>A running engine can open a control channel: JSON-RPC 2.0 over loopback TCP or a
+local socket (Unix socket or named pipe), using the transports in <code>mne_com</code>, with a
+random token. A WebSocket endpoint is added only for browser clients. The channel is
+off by default and enabled per launch (<code>--control</code>) or in the preferences. Methods are
+the registry entries plus <code>setup.*</code> and <code>observe.*</code>, and what only a running
+application has:</p>
+<ul>
+<li class=""><code>ui.inspect</code>: open windows, selected channels, current time window, view settings.</li>
+<li class=""><code>ui.screenshot</code>: offscreen rendering of a view through <code>mne_viz</code>, also used to
+render the screenshots in this documentation.</li>
+<li class=""><code>ui.invoke</code>: trigger a menu action by command id.</li>
+<li class="">MNE Scan: <code>scan.pipeline</code> (plugin graph), <code>scan.status</code> (buffers, sampling rates,
+dropped samples), <code>scan.start</code> and <code>scan.stop</code>.</li>
+</ul>
+<p>Subscriptions push observations and registry changes.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="discovery">Discovery<a href="#discovery" class="hash-link" aria-label="Direct link to Discovery" title="Direct link to Discovery" translate="no">​</a></h3>
+<p>Each engine with an open control channel publishes an instance file in the per-user
+settings folder (<code>instances/&lt;app&gt;-&lt;pid&gt;.json</code>: application, version, port, token,
+devices, setup). The <code>mne mcp</code> gateway reads these files, so one MCP entry in a
+client reaches every running MNE-CPP application, the way ArtCraft&#x27;s gateway reaches
+every Craft app. Client configurations never contain a port or a token.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="agents-mcp-gateway">Agents (MCP gateway)<a href="#agents-mcp-gateway" class="hash-link" aria-label="Direct link to Agents (MCP gateway)" title="Direct link to Agents (MCP gateway)" translate="no">​</a></h2>
+<p><code>mne mcp</code> is an MCP server generated from the registry. It targets the stateless MCP
+revision <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer" class="">2026-07-28</a>:
+there is no protocol session, so every tool takes the handles it works on (instance,
+device, data, job) as ordinary arguments. The handles are stable, readable
+ids minted by the engine (<code>scan@lab-meg-01</code>, <code>devices/meg</code>), not connection state, so
+a restarted client or a second agent can continue where another left off.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="tool-design">Tool design<a href="#tool-design" class="hash-link" aria-label="Direct link to Tool design" title="Direct link to Tool design" translate="no">​</a></h3>
+<p>Tool search and code execution are now done by the client: Anthropic and OpenAI
+both search large tool sets natively and let the model write code that calls tools
+in a sandbox. The server&#x27;s job is to make that work well, following the
+<a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices" target="_blank" rel="noopener noreferrer" class="">MCP client best practices</a>
+and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools" target="_blank" rel="noopener noreferrer" class="">Anthropic&#x27;s guidance on tool definitions</a>:</p>
+<ul>
+<li class=""><strong>Few, consolidated tools per resource</strong> with an <code>action</code> parameter, rather than one
+tool per operation or one per device control. Device controls and offline
+commands are addressed by id through these tools, so the tool list stays short and
+stable (good for prompt caching) while devices come and go.</li>
+<li class=""><strong>Namespaced names</strong> (<code>mne_device</code>, <code>mne_observe</code>) so they stay unambiguous next to
+other servers.</li>
+<li class=""><strong>Detailed descriptions and examples.</strong> Several sentences per tool on what it does,
+when to use it and what it does not return, plus <code>examples</code> from the registry.
+Descriptions are tested like code (see <a href="#simulation-and-replay" class="">Simulation and replay</a>).</li>
+<li class=""><strong>Typed results.</strong> Every tool has an <code>outputSchema</code> and returns <code>structuredContent</code>.
+This is what lets a model write a script that, for example, loops over channels and
+returns only the bad ones, instead of pulling every value through its context.</li>
+<li class=""><strong>High-signal answers.</strong> Results are summaries with a <code>detail</code> level
+(<code>summary</code>, <code>normal</code>, <code>full</code>), semantic ids instead of indices, and pagination.</li>
+<li class=""><strong>Annotations from effects.</strong> Tool annotations are derived from the <code>effects</code> of
+the commands a tool can run: <code>observe</code> only gives <code>readOnlyHint</code>; <code>acquire</code>,
+<code>record</code> and <code>stimulate</code> act on hardware and people and give <code>openWorldHint</code>;
+<code>stimulate</code> also gives <code>destructiveHint</code>; repeatable commands give
+<code>idempotentHint</code>. Clients use them for approval prompts. The engine still enforces
+the rules itself, because annotations are only hints.</li>
+<li class=""><strong>Deterministic order and change notifications.</strong> <code>tools/list</code> is stable;
+<code>listChanged</code> tells clients when the registry changes.</li>
+</ul>
+<table><thead><tr><th>Tool</th><th>Actions</th></tr></thead><tbody><tr><td><code>mne_instances</code></td><td><code>list</code>, <code>launch</code> (an application, or a headless engine on a replay)</td></tr><tr><td><code>mne_setup</code></td><td><code>get</code>, <code>plan</code>, <code>apply</code>, <code>undo</code>, <code>save</code></td></tr><tr><td><code>mne_device</code></td><td><code>discover</code>, <code>controls</code>, <code>get</code>, <code>set</code>, <code>invoke</code></td></tr><tr><td><code>mne_acquisition</code></td><td><code>start</code>, <code>stop</code>, <code>record_start</code>, <code>record_stop</code>, <code>annotate</code></td></tr><tr><td><code>mne_observe</code></td><td><code>status</code>, <code>snapshot</code>, <code>wait</code>, <code>screenshot</code></td></tr><tr><td><code>mne_data</code></td><td><code>open</code>, <code>inspect</code>, <code>preview</code>, <code>save</code>, <code>close</code></td></tr><tr><td><code>mne_command</code></td><td><code>search</code>, <code>describe</code>, <code>run</code>, <code>batch</code>, for the long tail of offline commands</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="observation">Observation<a href="#observation" class="hash-link" aria-label="Direct link to Observation" title="Direct link to Observation" translate="no">​</a></h3>
+<p>Agents observe in terms an operator would use, not in raw samples:</p>
+<ul>
+<li class=""><strong><code>status</code></strong>: device and stream state, buffer fill, dropped samples, latency, clock
+drift, and per channel: flat, noisy, saturated, line noise, impedance; head
+position and movement from HPI; active alerts.</li>
+<li class=""><strong><code>snapshot</code></strong>: a decimated summary of the last seconds, or a PNG of a view.</li>
+<li class=""><strong><code>wait</code></strong>: wait for a condition with a timeout instead of polling, e.g. all
+impedances below 10 kΩ, head movement above 5 mm, 100 averages reached, an alert
+of severity warning or higher.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mcp-extensions">MCP extensions<a href="#mcp-extensions" class="hash-link" aria-label="Direct link to MCP extensions" title="Direct link to MCP extensions" translate="no">​</a></h3>
+<p>Where a client supports them, the gateway uses the official
+<a href="https://modelcontextprotocol.io/extensions/overview" target="_blank" rel="noopener noreferrer" class="">MCP extensions</a> and falls back
+to plain tools where it does not:</p>
+<table><thead><tr><th>Extension</th><th>Used for</th><th>Fallback</th></tr></thead><tbody><tr><td><a href="https://modelcontextprotocol.io/extensions/events/overview" target="_blank" rel="noopener noreferrer" class="">Events</a></td><td>Alerts and conditions as event types with arguments and a payload schema (<code>impedance_above</code>, <code>head_movement</code>, <code>averages_reached</code>, <code>recording_stopped</code>). Cursors let a client that was disconnected resume, so an agent can supervise an overnight recording.</td><td><code>mne_observe</code> <code>wait</code></td></tr><tr><td><a href="https://modelcontextprotocol.io/extensions/tasks/overview" target="_blank" rel="noopener noreferrer" class="">Tasks</a></td><td>Long jobs (forward models, inverse operators, FreeSurfer, batch pipelines) and recordings as durable tasks with progress and mid-flight input.</td><td><code>mne_command</code> job handles</td></tr><tr><td><a href="https://modelcontextprotocol.io/extensions/skills/overview" target="_blank" rel="noopener noreferrer" class="">Skills</a></td><td>Standard operating procedures as <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer" class="">Agent Skills</a>: an EEG cap and impedance check, an MEG recording with cHPI, an auditory evoked response check. Labs add their own.</td><td>The same <code>SKILL.md</code> files in the installation</td></tr><tr><td><a href="https://modelcontextprotocol.io/extensions/apps/overview" target="_blank" rel="noopener noreferrer" class="">MCP Apps</a></td><td>Live views inside the conversation: the WebAssembly builds of MNE Browse, MNE Analyze and MNE Inspect served as <code>ui://</code> resources, showing the same data the agent works on.</td><td><code>mne_observe</code> <code>screenshot</code></td></tr></tbody></table>
+<p>Commands that need a person (<code>record</code>, <code>stimulate</code>) return an <em>input required</em> result
+(<a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr" target="_blank" rel="noopener noreferrer" class="">multi round-trip requests</a>)
+so the client can ask. The authoritative approval is still the operator&#x27;s, in the
+MNE-CPP application next to the device, because the person chatting with the agent
+may not be in the lab.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="transports-tracing-and-what-is-not-used">Transports, tracing and what is not used<a href="#transports-tracing-and-what-is-not-used" class="hash-link" aria-label="Direct link to Transports, tracing and what is not used" title="Direct link to Transports, tracing and what is not used" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>stdio</strong> for the local gateway. <strong>Streamable HTTP</strong> with OAuth (or the
+enterprise-managed authorization extension) later, for an agent on a workstation
+that supervises the acquisition computer.</li>
+<li class=""><strong>OpenTelemetry</strong> trace context from <code>_meta</code> is carried through the engine, so an
+agent request, the commands it caused and the annotations in the recording can be
+followed end to end.</li>
+<li class="">MCP Roots, Sampling and Logging are deprecated and not used: folders come from the
+gateway&#x27;s configuration, the gateway never calls a model itself, and logs go to
+stderr and OpenTelemetry.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="code-python-and-computer-use">Code, Python and computer use<a href="#code-python-and-computer-use" class="hash-link" aria-label="Direct link to Code, Python and computer use" title="Direct link to Code, Python and computer use" translate="no">​</a></h3>
+<p>Because results are typed, the registry also generates client libraries (Python and
+TypeScript) for people and for code-mode sandboxes. Through
+<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/pybridge" target="_blank" rel="noopener noreferrer" class=""><code>mne_pybridge</code></a>
+and a bridge to MNE-Python, MNE-CPP commands are available from Python and notebooks
+without separate bindings for each function. Driving the graphical interface
+by screenshots and clicks (computer use) keeps working as a last resort, but every
+action it could take is also available as a command, which is faster and checkable.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="simulation-and-replay">Simulation and replay<a href="#simulation-and-replay" class="hash-link" aria-label="Direct link to Simulation and replay" title="Direct link to Simulation and replay" translate="no">​</a></h2>
+<p>Every device has a simulated twin. Most device backends already open in a simulated
+mode (<code>neuromag://?simulate=1</code>, <code>brainamp://?simulate=1</code>, …), and <code>synthetic://</code> and
+FIFF replay in real time (<code>fiff:///data/raw.fif?realtime=1</code>) behave like hardware.
+They have the same controls, timing and alerts as the real device; the design adds
+fault injection (a flat channel, a saturated amplifier, dropped blocks, head
+movement). This serves three purposes:</p>
+<ul>
+<li class="">Agents and scripts rehearse a procedure on a replay before running it live.</li>
+<li class="">CI tests applications end to end without hardware.</li>
+<li class="">An evaluation suite runs fixed tasks against real agents every night, e.g. &quot;set up
+the auditory paradigm, start recording, report when 100 averages are reached and
+the N100 latency&quot;, to catch regressions in how usable the tools are. Transcripts
+of failed runs show which descriptions, parameters or results to improve.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="safety-and-data-protection">Safety and data protection<a href="#safety-and-data-protection" class="hash-link" aria-label="Direct link to Safety and data protection" title="Direct link to Safety and data protection" translate="no">​</a></h2>
+<p>Acquisition involves people, often patients, and hardware. The engine enforces:</p>
+<ul>
+<li class=""><strong>Roles and modes.</strong> The operator always has priority. Agents run in one of three
+modes, chosen by the operator: <em>observe</em> (read only, the default in acquisition),
+<em>suggest</em> (proposed patches appear in the application for the operator to accept),
+and <em>act within the envelope</em>.</li>
+<li class=""><strong>Safety envelope.</strong> Per device and per setup: allowed ranges, the states in
+which a control may change, rate limits, and commands that always need the
+operator (<code>stimulate</code>, stopping a running recording). <code>stimulate</code> is never
+available headless.</li>
+<li class=""><strong>Emergency stop is local.</strong> Stopping acquisition and stimulation is always
+possible in the application and on the device, independently of any client.</li>
+<li class=""><strong>Recording integrity.</strong> The recording is written by the data plane and cannot be
+rewritten by a client. Every change made by a client is written into the recording
+as an annotation and into the processing history, with the sample, the client and
+the parameters, so the data documents how it was acquired.</li>
+<li class=""><strong>Consent.</strong> Agent access is off until the user turns it on. Connected clients are
+listed in the application and can be disconnected.</li>
+<li class=""><strong>Workspace capabilities.</strong> File access goes through explicit read and write roots.</li>
+<li class=""><strong>Data is untrusted and stays local.</strong> Text from data files (annotations,
+comments, event names) is marked as data in tool results, because it can contain
+injected instructions. Identifying information is removed from what is sent to the
+model, and raw signals stay on the machine.</li>
+<li class=""><strong>Audit.</strong> Every command from every client is logged with time, client, parameters
+and trace id.</li>
+<li class=""><strong>Regulated use.</strong> The control channel and the gateway are separate components and
+can be left out of builds used under the <a class="" href="/dev/docs/development/medical-device/">medical device process</a>;
+any dependency they add is recorded as <a class="" href="/dev/docs/development/soup/">SOUP</a>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="analysis-tools">Analysis tools<a href="#analysis-tools" class="hash-link" aria-label="Direct link to Analysis tools" title="Direct link to Analysis tools" translate="no">​</a></h2>
+<p>Analysis is where agents start. It carries the least risk, it is where most users
+and agents work today, and every analysis tool becomes usable by agents as soon as
+the registry and structured results exist.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-an-agent-can-do">What an agent can do<a href="#what-an-agent-can-do" class="hash-link" aria-label="Direct link to What an agent can do" title="Direct link to What an agent can do" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Open</strong> FIFF, EDF and BrainVision files and BIDS datasets (<code>mne_data</code> <code>open</code>) and
+work on them through handles.</li>
+<li class=""><strong>Inspect</strong> measurement info, channels, events, annotations, projectors, bad
+channels and digitisation as JSON, at the level of detail it asks for.</li>
+<li class=""><strong>Run</strong> every analysis step as a command, the same command the standalone tool
+runs: filtering, bad channel and artefact detection, ICA, epochs and evoked
+responses, covariance, BEM and forward models, inverse operators and source
+estimates, connectivity, statistics, decoding (CSP, SPoC, SSD) and conversions.</li>
+<li class=""><strong>Look</strong> at results: previews as PNG (traces, spectra, topographies, evoked
+responses, source views) drawn offscreen by <code>mne_viz</code>; the same data live in MNE
+Browse, MNE Analyze and MNE Inspect through the control channel; or inline in the
+conversation through MCP Apps.</li>
+<li class=""><strong>Report</strong> results with <code>mne_report</code>, the counterpart of <code>mne.Report</code>.</li>
+<li class=""><strong>Scale</strong> a pipeline to every subject of a BIDS dataset as a batch of tasks that
+run in parallel and write BIDS derivatives.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pipelines">Pipelines<a href="#pipelines" class="hash-link" aria-label="Direct link to Pipelines" title="Direct link to Pipelines" translate="no">​</a></h3>
+<p>Pipelines are MNA graphs. They are validated before they run (port types, units,
+coordinate frames) and support a dry run that reports outputs, run time and memory.
+Outputs carry their provenance (command, version, parameters, input hashes, build)
+in the FIFF processing history and as BIDS derivatives metadata; results are cached
+by their inputs, and existing files are never overwritten. Where an operation exists
+in MNE-Python, its command uses the same name and parameter names, so people and
+models who know MNE-Python can use it directly.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="results-agents-can-trust">Results agents can trust<a href="#results-agents-can-trust" class="hash-link" aria-label="Direct link to Results agents can trust" title="Direct link to Results agents can trust" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Validated.</strong> About 60 cross-validation test suites compare MNE-CPP with
+MNE-Python, SciPy, NiBabel and MNE-BIDS. Each command names the reference it is
+validated against, so an agent can say where a number comes from.</li>
+<li class=""><strong>Checked.</strong> Commands declare checks before and after they run (MNA verification
+checks such as &quot;covariance is positive definite&quot;), and quality metrics are commands
+of their own, so an agent can verify its result before it builds on it.</li>
+<li class=""><strong>Reproducible.</strong> Every engine&#x27;s history can be exported as an MNA pipeline and run again
+by a person, a script or another agent.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="from-analysis-to-real-time-use">From analysis to real-time use<a href="#from-analysis-to-real-time-use" class="hash-link" aria-label="Direct link to From analysis to real-time use" title="Direct link to From analysis to real-time use" translate="no">​</a></h3>
+<p>Models used in real-time pipelines, such as decoders for neurofeedback or
+brain-computer interfaces, come from the analysis tools. They are trained in C++ or
+in Python (<code>MLTrainer</code> runs the training scripts in <code>scripts/ml/training</code> in their
+own environment), exported to ONNX, evaluated on replayed recordings, and then run
+in MNE Scan or <code>mne_acq</code> with ONNX Runtime (<code>mne_ml</code>).</p>
+<p>Training and real-time use share their preprocessing: the offline pipeline uses the
+causal, streaming implementations of the same commands that run live, so a model sees
+the same features in real time as in training.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="installation-and-updates">Installation and updates<a href="#installation-and-updates" class="hash-link" aria-label="Direct link to Installation and updates" title="Direct link to Installation and updates" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="release-channels">Release channels<a href="#release-channels" class="hash-link" aria-label="Direct link to Release channels" title="Direct link to Release channels" translate="no">​</a></h3>
+<table><thead><tr><th>Channel</th><th>Trigger</th><th>Audience</th></tr></thead><tbody><tr><td>Stable</td><td>Tag <code>v*</code> on <code>main</code></td><td>Everyone; announced in the applications</td></tr><tr><td>Preview</td><td>Weekly from <code>staging</code> when it has changed</td><td>Opt-in in the preferences</td></tr><tr><td>Dev</td><td>Every relevant push to <code>staging</code> (the existing <code>dev_build</code>)</td><td>Developers</td></tr></tbody></table>
+<p>Each release publishes, with a <code>SHA256SUMS.txt</code> covering every file:</p>
+<table><thead><tr><th>Platform</th><th>Installer</th><th>Without installing</th></tr></thead><tbody><tr><td>Windows x64, arm64</td><td>Signed online installer (<code>.exe</code>)</td><td>Portable <code>.zip</code></td></tr><tr><td>macOS universal</td><td>Signed, notarized <code>.dmg</code></td><td>Signed command-line tools <code>.zip</code></td></tr><tr><td>Linux x86_64, aarch64</td><td>Online installer, <code>.deb</code>, <code>.rpm</code></td><td><code>.AppImage</code> with <code>.zsync</code>, <code>.tar.gz</code></td></tr><tr><td>Web</td><td>Static site (WebAssembly)</td><td>—</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="installer-and-maintenance-tool">Installer and maintenance tool<a href="#installer-and-maintenance-tool" class="hash-link" aria-label="Direct link to Installer and maintenance tool" title="Direct link to Installer and maintenance tool" translate="no">​</a></h3>
+<p>The <a href="https://doc.qt.io/qtinstallerframework/" target="_blank" rel="noopener noreferrer" class="">Qt Installer Framework</a> installer in
+<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/scripts/packaging/installer" target="_blank" rel="noopener noreferrer" class=""><code>scripts/packaging/installer</code></a> is already split
+into components (<code>org.mnecpp.apps</code>, <code>tools</code>, <code>sdk</code>, <code>runtime</code>, <code>sampledata</code>,
+<code>mnepython</code>, …). Today it is an offline installer. The change is to make it an online
+installer:</p>
+<ol>
+<li class="">CI publishes an IFW repository per channel (generated with <code>repogen</code>) to GitHub
+Pages, e.g. <code>https://mne-cpp.github.io/repository/stable/&lt;platform&gt;/</code>, and adds it
+as <code>&lt;RemoteRepositories&gt;</code> in <code>config.xml</code>.</li>
+<li class="">The installer downloads only the selected components. Sample data, the
+MNE-Python environment and device drivers become optional components fetched on
+demand, so a lab installs only the devices it has.</li>
+<li class="">The installed <strong>MNE-CPP Maintenance Tool</strong> updates, adds and removes components,
+switches channels, and holds the agent settings: <em>Let AI agents use MNE-CPP</em> and
+<em>Add to</em> buttons that write the <code>mne mcp</code> entry into Claude Desktop, Claude Code,
+VS Code, Cursor and LM Studio (and <em>Copy</em> for any other client).</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="in-app-update-check">In-app update check<a href="#in-app-update-check" class="hash-link" aria-label="Direct link to In-app update check" title="Direct link to In-app update check" translate="no">​</a></h3>
+<p>Each application checks for a newer version once at startup in the background:</p>
+<ul>
+<li class="">Request the channel&#x27;s <code>Updates.xml</code> from the IFW repository (or the GitHub
+latest-release endpoint for portable builds), with a short timeout and no personal
+or measurement data.</li>
+<li class="">On a newer version, show a non-modal notice with <em>Update now</em>, which starts the
+maintenance tool in updater mode after the application has closed, and <em>Release
+notes</em>.</li>
+<li class=""><em>Help › Check for Updates</em> runs the same check on demand; the preferences can
+switch the automatic check off. Package-managed installations (<code>.deb</code>, <code>.rpm</code>)
+only show the notice.</li>
+<li class=""><strong>Never during acquisition.</strong> While a device is open or a recording runs, no
+notice is shown and nothing is downloaded; acquisition computers can pin a version
+and turn checks off centrally.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="release-flow">Release flow<a href="#release-flow" class="hash-link" aria-label="Direct link to Release flow" title="Direct link to Release flow" translate="no">​</a></h3>
+<!-- -->
+<p>Publishing the draft release and switching the repository live happen together, so
+the update notice never points to files that are not public yet. The existing
+release evidence scripts (<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/scripts/release" target="_blank" rel="noopener noreferrer" class=""><code>scripts/release</code></a>) attach the
+verification report to every release.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migration-from-mne-analyze-studio">Migration from MNE Analyze Studio<a href="#migration-from-mne-analyze-studio" class="hash-link" aria-label="Direct link to Migration from MNE Analyze Studio" title="Direct link to Migration from MNE Analyze Studio" translate="no">​</a></h2>
+<table><thead><tr><th>Analyze Studio</th><th>Replaced by</th></tr></thead><tbody><tr><td>Skill Host and skills (<code>mne.skills.temporal_filter</code>, MNA project skills)</td><td>Commands in the registry, exposed through <code>mne mcp</code></td></tr><tr><td>Neuro Kernel</td><td>The engine in each application</td></tr><tr><td>Workbench chat and agent loop</td><td>The user&#x27;s MCP client</td></tr><tr><td>Workflow files</td><td>MNA pipelines and setups</td></tr></tbody></table>
+<p>MNE Analyze Studio stays in the tree until the commands it uses are in the registry,
+then it is removed.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="implementation-plan">Implementation plan<a href="#implementation-plan" class="hash-link" aria-label="Direct link to Implementation plan" title="Direct link to Implementation plan" translate="no">​</a></h2>
+<p>A shared foundation, then analysis first, because it is useful soonest at the least
+risk, then acquisition:</p>
+<ol>
+<li class=""><strong>Registry and structured results.</strong> <code>CommandRegistry</code> with typed parameters and
+results built on <code>MnaOpSchema</code>, <code>run_standalone</code>, and <code>--json</code>, <code>--describe-json</code>
+and structured errors in the command-line tools, starting with the information
+tools (<code>mne_show_fiff</code>, <code>mne_list_bem</code>, …); the registry exported and checked in CI
+(extending <a href="https://github.com/mne-cpp/mne-cpp/tree/staging/scripts/validate_api_registry.py" target="_blank" rel="noopener noreferrer" class=""><code>validate_api_registry.py</code></a>).</li>
+<li class=""><strong>Agents use the analysis tools.</strong> <code>mne mcp</code> on MCP 2026-07-28 with <code>mne_data</code> and
+<code>mne_command</code>, output schemas and annotations; the analysis tools in <code>src/tools</code>
+moved to commands category by category (each stays a standalone executable); the
+first evaluation tasks and skills on the sample data (raw data to a source
+estimate and a report).</li>
+<li class=""><strong>Analysis applications.</strong> The command palette and the control channel in MNE
+Browse and MNE Inspect, and a new MNE Analyze built on the engine and <code>mne_viz</code>;
+MCP Apps with their WebAssembly builds; the Tasks extension for long jobs and
+batches.</li>
+<li class=""><strong>Engine with acquisition.</strong> <code>mne_engine</code> with live device controls from
+<code>AcqControlInfo</code>, setups, instance files, observation of status, quality and
+alerts, tested against <code>synthetic://</code> and FIFF replay; then the Events extension.</li>
+<li class=""><strong>Safety.</strong> Roles and modes, the safety envelope, and client changes written into
+the recording as annotations.</li>
+<li class=""><strong>New MNE Scan.</strong> A rewrite on the engine and <code>mne_viz</code>, with a new user
+interface: device controls and node parameters as live controls, the real-time
+pipeline as an MNA graph, a headless mode, and later acquisition in its own
+process. Today&#x27;s plugins move over as nodes one at a time.</li>
+<li class=""><strong>Online installer and update check.</strong> IFW repository on GitHub Pages, device
+drivers as components, signing and notarization, the in-app update check. This
+step does not depend on the others and can start at any time.</li>
+<li class=""><strong>Retire MNE Analyze Studio</strong> and move its documentation to this design.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="further-directions">Further directions<a href="#further-directions" class="hash-link" aria-label="Direct link to Further directions" title="Direct link to Further directions" translate="no">​</a></h2>
+<p>Ideas that keep the design open as models improve. None is needed for the first
+steps, but none should be made impossible by them.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="agents-author-the-engine-executes">Agents author, the engine executes<a href="#agents-author-the-engine-executes" class="hash-link" aria-label="Direct link to Agents author, the engine executes" title="Direct link to Agents author, the engine executes" translate="no">​</a></h3>
+<p>As models get better, they will want to do more in real time than a slow client can.
+Rather than moving agents into the loop, let them write the real-time behaviour and
+let the engine run it:</p>
+<ul>
+<li class=""><strong>Rules and nodes written by agents.</strong> A declarative rule (&quot;when alpha power over
+occipital channels stays above a threshold for 2 s, send trigger 5&quot;) or a small
+processing node compiled to WebAssembly runs in the real-time pipeline with fixed
+limits on time, memory and output, the way PhotoCraft runs sandboxed WebAssembly
+plug-ins. A rule or node is checked against the safety envelope and run on a
+replay before it can go live.</li>
+<li class=""><strong>Adaptive experiments in the slow loop.</strong> Between blocks, an agent adjusts the
+paradigm (a staircase on stimulus intensity, a neurofeedback threshold) through
+commands scheduled at block boundaries.</li>
+<li class=""><strong>Guarded changes.</strong> A patch can carry a check and a time window (&quot;line noise on
+EEG must not rise within 10 s&quot;). If the check fails, the engine rolls the patch
+back by itself and reports why.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="context-agents-can-build-on">Context agents can build on<a href="#context-agents-can-build-on" class="hash-link" aria-label="Direct link to Context agents can build on" title="Direct link to Context agents can build on" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Lab memory and baselines.</strong> Each site keeps a logbook as data: known bad
+channels per system, typical noise levels, calibrations, cap sizes and head
+positions from earlier sessions of a subject, versions of protocols. The engine
+also keeps statistics from past sessions, so &quot;is this noise level normal for this
+system?&quot; has an answer. Agents read this as resources and get better without any
+model training.</li>
+<li class=""><strong>Machine-readable meaning.</strong> Events carry
+<a href="https://www.hedtags.org" target="_blank" rel="noopener noreferrer" class="">HED</a> tags, channels and units follow BIDS and SI, and
+provenance follows BIDS-Prov, so an agent knows what a trigger <em>means</em> and not only
+its value.</li>
+<li class=""><strong>BIDS-native recording.</strong> The recording is written as a BIDS dataset from the
+start, with sidecars filled from the setup, so data is ready for
+analysis and for the next agent without conversion.</li>
+<li class=""><strong>A published catalog.</strong> Each release publishes the registry as <code>registry.json</code>
+together with a machine-readable list of changes, so agents, skills and client
+libraries can adapt to a new version, and old command versions are deprecated with
+a fixed notice period, the way MCP itself does it.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-and-accountability">Trust and accountability<a href="#trust-and-accountability" class="hash-link" aria-label="Direct link to Trust and accountability" title="Direct link to Trust and accountability" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>One identity per agent, with scopes.</strong> Instead of one token, each client gets
+capabilities such as <code>observe:meg</code>, <code>configure:pipeline</code> or <code>record</code>. A monitoring
+agent that watches every recording never gets more than <code>observe</code>. Tool lists and
+results depend on the scopes presented.</li>
+<li class=""><strong>Site policy as code.</strong> The safety envelope of a site is a versioned, signed file,
+approved by the person responsible for the system. Agents can read it but never
+change it.</li>
+<li class=""><strong>Reasons with every change.</strong> Each change by an agent carries a short explanation
+(not its reasoning), shown to the operator and stored with the annotation in the
+recording.</li>
+<li class=""><strong>Flight recorder.</strong> Every run keeps a complete, replayable log of commands,
+events and observations, so an incident can be reproduced exactly with the same
+engine version on a replay of the same data.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="verification-against-ground-truth">Verification against ground truth<a href="#verification-against-ground-truth" class="hash-link" aria-label="Direct link to Verification against ground truth" title="Direct link to Verification against ground truth" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>A simulated subject.</strong> Combine the forward model (<code>mne_simu</code> already simulates
+sensor data from a forward solution) with realistic noise and artefacts (blinks,
+heartbeat, movement, line noise, a failing channel) into a device of its own.
+Agents can then be scored on correct answers: did they find the true source, catch
+the bad channel, notice the head movement.</li>
+<li class=""><strong>Every model size.</strong> The evaluation suite runs against large cloud models and
+small local ones, because many labs cannot send data off site.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="open-to-what-comes-next">Open to what comes next<a href="#open-to-what-comes-next" class="hash-link" aria-label="Direct link to Open to what comes next" title="Direct link to Open to what comes next" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Local and offline.</strong> Everything works with a local model in an MCP client and
+without internet access, as in a shielded room or a hospital network.</li>
+<li class=""><strong>New modalities as streams.</strong> OPM-MEG, fNIRS, eye tracking, EMG, motion capture,
+audio, video, TMS and other stimulators are streams with typed metadata and
+declared effects, so agents and user interfaces handle a new modality without new
+concepts. A camera on the subject, with consent, becomes an observation a
+multimodal model can use, for example to notice drowsiness.</li>
+<li class=""><strong>Protocol independence.</strong> The control channel is the stable interface; MCP and
+any agent-to-agent protocol that follows are adapters generated from the
+registry.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="references">References<a href="#references" class="hash-link" aria-label="Direct link to References" title="Direct link to References" translate="no">​</a></h2>
+<ul>
+<li class="">PhotoCraft: <a href="https://github.com/storytold/photocraft/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="">architecture</a>,
+<a href="https://github.com/storytold/photocraft/blob/main/docs/mcp.md" target="_blank" rel="noopener noreferrer" class="">MCP conventions</a>,
+<a href="https://github.com/storytold/photocraft/blob/main/docs/releasing.md" target="_blank" rel="noopener noreferrer" class="">releasing</a></li>
+<li class=""><a href="https://github.com/storytold/craft-launcher" target="_blank" rel="noopener noreferrer" class="">ArtCraft Launcher</a>: installing and
+updating a suite of applications, and registering them with MCP clients</li>
+<li class="">Model Context Protocol: <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener noreferrer" class="">specification 2026-07-28</a>,
+<a href="https://modelcontextprotocol.io/extensions/overview" target="_blank" rel="noopener noreferrer" class="">extensions</a>,
+<a href="https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices" target="_blank" rel="noopener noreferrer" class="">client best practices</a></li>
+<li class="">Anthropic: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools" target="_blank" rel="noopener noreferrer" class="">defining tools</a>,
+<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling" target="_blank" rel="noopener noreferrer" class="">programmatic tool calling</a>,
+<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener noreferrer" class="">tool search</a></li>
+<li class=""><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer" class="">Agent Skills specification</a></li>
+<li class=""><a href="https://doc.qt.io/qtinstallerframework/ifw-online-installers.html" target="_blank" rel="noopener noreferrer" class="">Qt Installer Framework: online installers and updates</a></li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--next" href="/dev/docs/development/buildguide-cmake/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Build from Source</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#motivation" class="table-of-contents__link toc-highlight">Motivation</a><ul><li><a href="#automation-first-agents-as-one-client" class="table-of-contents__link toc-highlight">Automation first, agents as one client</a></li></ul></li><li><a href="#principles" class="table-of-contents__link toc-highlight">Principles</a></li><li><a href="#overview" class="table-of-contents__link toc-highlight">Overview</a></li><li><a href="#the-engine" class="table-of-contents__link toc-highlight">The engine</a><ul><li><a href="#three-planes" class="table-of-contents__link toc-highlight">Three planes</a></li><li><a href="#setup-document" class="table-of-contents__link toc-highlight">Setup document</a></li><li><a href="#engine-api" class="table-of-contents__link toc-highlight">Engine API</a></li><li><a href="#one-new-library" class="table-of-contents__link toc-highlight">One new library</a></li><li><a href="#time" class="table-of-contents__link toc-highlight">Time</a></li></ul></li><li><a href="#the-registry" class="table-of-contents__link toc-highlight">The registry</a><ul><li><a href="#static-commands-and-live-controls" class="table-of-contents__link toc-highlight">Static commands and live controls</a></li><li><a href="#adding-a-device" class="table-of-contents__link toc-highlight">Adding a device</a></li></ul></li><li><a href="#applications-tools-and-discovery" class="table-of-contents__link toc-highlight">Applications, tools and discovery</a><ul><li><a href="#one-engine-many-frontends" class="table-of-contents__link toc-highlight">One engine, many frontends</a></li><li><a href="#control-channel" class="table-of-contents__link toc-highlight">Control channel</a></li><li><a href="#discovery" class="table-of-contents__link toc-highlight">Discovery</a></li></ul></li><li><a href="#agents-mcp-gateway" class="table-of-contents__link toc-highlight">Agents (MCP gateway)</a><ul><li><a href="#tool-design" class="table-of-contents__link toc-highlight">Tool design</a></li><li><a href="#observation" class="table-of-contents__link toc-highlight">Observation</a></li><li><a href="#mcp-extensions" class="table-of-contents__link toc-highlight">MCP extensions</a></li><li><a href="#transports-tracing-and-what-is-not-used" class="table-of-contents__link toc-highlight">Transports, tracing and what is not used</a></li><li><a href="#code-python-and-computer-use" class="table-of-contents__link toc-highlight">Code, Python and computer use</a></li></ul></li><li><a href="#simulation-and-replay" class="table-of-contents__link toc-highlight">Simulation and replay</a></li><li><a href="#safety-and-data-protection" class="table-of-contents__link toc-highlight">Safety and data protection</a></li><li><a href="#analysis-tools" class="table-of-contents__link toc-highlight">Analysis tools</a><ul><li><a href="#what-an-agent-can-do" class="table-of-contents__link toc-highlight">What an agent can do</a></li><li><a href="#pipelines" class="table-of-contents__link toc-highlight">Pipelines</a></li><li><a href="#results-agents-can-trust" class="table-of-contents__link toc-highlight">Results agents can trust</a></li><li><a href="#from-analysis-to-real-time-use" class="table-of-contents__link toc-highlight">From analysis to real-time use</a></li></ul></li><li><a href="#installation-and-updates" class="table-of-contents__link toc-highlight">Installation and updates</a><ul><li><a href="#release-channels" class="table-of-contents__link toc-highlight">Release channels</a></li><li><a href="#installer-and-maintenance-tool" class="table-of-contents__link toc-highlight">Installer and maintenance tool</a></li><li><a href="#in-app-update-check" class="table-of-contents__link toc-highlight">In-app update check</a></li><li><a href="#release-flow" class="table-of-contents__link toc-highlight">Release flow</a></li></ul></li><li><a href="#migration-from-mne-analyze-studio" class="table-of-contents__link toc-highlight">Migration from MNE Analyze Studio</a></li><li><a href="#implementation-plan" class="table-of-contents__link toc-highlight">Implementation plan</a></li><li><a href="#further-directions" class="table-of-contents__link toc-highlight">Further directions</a><ul><li><a href="#agents-author-the-engine-executes" class="table-of-contents__link toc-highlight">Agents author, the engine executes</a></li><li><a href="#context-agents-can-build-on" class="table-of-contents__link toc-highlight">Context agents can build on</a></li><li><a href="#trust-and-accountability" class="table-of-contents__link toc-highlight">Trust and accountability</a></li><li><a href="#verification-against-ground-truth" class="table-of-contents__link toc-highlight">Verification against ground truth</a></li><li><a href="#open-to-what-comes-next" class="table-of-contents__link toc-highlight">Open to what comes next</a></li></ul></li><li><a href="#references" class="table-of-contents__link toc-highlight">References</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentation</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/dev/docs/get-started/">Get Started</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/manual/intro/">Manual</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/performance/">Performance</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/publications/">Publications</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Development</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/dev/docs/development/buildguide-cmake/">Build from Source</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/development/contribute/">Contribute</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/api/">API Reference</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/examples/">Examples</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Community</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/mne-tools/mne-cpp" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/cite/">How to Cite</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/code-signing-policy/">Code signing policy</a></li><li class="footer__item"><a class="footer__link-item" href="/dev/docs/overview/#legal-notice">Legal Notice</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 MNE-CPP. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
