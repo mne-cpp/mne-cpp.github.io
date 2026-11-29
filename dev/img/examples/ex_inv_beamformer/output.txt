@@ -66,4 +66,11 @@ InvDICS::makeDICS - Done. 1 frequency filters computed.
   ok   InvDICS: DICS power for a 10 Hz CSD matches mne.beamformer.apply_dics_csd
   ok   InvRapMusic/InvPwlRapMusic/InvDipolePair: the exhaustive scan finds sources 10 and 50 (correlation 1), Powell a pair at 0.9962
   ok   InvTrapMusic: TRAP-MUSIC finds both sources one at a time, oriented along z
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/mne-cpp-test-data/subjects/sample/surf/lh.white
+[done]
 All beamformer checks passed.

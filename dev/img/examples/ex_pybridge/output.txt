@@ -1,4 +1,5 @@
 ok   progress lines are parsed without starting Python
   ok   PythonRunner passes arguments and parses [progress] lines
   ok   PythonTestHelper reads a matrix
+  ok   400 values computed by Python match C++ (max difference 0)
 All pybridge checks passed.

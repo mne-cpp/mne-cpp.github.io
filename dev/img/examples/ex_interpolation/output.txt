@@ -16,6 +16,7 @@ Line frequency is not defined
 	4 projection items activated.
 	SSP projectors applied to the evoked data
 	No baseline correction applied
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-trans.fif...
 Creating tag directory for resources/data/MNE-sample-data/subjects/sample/bem/sample-5120-5120-5120-bem.fif...
 	Completing triangulation info...
 Adding additional geometry info
@@ -27,7 +28,7 @@ Adding additional geometry info
 Adding additional geometry info
 [done]
 	3 BEM surfaces read
-Projecting duration: 1 ms 
-SCDC duration: 9 ms 
+Projecting duration: 0 ms 
+SCDC duration: 8 ms 
 Weight matrix duration: 4 ms 
 Real time interpol. : 0 ms

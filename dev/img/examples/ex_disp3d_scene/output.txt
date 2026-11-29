@@ -25,4 +25,5 @@ Adding additional geometry info
   ok   SensorFieldMapper: 50 fT contours, EEG map on bem_head
 QRhiWidget: QRhi is not supported on this platform.
   ok   BrainView switches between two panes and a single view
+	computing normals
 All disp3D scene checks passed.

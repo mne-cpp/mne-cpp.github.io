@@ -7,4 +7,5 @@ ok   BIDSPath builds the entity filename and its channels.tsv sidecar
   ok   EDF header: 25 signals, EEG Fp1 physical max 175946
   ok   BidsRawData applies channels.tsv (bad P4), events.tsv, electrodes.tsv and the sidecar
   ok   write() then read() keeps bads, events and 10/10 electrode positions
+  ok   BrainVision and EDF copies read back the original samples (max difference 0 and 0)
 All bids checks passed.

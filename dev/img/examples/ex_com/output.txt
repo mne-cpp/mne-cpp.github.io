@@ -12,6 +12,36 @@ no server: Connection refused
 Serial ports of this machine, USB-serial adapters first:
   /dev/ttyS0
   /dev/ttyS1
+  /dev/ttyS10
+  /dev/ttyS11
+  /dev/ttyS12
+  /dev/ttyS13
+  /dev/ttyS14
+  /dev/ttyS15
+  /dev/ttyS16
+  /dev/ttyS17
+  /dev/ttyS18
+  /dev/ttyS19
   /dev/ttyS2
+  /dev/ttyS20
+  /dev/ttyS21
+  /dev/ttyS22
+  /dev/ttyS23
+  /dev/ttyS24
+  /dev/ttyS25
+  /dev/ttyS26
+  /dev/ttyS27
+  /dev/ttyS28
+  /dev/ttyS29
   /dev/ttyS3
+  /dev/ttyS30
+  /dev/ttyS31
+  /dev/ttyS4
+  /dev/ttyS5
+  /dev/ttyS6
+  /dev/ttyS7
+  /dev/ttyS8
+  /dev/ttyS9
   ok   a missing port is no_such_file_or_directory
+UDP: a device streams 200 numbered samples over loopback
+  ok   200 of 200 datagrams arrived in order with the value sent

@@ -52,3 +52,8 @@ Desired compensation matrix (kind = 2) not found
 Cannot create compensator C2
 Desired compensation matrix (kind = 2) not found
 Appropriate forward operator compensator created.
+Creating tag directory for src/examples/ex_cancel_noise/../../tests/test_mne_ctf_comp_python/data/ctf_grade0_raw.fif...
+Line frequency is not defined
+	Read 5 compensation matrices
+	Range : 0 ... 20  =      0.000 ...     0.042 secs
+CTF recording: compensation grade 0 -> 3 lowers the RMS of the 7 MEG channels from 2320 fT to 143 fT.

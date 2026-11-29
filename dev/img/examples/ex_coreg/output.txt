@@ -1,0 +1,22 @@
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-trans.fif...
+Creating tag directory for resources/data/MNE-sample-data/subjects/sample/bem/sample-head.fif...
+	Completing triangulation info...
+Adding additional geometry info
+[done]
+	1 BEM surfaces read
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
+[mne::discardOutliers] 1 digitizers discarded.
+[mne::icp] ICP iteration 1 with RMSE: 2.670429 mm.
+[mne::icp] ICP was successful and converged after 2 iterations with RMSE dist: 2.5508711 mm.
+transHeadMri:
+Coordinate transformation: head -> MRI (surface RAS)
+	 0.999171  0.011611  0.039015	   1.65 mm
+	 0.012924  0.818377 -0.574536	  10.00 mm
+	-0.038600  0.574564  0.817549	 -27.71 mm
+	 0.000000  0.000000  0.000000      1.00
+transHeadMriRef:
+Coordinate transformation: head -> MRI (surface RAS)
+	 0.999310  0.012759  0.034894	   2.07 mm
+	 0.009985  0.812405 -0.583009	  11.30 mm
+	-0.035787  0.582954  0.811716	 -27.56 mm
+	 0.000000  0.000000  0.000000      1.00

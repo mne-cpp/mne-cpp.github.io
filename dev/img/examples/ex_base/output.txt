@@ -5,6 +5,7 @@ channel MEG 0113 is flat
   ok   FileByteStream read back the big-endian samples
   ok   MemoryByteStream stores values most significant byte first
   ok   ThreadPool mapped the channels in order
+  ok   ThreadPool computed the RMS of 48 sine channels, each about 1/sqrt(2)
   ok   string helpers parsed the line
   ok   CommandLineParser read the options and the file
   ok   JsonDocument parsed, edited and wrote the configuration

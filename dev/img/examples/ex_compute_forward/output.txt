@@ -149,8 +149,22 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took: 2527 ms.
-The computation took: 8405 ms.
-Storing the fwd solution took: 253 ms.
-Reading the fwd solution took: 236 ms.
-The recomputation took: 6813 ms.
+The initialization took: 2003 ms.
+The computation took: 5390 ms.
+Storing the fwd solution took: 199 ms.
+Reading the fwd solution took: 194 ms.
+The recomputation took: 3941 ms.
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.inflated
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.inflated
+[done]

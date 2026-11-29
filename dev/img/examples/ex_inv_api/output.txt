@@ -505,4 +505,11 @@ Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
   ok   InvTfMxne: 3 V1 sources, including the strongest MxNE source 8
   ok   tokenize/fromTokens: 126 tokens carry 5 x 10 samples and the dipole, coupling and connectivity layers
   ok   InvSourceEstimateIO/InvSourceEstimate: CSV and .stc round trips
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/mne-cpp-test-data/subjects/sample/surf/lh.white
+[done]
 All inv checks passed.

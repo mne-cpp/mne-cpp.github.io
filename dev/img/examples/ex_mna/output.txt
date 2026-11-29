@@ -5,4 +5,5 @@ MnaRegistryLoader: Loaded 2 ops from /tmp/ex_mna/ex-registry.json (provider: ex_
   ok   MnaGraphExecutor: shift::out = 6.5, then 5.5 after the binding sets gain to 5
   ok   MnaVerification: FAIL [error]: Output is positive
   ok   MnaIO round-trips the 3-node pipeline through .mna and .mnx
+  ok   200 incremental runs follow clamp(2 x(t-1), 0, 5) x(t) + 0.5 (max error 0)
 All mna checks passed.

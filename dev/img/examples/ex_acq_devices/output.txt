@@ -1,4 +1,4 @@
-QRhiWidget: QRhi is not supported on this platform.
-QRhiWidget: No QRhi
-QRhiWidget: No QRhi
-QRhiWidget: No QRhi
+Creating tag directory for /tmp/mne_acq_recordings/synthetic_gallery_raw.fif...
+Line frequency is not defined
+	Range : 0 ... 3999  =      0.000 ...     3.999 secs
+recorded 4000 samples and 3 events of synthetic:// into synthetic_gallery_raw.fif, read back 9 x 4000
