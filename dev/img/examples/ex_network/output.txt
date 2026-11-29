@@ -1,0 +1,19 @@
+UDP: a device sends datagrams to a port
+  ok   one datagram of 12 bytes arrives
+  ok   no second one: timed_out
+TCP: serve a client and answer what it sends
+  ok   the server read the request of its client
+UDP: answer whoever sent a datagram
+  ok   the service answered the sender of the query
+TCP: nothing serves port 1 of this machine
+no server: Connection refused
+  ok   connecting fails with the system's reason
+  ok   an unknown host is host_unreachable
+Serial ports of this machine, USB-serial adapters first:
+  /dev/ttyS0
+  /dev/ttyS1
+  /dev/ttyS2
+  /dev/ttyS3
+  ok   a missing port is no_such_file_or_directory
+UDP: a device streams 200 numbered samples over loopback
+  ok   200 of 200 datagrams arrived in order with the value sent
