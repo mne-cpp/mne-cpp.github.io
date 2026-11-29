@@ -1,0 +1,10 @@
+Fiducial captured: NAS  (-90.76944, 41.96334, 44.269657) mm
+Fiducial captured: LPA  (48.767998, -87.30234, 44.269657) mm
+  LPA ↔ NAS: 190.21123 mm
+Fiducial captured: RPA  (11.85926, 99.29368, 10.72896) mm
+  RPA ↔ LPA: 193.14581 mm
+  RPA ↔ NAS: 122.24728 mm
+Registration succeeded (analytical paired).
+  ok   PolhemusCoregistration maps the LPA captured at a stylus button press onto its model position
+  ok   AcquiredPoints keeps Cz after undoing the head-shape point
+All Polhemus checks passed.

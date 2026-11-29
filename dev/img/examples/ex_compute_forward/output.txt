@@ -1,12 +1,11 @@
-Opening raw data resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) idle
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-Ready.
 Source space                 : resources/data/MNE-sample-data/subjects/sample/bem/sample-oct-6-src.fif
 MRI -> head transform source : resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif
 Measurement data             : resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif
@@ -76,10 +75,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-1 source space points omitted because they are outside the inner skull surface.
-331 source space points omitted because of the    5.0-mm distance limit.
 2 source space points omitted because they are outside the inner skull surface.
 364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...
@@ -103,31 +102,28 @@ normals and neighboring triangles...
 Thank you for waiting.
 
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+No coils to duplicate
 Composing the field computation matrix...
 [done]
-10 processors. I will use 6 threads : 2 source spaces x 3 source components.
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-10 processors. I will use 6 threads : 2 source spaces x 3 source components.
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing EEG at 7498 source locations (free orientations)...
 done.
 Creating tag directory for resources/data/mne-cpp-test-data/Result/sample_audvis-meg-eeg-oct-6-fwd.fif...
-Reading forward solution from resources/data/mne-cpp-test-data/Result/sample_audvis-meg-eeg-oct-6-fwd.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/Result/sample_audvis-meg-eeg-oct-6-fwd.fif...
-	Reading a source space...
+Reading forward solution from resources/data/mne-cpp-test-data/Result/sample_audvis-meg-eeg-oct-6-fwd.fif...
 	Computing patch statistics...
 	Patch information added...
-	[done]
 	Completing triangulation info...
 [done]
 	Completing selection triangulation info...
 [done]
 	Completing triangle and vertex neighboring info...
 [done]
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
 	Completing triangulation info...
 [done]
 	Completing selection triangulation info...
@@ -137,26 +133,24 @@ Creating tag directory for resources/data/mne-cpp-test-data/Result/sample_audvis
 	2 source spaces read
 MEG solution found
 EEG solution found
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read MEG forward solution (7498 sources, 306 channels, free orientations)
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read EEG forward solution (7498 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined
 	Source spaces transformed to the forward solution coordinate frame
 	Cartesian source orientations...
 [done]
+No coils to duplicate
 Composing the field computation matrix...
 [done]
-10 processors. I will use 6 threads : 2 source spaces x 3 source components.
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took:  1723  ms.
-The computation took:  35997  ms.
-Storing the fwd solution took:  1002  ms.
-Reading the fwd solution took:  460  ms.
-The recomputation took:  30921  ms.
-Line frequency is not defined
-No coils to duplicate
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-No coils to duplicate
+The initialization took: 2464 ms.
+The computation took: 7740 ms.
+Storing the fwd solution took: 231 ms.
+Reading the fwd solution took: 242 ms.
+The recomputation took: 6044 ms.

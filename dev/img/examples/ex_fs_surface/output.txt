@@ -1,0 +1,42 @@
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.pial
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.pial
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.inflated
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.inflated
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.white
+[done]
+Reading surface...
+	computing normals
+	
+Reading curvature...
+[done]
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.white
+[done]

@@ -1,0 +1,4 @@
+ok   progress lines are parsed without starting Python
+  ok   PythonRunner passes arguments and parses [progress] lines
+  ok   PythonTestHelper reads a matrix
+All pybridge checks passed.

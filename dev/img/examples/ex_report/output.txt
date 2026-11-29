@@ -1,0 +1,4 @@
+ok   Report renders key-value, table, text, figure and code sections to HTML
+  ok   the figure is embedded and a table of contents links the sections
+  ok   Report saves the page
+All report checks passed.

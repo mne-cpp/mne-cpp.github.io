@@ -1,11 +1,10 @@
-Opening raw data resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
 	Read a total of 3 projection items:
 		PCA-v1 (1 x 102) idle
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
-Ready.
 Filtering...Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
 Filtering and writing block 25800 to 27745
 Filtering and writing block 27746 to 29691
@@ -94,4 +93,10 @@ Filtering and writing block 187318 to 189263
 Filtering and writing block 189264 to 191209
 Filtering and writing block 191210 to 192599
 [done]
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_filt_raw.fif...
 Line frequency is not defined
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+	Range : 25800 ... 192599  =     42.956 ...   320.670 secs

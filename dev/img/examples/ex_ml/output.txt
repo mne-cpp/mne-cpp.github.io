@@ -1,11 +1,6 @@
 ok   MlTensor: {2, 3} from Eigen, reshape shares data, matrix() maps it back
-2026-11-07 02:09:53.124 ex_ml[16818:3104106] 2026-11-07 02:09:53.124196 [W:onnxruntime:mne-cpp, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
-MlOnnxModel::load – Session created for src/examples/ex_ml/data/affine_softmax.onnx (1 inputs, 1 outputs)
+[0;93m2026-11-29 04:57:48.618153539 [W:onnxruntime:mne-cpp, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
   ok   MlOnnxModel: p(task) = 0.331812, 0.997648 match NumPy; classes 'rest,task'
-[MLTrainer] Running training script: "/var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_ml-JTntpf/train.py"
-[PythonRunner] Launching: "python3" "-u /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_ml-JTntpf/train.py 5"
-[Python stdout] "trained on 5 epochs"
-[PythonRunner] Script finished successfully.
-[MLTrainer] Missing Python packages: "no_such_package_xyz"
+[MLTrainer] Missing Python packages: no_such_package_xyz
   ok   MLTrainer runs the script with its arguments and reports the missing package
 All ml checks passed.

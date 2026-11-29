@@ -1,5 +1,6 @@
-Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
+Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
+Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
 		PCA-v2 (1 x 102) active
@@ -15,24 +16,19 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	4 projection items activated.
 	SSP projectors applied to the evoked data
 Applying baseline correction ... (mode: mean)
-[Numerics::rescale] Applying baseline correction ... (mode: mean)
 evoked first -120; last 300
-Reading forward solution from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
-	Reading a source space...
+Reading forward solution from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
 	Computing patch statistics...
 	Patch information added...
-	[done]
 	Completing triangulation info...
 [done]
 	Completing selection triangulation info...
 [done]
 	Completing triangle and vertex neighboring info...
 [done]
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
 	Completing triangulation info...
 [done]
 	Completing selection triangulation info...
@@ -42,7 +38,11 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	2 source spaces read
 MEG solution found
 EEG solution found
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read MEG forward solution (7498 sources, 306 channels, free orientations)
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read EEG forward solution (7498 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined
 	Source spaces transformed to the forward solution coordinate frame
@@ -197,6 +197,7 @@ Cluster Left Hemisphere
 3 Cluster(s)...
 [added]
 	Cluster 43 / 76 Medial_wall...
+failed! FsLabel contains no sources.
 	Cluster 44 / 76 Pole_occipital...
 1 Cluster(s)...
 [added]
@@ -423,6 +424,7 @@ Cluster Right Hemisphere
 4 Cluster(s)...
 [added]
 	Cluster 43 / 76 Medial_wall...
+failed! FsLabel contains no sources.
 	Cluster 44 / 76 Pole_occipital...
 2 Cluster(s)...
 [added]
@@ -528,15 +530,11 @@ Clustering...
 [done]
 Computing inverse operator with 364 channels.
 Created an SSP operator (subspace dimension = 4)
-Setting small MEG eigenvalues to zero.
-Not doing PCA for MEG
-Setting small EEG eigenvalues to zero.
-Not doing PCA for EEG
 Creating non pca whitener.
 	Total rank is 360
 	Creating the depth weighting matrix...
 	203 planar channels
-	limit = 412/411 = 8.709845
+	limit = 412/411 = 8.583516
 	scale = 2.43458e-08 exp = 0.8
 	Computing inverse operator with 364 channels.
 	Creating the source covariance matrix
@@ -544,8 +542,8 @@ Creating non pca whitener.
 	Whitening the forward solution.
 	Adjusting source covariance matrix.
 Computing SVD of whitened and weighted lead field matrix.
-	largest singular value = 4.208897
-	scaling factor to adjust the trace = 563445650834065216.000000
+	largest singular value = 4.233686
+	scaling factor to adjust the trace = 561817138534028288.000000
 	Set minimum norm method to dSPM.
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 55
@@ -561,33 +559,24 @@ Picked 364 channels from the data
 combining the current components...
 (dSPM)...
 [done]
-resultClassLimits = 0.0715277
-  2.58582
-   5.1001
-  7.61439
-  10.1287
-   12.643
-  15.1573
-  17.6715
-  20.1858
-  22.7001
-  25.2144
-resultFrequency = 260
- 87
- 28
- 12
- 15
-  4
-  1
-  1
-  1
+resultClassLimits = 0.127461
+ 2.61946
+ 5.11146
+ 7.60346
+ 10.0955
+ 12.5875
+ 15.0795
+ 17.5715
+ 20.0635
+ 22.5555
+ 25.0475
+resultFrequency = 262
+ 86
+ 25
+ 17
+ 10
+  5
   2
-Line frequency is not defined
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-Warning in check_matching_chnames_conventions - chNamesA list is empty. Nothing to compare
-Warning in check_matching_chnames_conventions - chNamesB list is empty. Nothing to compare
-failed! FsLabel contains no sources.
-failed! FsLabel contains no sources.
+  1
+  0
+  3

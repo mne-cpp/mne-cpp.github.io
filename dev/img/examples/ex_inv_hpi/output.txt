@@ -1,8 +1,5 @@
-Opening raw data resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
-
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
 	Range : 6600 ... 12720  =     11.000 ...    21.200 secs
-Ready.
 84 coil definitions read
   ok   InvSensorSetCreator/InvSensorSet: 306 MEG sensors with 8 integration points each
 84 coil definitions read

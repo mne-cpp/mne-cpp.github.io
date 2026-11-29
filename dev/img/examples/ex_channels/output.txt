@@ -1,0 +1,6 @@
+ok   SelectionIO .sel round trip
+  ok   10-20 montage: 21 electrodes, Cz at (0.4, -9.2, 100.2) mm
+Best-fitting sphere: origin (0.000720353564247489, -0.016442567110061646, -0.002356644021347165), radius 0.098460175
+  ok   LayoutMaker: Cz at (-0.0395767, 0.901362), Fp1 front-left, O1 back, T8 right
+  ok   LayoutLoader reads the electrode names, positions and unit of an .elc file
+All channels checks passed.

@@ -1,0 +1,14 @@
+ok   the filter response is -3 dB at its cut-off
+  ok   a figure was recorded and a line plot written as SVG and PNG
+  ok   the figure's text is in its SVG document
+  ok   the figure's rectangle is filled in its image
+  ok   a click selects the sensor under it
+  ok   the topomap is symmetric around 0 and zero between opposite sensors
+  ok   the tile is found at its centre
+  ok   a value beyond the range is clamped and heard once
+  ok   the baseline range waits for the baseline switch
+  ok   a click on a compensator's check box chooses its grade
+  ok   text is typeset in the bundled font, kerned
+        installed UI font: DejaVu Sans
+  ok   the brain scene is rendered on the CPU
+  ok   the example's files were removed

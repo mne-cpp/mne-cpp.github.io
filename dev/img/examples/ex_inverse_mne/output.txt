@@ -1,5 +1,6 @@
-Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
+Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
+Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
 		PCA-v2 (1 x 102) active
@@ -15,12 +16,14 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	4 projection items activated.
 	SSP projectors applied to the evoked data
 Applying baseline correction ... (mode: mean)
-[Numerics::rescale] Applying baseline correction ... (mode: mean)
-Reading inverse operator decomposition from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-meg-eeg-inv.fif...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-meg-eeg-inv.fif...
+Reading inverse operator decomposition from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-meg-eeg-inv.fif...
 	Reading inverse operator info...
 [done]
 	Reading inverse operator decomposition...
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FiffStream::read_named_matrix - Number of columns in matrix data and column names do not match
+FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
 [done]
 	364 x 364 full covariance (kind = 1) found.
 	Read a total of 4 projection items:
@@ -36,14 +39,10 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	22494 x 22494 diagonal covariance (kind = 5) found.
 	Depth priors read.
 Did not find the desired covariance matrix
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
 	2 source spaces read
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
@@ -80,7 +79,3 @@ part ( block( 0, 0, 10, 10) ) of the inverse solution:
  1.41397  1.09536 0.732566 0.376361  0.32966 0.682901  1.07841  1.43884  1.73419   1.9445
 tmin = -0.199795 s
 tstep = 0.001665 s
-Line frequency is not defined
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-FiffStream::read_named_matrix - Number of columns in matrix data and column names do not match
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match

@@ -1,0 +1,4 @@
+QRhiWidget: QRhi is not supported on this platform.
+QRhiWidget: No QRhi
+QRhiWidget: No QRhi
+QRhiWidget: No QRhi

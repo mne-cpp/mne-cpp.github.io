@@ -1,33 +1,21 @@
-Opening raw data resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
-
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Line frequency is not defined
-
 	Read a total of 4 projection items:
-
 		PCA-v1 (1 x 102) idle
-
 		PCA-v2 (1 x 102) idle
-
 		PCA-v3 (1 x 102) idle
-
 		Average EEG reference (1 x 60) idle
-
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-Ready.
 84 coil definitions read
   ok   FwdCoilSet/FwdCoil: 306 accurate MEG coils, MEG0113 a planar gradiometer with 8 points
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
 	Triangle 
 normals and neighboring triangles...
 [done]
-
 	Vertex neighbors...
 [done]
-
 	Distances between neighboring vertices...
 [15360 distances done]
-
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
 
 Loaded linear collocation BEM solution from resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif
@@ -59,13 +47,12 @@ Do not scale the electrode locations to scalp
 Accurate field computations
 Do computations in head coordinates.
 Free source orientations
-Destination for the solution : /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif
+Destination for the solution : /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif
 Source space will be restricted to sources in 1 labels
 Reading resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
 Read 2 source spaces a total of 8196 active source locations
-Processed label file /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-lh.label
-
+Processed label file /tmp/ex_fwd_api-FlFOwC/V1-lh.label
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
 Coordinate transformation: MRI (surface RAS) -> head
@@ -93,108 +80,74 @@ done.
 Using the equivalent source approach in the homogeneous sphere for EEG
 Computing EEG at 78 source locations (free orientations, no threads)...
 done.
-Creating tag directory for /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif...
+Creating tag directory for /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif...
   ok   ComputeFwd: 78 V1 sources, 366 channels, sphere-model gain matches mne
-Reading forward solution from /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif...
-Creating tag directory for /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif...
-	Reading a source space...
+Creating tag directory for /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif...
+Reading forward solution from /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif...
 	Computing patch statistics...
 	Patch information added...
-	[done]
-
 	Completing triangulation info...
 [done]
-
 	Completing selection triangulation info...
 [done]
-
 	Completing triangle and vertex neighboring info...
 [done]
-
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
-
 	Completing triangulation info...
 [done]
-
 	Completing selection triangulation info...
 [done]
-
 	Completing triangle and vertex neighboring info...
 [done]
-
 	2 source spaces read
-
 MEG solution found
 EEG solution found
 FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-
 	Read MEG forward solution (78 sources, 306 channels, free orientations)
 FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-
 	Read EEG forward solution (78 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined
 	Source spaces transformed to the forward solution coordinate frame
 	Cartesian source orientations...
 [done]
-Reading forward solution from /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif...
-Creating tag directory for /var/folders/lk/dqv220515jx568p47_pgxkm80000gn/T/ex_fwd_api-IhGenl/V1-fwd.fif...
-	Reading a source space...
+Creating tag directory for /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif...
+Reading forward solution from /tmp/ex_fwd_api-FlFOwC/V1-fwd.fif...
 	Computing patch statistics...
 	Patch information added...
-	[done]
-
 	Completing triangulation info...
 [done]
-
 	Completing selection triangulation info...
 [done]
-
 	Completing triangle and vertex neighboring info...
 [done]
-
-	Reading a source space...
 	Computing patch statistics...
 	Patch information added...
-	[done]
-
 	Completing triangulation info...
 [done]
-
 	Completing selection triangulation info...
 [done]
-
 	Completing triangle and vertex neighboring info...
 [done]
-
 	2 source spaces read
-
 	2 bad channels ( 
-"MEG2443" 
-"EEG053" 
+"MEG 2443" 
+"EEG 053" 
 ) read
 MEG solution found
 EEG solution found
 FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-
 	Read MEG forward solution (78 sources, 306 channels, free orientations)
 FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
-
 	Read EEG forward solution (78 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined
 	Source spaces transformed to the forward solution coordinate frame
 	Cartesian source orientations...
 [done]
 	364 out of 366 channels remain after picking
-  ok   Fwd::read_forward_solution reads all 366 rows back; bExcludeBads drops the 2 bads
+  ok   MNEForwardSolution reads all 366 rows back; exclude_bads drops the 2 bads
 All fwd checks passed.

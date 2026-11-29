@@ -8,4 +8,6 @@ ok   pinv = numpy.linalg.pinv (max error 1.9984e-15)
   ok   Rosenbrock minimum (1, 1) after 189 evaluations
   ok   KMeans finds both groups and their means
   ok   TPS warp reproduces the translation (max error 7.45058e-08)
+  ok   text matrix round trip is bit-identical
+  ok   MAT-file holds both variables
 All math checks passed.

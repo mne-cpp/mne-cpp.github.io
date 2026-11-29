@@ -1,14 +1,11 @@
-Opening raw data resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) idle
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-Ready.
-4 projection items activated
-Created an SSP operator (subspace dimension = 4)
 Read 3005 samples.
  -7.8953e-16  -7.5617e-16 -9.86807e-16 -1.70061e-15 -2.37518e-15 -2.77201e-15 -3.25573e-15 -3.90999e-15 -4.25906e-15 -4.06957e-15
  4.00059e-16  1.02682e-15   1.2776e-15  1.16745e-15  8.57991e-16  2.94696e-16 -2.24068e-16 -1.59346e-17  8.28144e-16  1.30618e-15
@@ -20,4 +17,3 @@ Read 3005 samples.
  5.64595e-16 -2.12245e-16 -1.13634e-15 -7.81882e-16  2.89788e-16  4.12537e-16 -8.44747e-16 -2.55205e-15 -3.66692e-15  -3.5697e-15
 -1.05077e-17 -4.81108e-17 -4.46854e-17  2.35428e-18  3.60151e-17  3.13664e-17  2.64341e-17  5.42459e-17  1.01874e-16  1.40898e-16
  6.84132e-16   1.3094e-15  1.81239e-15  2.09358e-15  1.97817e-15  1.49776e-15  1.07955e-15  1.09768e-15  1.33806e-15  1.21785e-15
-Line frequency is not defined

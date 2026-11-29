@@ -1,14 +1,10 @@
-Opening raw data resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
 	Read a total of 3 projection items:
 		PCA-v1 (1 x 102) idle
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
-Ready.
-Channels found for layout: 204
-best fitting sphere:
-torigin: 0, 0, 0; tradius: 0
-Successfully wrote the layout file.
-Line frequency is not defined
-Maximum number of evaluations exceeded.
+Read 204 sensor positions
+Best-fitting sphere: origin (1.4533143257722259e-06, 0.014854032546281815, 0.011184271425008774), radius 0.12240472
+Wrote makeLayout_default.lout

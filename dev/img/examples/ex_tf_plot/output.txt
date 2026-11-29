@@ -1,5 +1,6 @@
-Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
+Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
+Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
 		PCA-v2 (1 x 102) active
@@ -15,4 +16,3 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	4 projection items activated.
 	SSP projectors applied to the evoked data
 	No baseline correction applied
-Line frequency is not defined

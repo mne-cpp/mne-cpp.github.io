@@ -1,4 +1,4 @@
-ok   DPSS concentration ratios = scipy (max error 6.66134e-16)
+ok   DPSS concentration ratios = scipy (max error 3.33067e-16)
   ok   DPSS tapers are orthonormal
   ok   multitaper PSD at 20/55 Hz 0.316593/0.0791349 = mne, integral 0.624795
   ok   multitaper TFR: 9 windows, strongest band near 20 Hz

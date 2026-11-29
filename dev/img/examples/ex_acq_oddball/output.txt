@@ -1,0 +1,22 @@
+check electrode EEG 003: 11 kOhm
+  check electrode EEG 004: 11 kOhm
+  check electrode EEG 005: 14 kOhm
+Synthetic oddball session, seed 7
+  synthetic: 9 channels (8 EEG) at 1000 Hz
+
+  setting gain          Multiplies every EEG/MEG sample from the next block on.
+  command inject_event  Writes an event with the given code at the next block; returns its sample.
+  command refresh_info  Publishes the stream description again, from the next block on; returns its version.
+  status  samples       Samples of the first stream produced so far, updated every second.
+
+  331 standards, 68 targets; strongest effect at EEG 001
+  N100 of the standards      -5.0 uV at 106 ms
+  P300, target - standard     9.3 uV at 375 ms, standard error 0.87 uV, t = 10.7
+
+  residual noise of the target average (plus-minus average, RMS over all EEG channels and lags)
+    trials     measured    sigma/sqrt(N)
+         4      2.88 uV          2.72 uV
+         8      2.50 uV          2.26 uV
+        16      1.43 uV          1.55 uV
+        32      0.88 uV          1.10 uV
+        64      0.69 uV          0.79 uV

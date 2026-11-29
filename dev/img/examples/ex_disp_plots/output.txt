@@ -1,8 +1,10 @@
 ok   ColorMap viridis, jet and cool match matplotlib to 1-5 levels
   ok   Bar heights 38, 158, 78, 118 px for counts 5, 20, 10, 15
   ok   Spline draws its curve
-  ok   LinePlot spans 193 px vertically for a full sine period
-  ok   ImageSc maps the first and last columns to the ends of viridis (x 44 and 292)
+  ok   LinePlot spans 277 px vertically for a full sine period
+  ok   ImageSc maps the first and last columns to the ends of viridis (x 43 and 292)
   ok   Plot renders axes and data
   ok   TFplot draws the 20-30 Hz band in the top colour over a bottom-colour background
+  ok   FilterPlot marks the two edges of the band pass in red
+  ok   SvgWriter writes the line plot as an SVG document with paths
 All disp plot checks passed.

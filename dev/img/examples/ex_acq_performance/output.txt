@@ -1,0 +1,34 @@
+MNE-CPP acquisition (mne_acq 3e9e14a) - standard C++20 only, no Qt, no Eigen on the data path
+
+Part 1 - closed-loop recording and stimulation on one card (one clock): a spike on channel 0
+         triggers a biphasic pulse 3 ms later; three readers share the input ring
+
+  running for 10.0 s ...
+
+  t = 10.0 s    in: 1024 ch x 30 kHz int16 = 61.4 MB/s    out: 1 stim ch, same clock
+  Recorder    Lossless      614.4 MB, 300000 x 1024 samples checked: 0 wrong, 0 lost
+                          spike markers: 100 at the right sample, 0 wrong
+  Display     Latest      ▄▅▅▅▅▆▆▆▇▇▇▇▇▇▇▇▇▇▇▇█▇▆▆▆▅▅▅▅▄▄▄▃▃▃▂▂▂▁▁▁▁▁▁█▁▁▁▁▁▁▁▂▂▂▃▃▃▃▄  ch 0
+                          RMS ch 0/256/512/768: 1212 1073 1070 1072 counts (last 250 ms)
+  Controller  LowLatency  wake after commit: p50 1 us  p99 1 us  p99.9 2 us  max 40 us
+                          spikes 100 injected, 100 detected -> 100 stimuli scheduled, 0 refused late
+  Stimulator  output      100 pulses on the exact sample (spike + 3.000 ms), 0 misplaced,
+                          0 samples off the biphasic shape, 0 dropped by the card as late
+  Data path   heap allocations after start: 0
+
+  PASS: every sample bit-exact and none lost, every stimulus on its exact sample or
+        refused or dropped as late, never truncated or shifted; no heap allocation on the data path
+
+Part 2 - sustained throughput, the card writes 1 ms blocks into the ring by DMA (no host copy);
+         per stream: a Lossless recorder that checksums every byte, a Latest display and a
+         LowLatency reader (2.0 s per row)
+
+  device class                              offered   recorded   lost  checksum wake p50/p99/p99.9  allocs
+  64-ch EEG, 1 kHz float32                 0.3 MB/s   0.3 MB/s      0        ok           1/1/2 us       0
+  256-ch HD-EEG/OPM, 5 kHz float32         5.1 MB/s   5.1 MB/s      0        ok           1/1/2 us       0
+  1000-ch array, 20 kHz float32           80.0 MB/s  80.0 MB/s      0        ok           1/1/2 us       0
+  4 x 384-ch probes, 30 kHz int16         92.2 MB/s  92.2 MB/s      0        ok           1/2/2 us       0
+  32-coil MR receiver, 10 MS/s cint16     1.28 GB/s  1.28 GB/s      0        ok           1/2/3 us       0
+  4-ch digitizer card, 250 MS/s int16     2.00 GB/s  2.00 GB/s      0        ok           1/2/2 us       0
+
+  Lost samples are counted exactly per reader; the producer never waits for a slow reader.
