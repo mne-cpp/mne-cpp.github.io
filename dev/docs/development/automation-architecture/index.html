@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.5b76b575.css">
-<script src="/dev/assets/js/runtime~main.daca19d8.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.02411d2b.js" defer="defer"></script>
 <script src="/dev/assets/js/main.dc25e1a6.js" defer="defer"></script>
 </head>
 <body>
@@ -108,8 +108,9 @@ with progress and cancellation, emits events, and records every invocation:</p>
 <p>The history is an MNA graph: it saves as a reproducible pipeline, and an MNA file can
 be replayed through the same <code>dispatch</code>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-new-library">One new library<a href="#one-new-library" class="hash-link" aria-label="Direct link to One new library" title="Direct link to One new library" translate="no">​</a></h3>
-<p>The design adds one library, <code>mne_engine</code>, and no further granular ones (see
-<a class="" href="/dev/docs/development/library-architecture/">Library Architecture</a>). It holds the
+<p>The design adds one library, <code>mne_engine</code>, and no further granular ones; the
+<a class="" href="/dev/docs/development/library-architecture/">Library Architecture</a> describes where it sits among the
+others. It holds the
 engine, the registry, setups, the control channel and the node interface, and it takes
 over the real-time nodes now in <code>mne_dsp</code> (<code>dsp/rt</code>) and the execution of MNA graphs,
 so offline and real-time graphs share one executor. Domain libraries keep their
@@ -196,7 +197,7 @@ its own and the MNE Scan window attaches to it, so closing or restarting the win
 does not interrupt a recording.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="control-channel">Control channel<a href="#control-channel" class="hash-link" aria-label="Direct link to Control channel" title="Direct link to Control channel" translate="no">​</a></h3>
 <p>A running engine can open a control channel: JSON-RPC 2.0 over loopback TCP or a
-local socket (Unix socket or named pipe), using the transports in <code>mne_com</code>, with a
+local socket (Unix socket or named pipe), using the transports in <code>mne_network</code>, with a
 random token. A WebSocket endpoint is added only for browser clients. The channel is
 off by default and enabled per launch (<code>--control</code>) or in the preferences. Methods are
 the registry entries plus <code>setup.*</code> and <code>observe.*</code>, and what only a running
@@ -289,9 +290,9 @@ stderr and OpenTelemetry.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="code-python-and-computer-use">Code, Python and computer use<a href="#code-python-and-computer-use" class="hash-link" aria-label="Direct link to Code, Python and computer use" title="Direct link to Code, Python and computer use" translate="no">​</a></h3>
 <p>Because results are typed, the registry also generates client libraries (Python and
-TypeScript) for people and for code-mode sandboxes. Through
-<a href="https://github.com/mne-cpp/mne-cpp/tree/staging/src/libs/mne/pybridge" target="_blank" rel="noopener noreferrer" class=""><code>mne_pybridge</code></a>
-and a bridge to MNE-Python, MNE-CPP commands are available from Python and notebooks
+TypeScript) for people and for code-mode sandboxes. Through the <code>python</code> library
+(<code>mne_pybridge</code> in 2.x, see <a class="" href="/dev/docs/development/library-architecture/">Library Architecture</a>) and a
+bridge to MNE-Python, MNE-CPP commands are available from Python and notebooks
 without separate bindings for each function. Driving the graphical interface
 by screenshots and clicks (computer use) keeps working as a last resort, but every
 action it could take is also available as a command, which is faster and checkable.</p>
@@ -386,7 +387,7 @@ by a person, a script or another agent.</li>
 brain-computer interfaces, come from the analysis tools. They are trained in C++ or
 in Python (<code>MLTrainer</code> runs the training scripts in <code>scripts/ml/training</code> in their
 own environment), exported to ONNX, evaluated on replayed recordings, and then run
-in MNE Scan or <code>mne_acq</code> with ONNX Runtime (<code>mne_ml</code>).</p>
+in MNE Scan or <code>mne_acq</code> with ONNX Runtime (<code>mne_ml_onnx</code>).</p>
 <p>Training and real-time use share their preprocessing: the offline pipeline uses the
 causal, streaming implementations of the same commands that run live, so a model sees
 the same features in real time as in training.</p>
