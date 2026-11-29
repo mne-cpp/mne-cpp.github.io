@@ -562,8 +562,8 @@ Creating non pca whitener.
 	Whitening the forward solution.
 	Adjusting source covariance matrix.
 Computing SVD of whitened and weighted lead field matrix.
-	largest singular value = 4.194377
-	scaling factor to adjust the trace = 225439359666383872.000000
+	largest singular value = 4.183255
+	scaling factor to adjust the trace = 224555866191046144.000000
 	Set minimum norm method to dSPM.
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 1
