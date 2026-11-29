@@ -1,5 +1,5 @@
 ok   channel_description: labels and units travel with the stream's full info
-  ok   stream_info: 3 channels at 250 Hz, served on port 37073
+  ok   stream_info: 3 channels at 250 Hz, served on port 40977
   ok   stream_inlet received 3 of 3 samples in order
   ok   resolve_stream finds the outlet by name
   ok   stream_inlet received 250 of 250 published samples unchanged
