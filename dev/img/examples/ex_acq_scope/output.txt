@@ -1,2 +1,2 @@
-views 331 (0 across the end of the input ring), 0 samples lost  |  pulses 4 scheduled, 2 written across the end of the output ring, 0 refused  |  played samples off the pulse: 0
+views 301 (0 across the end of the input ring), 0 samples lost  |  pulses 4 scheduled, 2 written across the end of the output ring, 0 refused  |  played samples off the pulse: 0
 PASS: every played sample on its scheduled pulse
