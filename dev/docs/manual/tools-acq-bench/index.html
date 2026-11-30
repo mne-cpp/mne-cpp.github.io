@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne_acq_bench | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/tools-acq-bench/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne_acq_bench | MNE-CPP"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/tools-acq-bench/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-acq-bench/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-acq-bench/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"Command-Line Tools","item":"https://mne-cpp.github.io/dev/docs/manual/tools-overview"},{"@type":"ListItem","position":3,"name":"mne_acq_bench","item":"https://mne-cpp.github.io/dev/docs/manual/tools-acq-bench"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.9ff39dbe.css">
-<script src="/dev/assets/js/runtime~main.acce9ec0.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.a60042e1.js" defer="defer"></script>
 <script src="/dev/assets/js/main.b68627ff.js" defer="defer"></script>
 </head>
 <body>
@@ -35,20 +35,26 @@ ten minutes each in CI with no lost sample, and a gap dropped on purpose must be
 <li class="">a delivered sample differs from the reference;</li>
 <li class="">a view is overwritten while it is held;</li>
 <li class="">fewer than 98 % of the samples of the nominal rate were committed over the run;</li>
-<li class="">a soak run loses any sample at all.</li>
+<li class="">a soak run loses any sample at all;</li>
+<li class=""><code>lsl</code>: samples pushed to the outlet never became stream samples (<code>upstream</code>): <code>lsl://</code> does not report a gap
+upstream of its ring, so only the payload shows it.</li>
 </ul>
+<p>The LSL outlet never has more than 1,024 samples in flight to <code>lsl://</code>, so a slow machine does not make the in-tree
+outlet drop its consumer, which it does when the consumer does not take its data within a second.</p>
 <p>With <code>--soak-gap n</code> the runs drop samples on purpose instead: after one second the checked reader stalls at
 sample P while the producer may commit up to sample P + n + ring capacity only, so the ring overwrites exactly
-n samples the reader has not taken. <code>synthetic://</code> and <code>fiff://</code> are held there by a second, gating reader, which
-lets the producer commit whole blocks of 64 samples only, so n is rounded up to whole blocks; <code>lsl://</code> is held by
-its outlet, which stops pushing at that sample. The reader must then report exactly these samples as lost, at one
-discontinuity, before the producer goes on. Rings hold at least 65,536 samples or 2 s, so gap runs use fast
-sources, which overrun the ring in 2 to 4 s: <code>synthetic://</code> with 4 EEG channels at 32,768 Hz, <code>fiff://</code> at
-64 times the file&#x27;s rate, and the LSL outlet with 4 channels at 32,768 Hz. A gap run lasts at least until one
-second after its gap.</p>
+n samples the reader has not taken. <code>synthetic://</code> and <code>fiff://</code> are held there by a second, gating reader that
+moves along with the checked reader and, for the gap, to P + n: the producer waits for space there and cannot run
+past it, however the threads are scheduled, and it commits whole blocks of 64 samples, so n is rounded up to whole
+blocks. <code>lsl://</code> is held by its outlet, which pushes up to that sample as fast as <code>lsl://</code> takes the samples and
+stops there. The reader must then report exactly the overwritten samples as lost, at one discontinuity, before the
+producer goes on. Rings hold at least 65,536 samples or 2 s, so <code>synthetic://</code> (4 EEG channels at 32,768 Hz) and
+<code>fiff://</code> (64 times the file&#x27;s rate) gap runs are paced fast enough to overrun the ring in 2 to 4 s; the LSL
+outlet stays at 1 kHz (4 channels). Gap runs check the loss accounting, not the rate, which the hold delays; a gap
+run lasts at least until one second after its gap.</p>
 <p>The exit code is 1 if any run fails. The JSON report (<code>&quot;mode&quot;: &quot;soak&quot;</code>) has one entry per run with <code>source</code>,
 <code>uri</code>, <code>channels</code>, <code>nominal_rate</code>, <code>rate</code>, <code>seconds</code>, <code>committed</code>, <code>samples</code> (delivered), <code>blocks</code> (views),
-<code>lost</code> (missing from the sequence), <code>reported</code>, <code>unreported</code>, <code>gaps</code> (discontinuities), <code>index_skipped</code>,
+<code>lost</code> (missing from the sequence), <code>reported</code>, <code>unreported</code>, <code>upstream</code>, <code>gaps</code> (discontinuities), <code>index_skipped</code>,
 <code>requested_gap</code>, <code>injected</code>, <code>mismatched</code>, <code>overruns</code>, <code>passed</code> and the <code>violations</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="exit-codes">Exit Codes<a href="#exit-codes" class="hash-link" aria-label="Direct link to Exit Codes" title="Direct link to Exit Codes" translate="no">​</a></h2>
 <table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>0</td><td>Success</td></tr><tr><td>1</td><td>Usage error, a stream run that lost, corrupted or did not deliver samples, a failed soak run, or the JSON report could not be written</td></tr></tbody></table>
