@@ -534,7 +534,7 @@ Creating non pca whitener.
 	Total rank is 360
 	Creating the depth weighting matrix...
 	203 planar channels
-	limit = 412/411 = 8.583516
+	limit = 412/411 = 8.709845
 	scale = 2.43458e-08 exp = 0.8
 	Computing inverse operator with 364 channels.
 	Creating the source covariance matrix
@@ -542,8 +542,8 @@ Creating non pca whitener.
 	Whitening the forward solution.
 	Adjusting source covariance matrix.
 Computing SVD of whitened and weighted lead field matrix.
-	largest singular value = 4.238095
-	scaling factor to adjust the trace = 563533231485398144.000000
+	largest singular value = 4.227617
+	scaling factor to adjust the trace = 563649264715916736.000000
 	Set minimum norm method to dSPM.
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 55
@@ -559,24 +559,24 @@ Picked 364 channels from the data
 combining the current components...
 (dSPM)...
 [done]
-resultClassLimits = 0.138237
- 2.61258
- 5.08692
- 7.56126
- 10.0356
- 12.5099
- 14.9843
- 17.4586
-  19.933
- 22.4073
- 24.8816
+resultClassLimits = 0.135175
+ 2.60977
+ 5.08436
+ 7.55895
+ 10.0335
+ 12.5081
+ 14.9827
+ 17.4573
+ 19.9319
+ 22.4065
+ 24.8811
 resultFrequency = 260
- 87
- 25
- 16
- 12
+ 86
+ 28
+ 15
+ 10
   5
-  0
-  2
-  1
   3
+  1
+  1
+  2

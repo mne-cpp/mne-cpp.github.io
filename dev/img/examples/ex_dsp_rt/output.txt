@@ -69,90 +69,90 @@ Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	203 planar channels
 	limit = 7616/7928 = 10.006490
 	scale = 3.15697e-08 exp = 0.8
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
   ok   RtInvOp follows each covariance and estimates 7928 sources
 	8 projection items activated.
 	Regularize EEG: 0.100000
@@ -160,15 +160,15 @@ FiffProj::make_projector - No projectors nproj=0
 	Regularize GRAD: 0.050000
 	Regularize MAG: 0.050000
 	Created an SSP operator for MAG (dimension = 3).
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
-FiffProj::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
 	Converting to surface-based source orientations...
 	Average patch normals will be employed in the rotation to the local surface coordinates...
 [done]
 Computing inverse operator with 305 channels.
-FiffProj::make_projector - No projectors nproj=0
-Warning in FiffCov::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
 Creating non pca whitener.
 	Total rank is 302
 	Creating the depth weighting matrix...
@@ -183,5 +183,5 @@ Creating non pca whitener.
 Computing SVD of whitened and weighted lead field matrix.
 	largest singular value = 4.769832
 	scaling factor to adjust the trace = 86688898780029147299184640.000000
-  ok   Updating takes 352 ms, rebuilding the 305-channel operator 1078 ms
+  ok   Updating takes 277 ms, rebuilding the 305-channel operator 808 ms
 All dsp real-time checks passed.

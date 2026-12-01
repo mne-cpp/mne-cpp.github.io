@@ -48,7 +48,7 @@ Line frequency is not defined
 	No baseline correction applied
 Cannot create compensator C2
 Desired compensation matrix (kind = 2) not found
-[FiffEvokedSet::compensate_to] Cannot change compensation from grade 0 to 2.
+[EvokedSet::compensate_to] Cannot change compensation from grade 0 to 2.
 Cannot create compensator C2
 Desired compensation matrix (kind = 2) not found
 Appropriate forward operator compensator created.

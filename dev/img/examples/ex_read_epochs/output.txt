@@ -6,6 +6,6 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif...
-[MNEEpochDataList::readEpochs] 73 matching events found
-[MNEEpochDataList::readEpochs] Read a total of 73 epochs of type 3 and marked 0 for rejection.
+[Epochs::readEpochs] 73 matching events found
+[Epochs::readEpochs] Read a total of 73 epochs of type 3 and marked 0 for rejection.
 Read 73 epochs of event 3, 0 rejected.
