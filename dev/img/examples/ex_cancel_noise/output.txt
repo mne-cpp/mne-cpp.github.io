@@ -52,7 +52,7 @@ Desired compensation matrix (kind = 2) not found
 Cannot create compensator C2
 Desired compensation matrix (kind = 2) not found
 Appropriate forward operator compensator created.
-Creating tag directory for src/examples/ex_cancel_noise/../../tests/test_mne_ctf_comp_python/data/ctf_grade0_raw.fif...
+Creating tag directory for src/examples/ex_cancel_noise/../../tests/test_fwd_ctf_comp_python/data/ctf_grade0_raw.fif...
 Line frequency is not defined
 	Read 5 compensation matrices
 	Range : 0 ... 20  =      0.000 ...     0.042 secs
