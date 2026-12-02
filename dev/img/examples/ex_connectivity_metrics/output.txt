@@ -12,7 +12,7 @@ PLV 0-1: 0.682129
   ok   PLV 0-1 0.682129 > 0-2 0.226117 + 0.3
   ok   COR 0-1 0.4214 within 0.05 of 0.42, |0-2| < 0.1
   ok   XCOR 0-1 0.538689 > 2 x |0-2|
-  ok   MvarModel stores order 4 and evaluates H(f) at 5 frequencies
+  ok   MVARModel stores order 4 and evaluates H(f) at 5 frequencies
   ok   |A_3(1,0)| 0.989627 > 0.5: channel 1 depends on channel 0 three samples back
   ok   GC 0->1 0.998062 > 2 x 1->0 0.0223088
   ok   DTF 0->1 0.467926 > 2 x 1->0 0.0348477

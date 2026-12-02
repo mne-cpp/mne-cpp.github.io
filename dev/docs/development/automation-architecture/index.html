@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.92b9c59a.js" defer="defer"></script>
-<script src="/dev/assets/js/main.523172de.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.2a07a8e1.js" defer="defer"></script>
+<script src="/dev/assets/js/main.f317bca6.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -385,7 +385,7 @@ by a person, a script or another agent.</li>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="from-analysis-to-real-time-use">From analysis to real-time use<a href="#from-analysis-to-real-time-use" class="hash-link" aria-label="Direct link to From analysis to real-time use" title="Direct link to From analysis to real-time use" translate="no">​</a></h3>
 <p>Models used in real-time pipelines, such as decoders for neurofeedback or
 brain-computer interfaces, come from the analysis tools. They are trained in C++ or
-in Python (<code>MLTrainer</code> runs the training scripts in <code>scripts/ml/training</code> in their
+in Python (<code>ModelTrainer</code> runs the training scripts in <code>scripts/ml/training</code> in their
 own environment), exported to ONNX, evaluated on replayed recordings, and then run
 in MNE Scan or <code>mne_acq</code> with ONNX Runtime (<code>mne_ml_onnx</code>).</p>
 <p>Training and real-time use share their preprocessing: the offline pipeline uses the
