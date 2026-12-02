@@ -20,7 +20,7 @@ Reading curvature...
 [done]
 	Read a surface with 156866 vertices from resources/data/mne-cpp-test-data/subjects/sample/surf/rh.white
 [done]
-  ok   FsSurfaceSet holds 2 hemispheres
+  ok   FreeSurferSurfaceSet holds 2 hemispheres
 Reading annotation...
 	Reading from version 2
 	colortable with 36 entries read
@@ -39,7 +39,7 @@ Reading annotation...
 	colortable with 36 entries read
 	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
 [done]
-  ok   FsAnnotationSet holds both hemispheres
+  ok   FreeSurferAnnotationSet holds both hemispheres
 Reading label...
 [done]
   ok   lh.V1.label: 5638 vertices = mne.read_label
