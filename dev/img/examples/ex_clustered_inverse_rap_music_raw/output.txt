@@ -76,7 +76,7 @@ Read 72 epochs, 602 samples each.
 -6.75049e-12 -5.78613e-12 -9.64355e-13 -1.92871e-12 -1.92871e-12 -9.64355e-13  9.64355e-13            0 -3.85742e-12 -4.82178e-12
 -0.501153 -0.499488 -0.497823 -0.496158 -0.494493 -0.492828 -0.491163 -0.489498 -0.487833 -0.486168
 Select following epochs to average:
-10
+51
  6
 [Epochs::average] Calculate evoked. 
 [Epochs::average] 2 averages used [done]

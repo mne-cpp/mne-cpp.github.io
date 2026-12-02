@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Neural Interface | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Neural Interface | MNE-CPP"><meta data-rh="true" name="description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><meta data-rh="true" property="og:description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Interface","item":"https://mne-cpp.github.io/dev/docs/development/neural-interface"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.e5109366.js" defer="defer"></script>
-<script src="/dev/assets/js/main.722ce14d.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.b8ad49b5.js" defer="defer"></script>
+<script src="/dev/assets/js/main.56566f33.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -52,7 +52,7 @@ own approvals, behind hardware limits that work independently of the software.</
 <li class=""><strong>Fail silent.</strong> On a fault, a missed deadline, a disconnected sensor or
 confidence below threshold, output to the person must stop. Late output is
 dropped, never delivered, and outputs to a person always underrun to zero
-(<code>AcqUnderrunFill::Zero</code>), never hold their last value.</li>
+(<code>UnderrunFill::Zero</code>), never hold their last value.</li>
 <li class=""><strong>Independent stop.</strong> Every output path must have a stop that does not depend on
 the software that drives it.</li>
 <li class=""><strong>Verified before live.</strong> A new or changed graph or model must pass validation on
@@ -247,7 +247,7 @@ rest in CI on replayed recordings.</p>
 <p><strong>One standard for all libraries.</strong> There is no separate real-time library.
 Every library meets the same rules, so every algorithm can run live: streaming
 APIs split into <code>prepare</code> and <code>process</code>, per-block functions are <code>noexcept</code> and
-<code>nonblocking</code>, errors are returned as values (<code>std::expected</code>; <code>AcqExpected</code> in
+<code>nonblocking</code>, errors are returned as values (<code>std::expected</code>; <code>StreamExpected</code> in
 <code>mne_acq</code>), and no per-block call allocates. Whole-recording functions for
 offline analysis are built on the same streaming kernels. The rules are applied library by library, starting with
 those on the real-time path (<code>mne_acq</code>, <code>mne_dsp</code>, <code>mne_inv</code>, <code>mne_ml</code>), and tracked
