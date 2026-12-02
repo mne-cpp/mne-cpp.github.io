@@ -58,14 +58,14 @@ Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_au
 		PCA-v3 (1 x 102) active
 		Average EEG reference (1 x 60) active
 Created an SSP operator (subspace dimension = 3)
-InvLCMV::makeLCMV - Leadfield: 305 channels x 70 sources (n_orient=3)
-InvLCMV::makeLCMV - Done. Filter: 70 x 305 (sources=70, orient=1)
-  ok   InvLCMV/InvBeamformer: max-power LCMV power on V1 matches mne.beamformer.apply_lcmv_cov
-InvDICS::makeDICS - Leadfield: 305 channels x 70 sources (n_orient=3), 1 frequencies
-InvDICS::makeDICS - Done. 1 frequency filters computed.
-  ok   InvDICS: DICS power for a 10 Hz CSD matches mne.beamformer.apply_dics_csd
-  ok   InvRapMusic/InvPwlRapMusic/InvDipolePair: the exhaustive scan finds sources 10 and 50 (correlation 1), Powell a pair at 0.9962
-  ok   InvTrapMusic: TRAP-MUSIC finds both sources one at a time, oriented along z
+LCMV::makeLCMV - Leadfield: 305 channels x 70 sources (n_orient=3)
+LCMV::makeLCMV - Done. Filter: 70 x 305 (sources=70, orient=1)
+  ok   LCMV/Beamformer: max-power LCMV power on V1 matches mne.beamformer.apply_lcmv_cov
+DICS::makeDICS - Leadfield: 305 channels x 70 sources (n_orient=3), 1 frequencies
+DICS::makeDICS - Done. 1 frequency filters computed.
+  ok   DICS: DICS power for a 10 Hz CSD matches mne.beamformer.apply_dics_csd
+  ok   RAPMUSIC/PowellRAPMUSIC/MUSICDipolePair: the exhaustive scan finds sources 10 and 50 (correlation 1), Powell a pair at 0.9962
+  ok   TRAPMUSIC: TRAP-MUSIC finds both sources one at a time, oriented along z
 Reading surface...
 	computing normals
 	

@@ -90,7 +90,7 @@ Picked 364 channels from the data
 combining the current components...
 (dSPM)...
 [done]
-  ok   InvMinimumNorm/InvSourceEstimate: dSPM on 70 V1 sources matches mne.minimum_norm.apply_inverse
+  ok   MinimumNorm/SourceEstimate: dSPM on 70 V1 sources matches mne.minimum_norm.apply_inverse
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 55
 	Created the regularized inverter
@@ -122,7 +122,7 @@ Computing inverse...
 (eigenleads need to be weighted)...
 K 210 x 364
 	364 out of 366 channels remain after picking
-  ok   InvResolutionMatrix: MNE resolution matrix matches mne.minimum_norm.make_inverse_resolution_matrix
+  ok   ResolutionMatrix: MNE resolution matrix matches mne.minimum_norm.make_inverse_resolution_matrix
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 55
 	Created the regularized inverter
@@ -132,7 +132,8 @@ Preparing the inverse operator for use...
 	Converting to surface-based source orientations...
 	Average patch normals will be employed in the rotation to the local surface coordinates...
 [done]
-  ok   InvCorticalMap: K G in the inverse's surface basis matches mne
+  ok   ResolutionMatrix: K G in the inverse's surface basis matches mne
+  ok   ResolutionMatrix: peak 1, PLE 3 mm, SD 0.00333333 m = 1/300
 Reading annotation...
 	Reading from version 2
 	colortable with 36 entries read
@@ -298,7 +299,7 @@ failed! Label contains no sources.
 failed! Label contains no sources.
 Clustering...
 [done]
-  ok   FwdClusterInfo: every V1 source in one cluster, clustered gain is the cluster mean
+  ok   ForwardClusterInfo: every V1 source in one cluster, clustered gain is the cluster mean
 	Set minimum norm method to MNE.
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 55
@@ -463,11 +464,11 @@ failed! Label contains no sources.
 failed! Label contains no sources.
 Clustering... 
 [done]
-  ok   InvOperator::cluster_kernel: every clustered kernel column is the mean of its sources
-  ok   InvVectorSourceEstimate: vector MNE lengths match apply_inverse(pick_ori="vector")
-  ok   InvVolumeSourceEstimate: source values land on their voxels, the rest of the grid is zero
+  ok   InverseOperator::cluster_kernel: every clustered kernel column is the mean of its sources
+  ok   VectorSourceEstimate: vector MNE lengths match apply_inverse(pick_ori="vector")
+  ok   VolSourceEstimate: source values land on their voxels, the rest of the grid is zero
   ok   SourceMorph: the morph matrix maps every time sample
-  ok   InvLabelTimeCourse: V1 mean and max time courses match mne.extract_label_time_course
+  ok   LabelTimeCourse: V1 mean and max time courses match mne.extract_label_time_course
 Creating tag directory for resources/data/mne-cpp-test-data/Result/ref-sample_audvis-meg-eeg-oct-6-fwd.fif...
 Reading forward solution from resources/data/mne-cpp-test-data/Result/ref-sample_audvis-meg-eeg-oct-6-fwd.fif...
 	Computing patch statistics...
@@ -500,11 +501,11 @@ Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Changing to fixed-orientation forward solution...
 [done]
 	364 out of 366 channels remain after picking
-  ok   compute_whitener/InvMxne: whitened rank 360, MxNE picks the 3 V1 sources mne.inverse_sparse finds
-  ok   InvGammaMap: 11 of 70 V1 sources keep a nonzero variance
-  ok   InvTfMxne: 3 V1 sources, including the strongest MxNE source 8
+  ok   compute_whitener/MxNE: whitened rank 360, MxNE picks the 3 V1 sources mne.inverse_sparse finds
+  ok   GammaMAP: 11 of 70 V1 sources keep a nonzero variance
+  ok   TFMxNE: 3 V1 sources, including the strongest MxNE source 8
   ok   tokenize/fromTokens: 126 tokens carry 5 x 10 samples and the dipole, coupling and connectivity layers
-  ok   InvSourceEstimateIO/InvSourceEstimate: CSV and .stc round trips
+  ok   SourceEstimate: CSV and .stc round trips
 Reading surface...
 	computing normals
 	
