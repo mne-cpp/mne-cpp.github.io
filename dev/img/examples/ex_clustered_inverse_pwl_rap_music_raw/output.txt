@@ -65,8 +65,8 @@ Binary event file resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-ev
 72 matching events found
 Read 72 epochs, 61 samples each.
 Select following epochs to average:
- 8
-50
+26
+19
 [Epochs::average] Calculate evoked. 
 [Epochs::average] 2 averages used [done]
 	No projector specified for these data.

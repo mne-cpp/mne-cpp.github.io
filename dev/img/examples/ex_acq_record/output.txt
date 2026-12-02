@@ -1,10 +1,10 @@
 recorded 10000 samples (0 lost) and 9 events in 10 buffers, 0.5 MB, direct I/O on
-Creating tag directory for /tmp/ex_acq_record-rUFgMA/oddball_raw.fif...
+Creating tag directory for /tmp/ex_acq_record-DJvbmd/oddball_raw.fif...
 Line frequency is not defined
 	Range : 0 ... 9999  =      0.000 ...     9.999 secs
-/tmp/ex_acq_record-rUFgMA/oddball_raw.fif: 11 channels, samples 0 to 9999, device synthetic 'Synthetic oddball session, seed 7' (synthetic:seed=7)
-Creating tag directory for /tmp/ex_acq_record-rUFgMA/oddball_raw.fif...
+/tmp/ex_acq_record-DJvbmd/oddball_raw.fif: 11 channels, samples 0 to 9999, device synthetic 'Synthetic oddball session, seed 7' (synthetic:seed=7)
+Creating tag directory for /tmp/ex_acq_record-DJvbmd/oddball_raw.fif...
 Line frequency is not defined
 	Range : 0 ... 9999  =      0.000 ...     9.999 secs
-replayed 10000 samples and 9 trigger events from /tmp/ex_acq_record-rUFgMA/oddball_raw.fif
-BIDS: /tmp/ex_acq_record-rUFgMA/bids/sub-01/ses-1/meg/sub-01_ses-1_task-oddball_meg.fif
+replayed 10000 samples and 9 trigger events from /tmp/ex_acq_record-DJvbmd/oddball_raw.fif
+BIDS: /tmp/ex_acq_record-DJvbmd/bids/sub-01/ses-1/meg/sub-01_ses-1_task-oddball_meg.fif
