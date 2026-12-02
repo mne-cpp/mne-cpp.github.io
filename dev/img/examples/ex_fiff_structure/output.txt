@@ -16,7 +16,7 @@ Line frequency is not defined
 	Read 5 compensation matrices
 	Range : 0 ... 20  =      0.000 ...     0.042 secs
   ok   Compensation: 5 compensation grades; the grade-1 compensator matches mne make_compensator
-Creating tag directory for /tmp/ex_fiff_structure-BiPCeO/shared/realtime_file0_raw.fif...
+Creating tag directory for /tmp/ex_fiff_structure-GErcWM/shared/realtime_file0_raw.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) idle

@@ -1,9 +1,9 @@
-MnaRegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
-MnaRegistryLoader: Loaded 2 ops from /tmp/ex_mna/ex-registry.json (provider: ex_mna )
-  ok   MnaRegistryLoader loads 2 ops; missing_ops reports the unknown one
-  ok   MnaOpSchema accepts the wired node and rejects a missing required attribute; graph order source -> scale -> shift
-  ok   MnaGraphExecutor: shift::out = 6.5, then 5.5 after the binding sets gain to 5
+RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
+RegistryLoader: Loaded 2 ops from /tmp/ex_mna/ex-registry.json (provider: ex_mna )
+  ok   RegistryLoader loads 2 ops; missing_ops reports the unknown one
+  ok   OperationSchema accepts the wired node and rejects a missing required attribute; graph order source -> scale -> shift
+  ok   GraphExecutor: shift::out = 6.5, then 5.5 after the binding sets gain to 5
   ok   MnaVerification: FAIL [error]: Output is positive
-  ok   MnaIO round-trips the 3-node pipeline through .mna and .mnx
+  ok   MnaFile round-trips the 3-node pipeline through .mna and .mnx
   ok   200 incremental runs follow clamp(2 x(t-1), 0, 5) x(t) + 0.5 (max error 0)
 All mna checks passed.

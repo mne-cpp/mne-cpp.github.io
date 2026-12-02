@@ -5,5 +5,5 @@ ok   lp40 (Cosine): |H(10 Hz)| 1.00088, |H(100 Hz)| 5.34946e-05
   ok   filterData removes 100 Hz and keeps 10 Hz in phase (max error 0.00092553)
   ok   overlap-add over 4 blocks equals the delayed 10 Hz tone (max error 0.00092553)
   ok   trigger detection finds the two onsets and their ends
-  ok   FilterIO round trip keeps all 256 taps exactly
+  ok   FilterKernelFile round trip keeps all 256 taps exactly
 All dsp filter checks passed.

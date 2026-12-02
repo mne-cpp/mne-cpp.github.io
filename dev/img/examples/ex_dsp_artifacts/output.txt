@@ -1,6 +1,6 @@
 ok   ECG: 12 beats, first at sample 100 (12 beats every 200 samples from 100)
   ok   EOG: 3 blinks, second at sample 1125 (3 blinks around 325, 1125, 1925)
-  ok   BadChannelDetect: flat 2, bad 4 (flat 2, noisy 5)
+  ok   BadChannelDetector: flat 2, bad 4 (flat 2, noisy 5)
   ok   LOF scores = sklearn (far point 44.4779); 0 EEG channel(s) flagged
   ok   bridged electrodes: 1 pair(s), first 6-7 (6-7)
   ok   EOG regression: beta 0.390796 (0.4), blink on EEG0 8.33433e-05 -> 3.68646e-07 V

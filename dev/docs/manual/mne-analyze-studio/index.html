@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">MNE Analyze Studio Walkthrough | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/mne-analyze-studio/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="MNE Analyze Studio Walkthrough | MNE-CPP"><meta data-rh="true" name="description" content="This walkthrough follows the staging branch of MNE Analyze Studio. For an"><meta data-rh="true" property="og:description" content="This walkthrough follows the staging branch of MNE Analyze Studio. For an"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/mne-analyze-studio/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/mne-analyze-studio/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/mne-analyze-studio/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"MNA Studio Walkthrough","item":"https://mne-cpp.github.io/dev/docs/manual/mne-analyze-studio"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.407d2c1b.js" defer="defer"></script>
-<script src="/dev/assets/js/main.0967d6dc.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.e5109366.js" defer="defer"></script>
+<script src="/dev/assets/js/main.722ce14d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -59,7 +59,7 @@ confirm the file is well-formed.</li>
 <li class="">Drop a <strong>Run MNA Pipeline</strong> node (<code>mne.skills.run_mna_graph</code>) and route the
 same <code>path</code> into its <code>project_path</code> input. Run it. The skill loads the
 project, wraps <code>pipeline</code> into a transient <code>MnaGraph</code>, executes it via
-<code>MnaGraphExecutor</code>, and reports <code>node_count: 4</code> plus the <code>result_keys</code>
+<code>GraphExecutor</code>, and reports <code>node_count: 4</code> plus the <code>result_keys</code>
 published by each filter node.</li>
 </ol>
 <p><img decoding="async" loading="lazy" alt="Workflow Map for temporal_filter_demo.mna with op_preclean fanning out to alpha and beta branches" src="/dev/assets/images/temporal-filter-demo-76a9a751e28a7bc331449cc20a46f1bb.png" width="1440" height="900" class="img_ev3q"></p>
@@ -83,7 +83,7 @@ inverse operator on disk (the shipped file uses
 <li class="">Use <strong>Read MNA Project</strong> first if you want to confirm the resolved paths
 without running the pipeline.</li>
 <li class="">Trigger <strong>Run MNA Pipeline</strong> with <code>project_path</code> set to the demo file.
-<code>MnaGraphExecutor</code> runs <code>bandpass</code> first, hands its <code>filtered_data</code> output
+<code>GraphExecutor</code> runs <code>bandpass</code> first, hands its <code>filtered_data</code> output
 to <code>source_est</code> via the inputs map, and finally publishes
 <code>source_est_out</code>. The skill returns <code>node_count: 2</code> and the result keys
 for both nodes. The source estimate is written as an STC file; the
@@ -169,7 +169,7 @@ format; <code>auto</code> is inferred from the extension.</li>
 <li class=""><strong>Inputs:</strong> <code>project_path</code> (string, required) — file path or <code>file://</code> URI
 of the <code>.mna</code> / <code>.mnx</code> project to run.</li>
 <li class=""><strong>Parameters:</strong> <code>graph_inputs</code> (object, optional) — name→value map injected
-into <code>MnaGraphExecutor::execute</code> as initial graph inputs.</li>
+into <code>GraphExecutor::execute</code> as initial graph inputs.</li>
 <li class=""><strong>Outputs:</strong>
 <ul>
 <li class=""><code>result_keys</code> (array of <code>nodeId::portName</code> strings) — every value the
