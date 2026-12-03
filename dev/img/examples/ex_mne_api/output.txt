@@ -46,10 +46,10 @@ MRI coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-1 source space points omitted because they are outside the inner skull surface.
-331 source space points omitted because of the    5.0-mm distance limit.
 2 source space points omitted because they are outside the inner skull surface.
 364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...
@@ -94,62 +94,6 @@ Line frequency is not defined
 [Epochs::checkForArtifact] Reject trial because of channel MEG 0143
 [Epochs::readEpochs] Read a total of 6 epochs of type 1 and marked 3 for rejection.
   ok   Epochs rejection keeps the epochs mne.Epochs(reject=...) keeps
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
-Line frequency is not defined
-	Read a total of 4 projection items:
-		PCA-v1 (1 x 102) idle
-		PCA-v2 (1 x 102) idle
-		PCA-v3 (1 x 102) idle
-		Average EEG reference (1 x 60) idle
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
-No SSS data in resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif
-2 bad channels read from resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif: MEG 2443 EEG 053
-filter :   0.000 ...   40.0 Hz   bins : 0 ... 1091 of 4097 hpw : 3 lpw : 68
-Highpass filter will work as specified.
-filter :   0.000 ...   40.0 Hz   bins : 0 ... 1091 of 4097 hpw : 3 lpw : 68
-Highpass filter will work as specified.
-Initial dc offsets determined
-Raw data file resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif:
-	nchan  = 376
-	nsamp  = 6007
-	sfreq  = 300.307  Hz
-	length = 20.003   sec
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
-Loaded projection from resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif:
-	# 1 : PCA-v1 : 1 vecs : 102 chs MEG idle
-	# 2 : PCA-v2 : 1 vecs : 102 chs MEG idle
-	# 3 : PCA-v3 : 1 vecs : 102 chs MEG idle
-	# 4 : Average EEG reference : 1 vecs : 60 chs EEG idle
-  ok   InvRawData: buffer directory of the sample recording like mne.io.read_raw_fif
-  ok   ChannelSelection/InvFilterDef: plain, projected and filtered reads match mne
-  ok   InvProjOp/Projection: 4 active SSP vectors like raw.info['projs']
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis-ave.fif...
-Reading resources/data/mne-cpp-test-data/MEG/sample/sample_audvis-ave.fif ...
-Line frequency is not defined
-	Read a total of 4 projection items:
-		PCA-v1 (1 x 102) active
-		PCA-v2 (1 x 102) active
-		PCA-v3 (1 x 102) active
-		Average EEG reference (1 x 60) active
-	Found the data of interest:
-		t =    -199.80 ...     499.49 ms (Left Auditory)
-		nave = 55 - aspect type = 100
-
-	Preprocessing...
-	376 channels remain after picking
-	No projector specified for these data.
-	No baseline correction applied
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis-ave.fif...
-Loaded projection from resources/data/mne-cpp-test-data/MEG/sample/sample_audvis-ave.fif:
-	# 1 : PCA-v1 : 1 vecs : 102 chs MEG active
-	# 2 : PCA-v2 : 1 vecs : 102 chs MEG active
-	# 3 : PCA-v3 : 1 vecs : 102 chs MEG active
-	# 4 : Average EEG reference : 1 vecs : 60 chs EEG active
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis-cov.fif...
-
-	Estimated covariance matrix rank = 302 (0.000131779)
-	302 MEG and 0 EEG-like channels remain in the whitened data
-  ok   InvCovMatrix: projected noise covariance whitens like mne's pseudo-inverse
 Creating tag directory for src/examples/ex_mne_api/../../tests/test_fwd_ctf_comp_python/data/ctf_grade3_raw.fif...
 Line frequency is not defined
 	Read 5 compensation matrices
@@ -166,7 +110,7 @@ Line frequency is not defined
   ok   CovDescription: pre-stimulus windows with EEG rejection give nfree 365 like mne.compute_covariance
 Creating tag directory for src/examples/ex_mne_api/../../tests/test_fiff_raw_formats_python/data/raw_sss_raw.fif...
   ok   SSSInfo: Maxwell filter parameters like info['proc_history'] of the fixture
-Creating tag directory for /tmp/ex_mne_api-SRuKUm/audvis-eve.fif...
+Creating tag directory for /tmp/ex_mne_api-fqfsEE/audvis-eve.fif...
 	4 projection items activated.
   ok   Events/Projection: event file round trip and SSP projector like mne.find_events / make_projector
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
@@ -179,7 +123,7 @@ normals and neighboring triangles...
 [15360 distances done]
   ok   MeshSurface: solid angles show the inner skull is closed, like mne._get_solids
   ok   BEMSurfaceSet/BEMSurface: the inner skull and its extent, like mne.read_bem_surfaces
-  ok   ChannelDerivation/DerivationRule: MNE-C montage file applied to channels read by InvRawData
+  ok   ChannelDerivation/DerivationRule: MNE-C montage file applied to channels read from the raw data
   ok   Layout/LayoutPort: Vectorview layout like mne.channels.read_layout, zoom and channel matching
 Reading surface...
 	computing normals
@@ -189,6 +133,6 @@ Reading surface...
 	computing normals
 	Read a surface with 642 vertices from src/examples/ex_mne_api/../../tests/test_fwd_source_space_ops_python/data/morph-subjects/large/surf/lh.sphere.reg
 [done]
-Creating tag directory for /tmp/ex_mne_api-SRuKUm/small-large-morph.fif...
+Creating tag directory for /tmp/ex_mne_api-fqfsEE/small-large-morph.fif...
   ok   MorphMap: sphere-registered morph map like mne.read_morph_map, saved and reloaded
 All mne checks passed.
