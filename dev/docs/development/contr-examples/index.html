@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Writing an Example | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/contr-examples/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Writing an Example | MNE-CPP"><meta data-rh="true" name="description" content="An example is a small program that shows one task with MNE-CPP. Each example has a page in the"><meta data-rh="true" property="og:description" content="An example is a small program that shows one task with MNE-CPP. Each example has a page in the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/contr-examples/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/contr-examples/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/contr-examples/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Contributing","item":"https://mne-cpp.github.io/dev/docs/development/contribute"},{"@type":"ListItem","position":2,"name":"Writing an Example","item":"https://mne-cpp.github.io/dev/docs/development/contr-examples"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.dc3c18a9.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.2da90779.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e76b4467.js" defer="defer"></script>
 </head>
 <body>
@@ -52,7 +52,9 @@ which figures it writes.</li>
 <li class="">Put <code>@brief</code> after the other tags. The text ends at the next tag or at the end of the comment.</li>
 </ul>
 <p>Include sections follow the banners in <a href="https://github.com/mne-tools/mne-cpp/blob/staging/AGENTS.md" target="_blank" rel="noopener noreferrer" class="">AGENTS.md</a>.
-The <code>#include &lt;mne/...&gt;</code> lines decide which library the page is filed under.</p>
+An example includes one access header per library it uses (<code>#include &lt;mne/core/core.h&gt;</code>, <code>#include &lt;mne/inv/inv.h&gt;</code>),
+as the <a class="" href="/dev/docs/development/contr-style/#which-header-to-include">coding conventions</a> ask; these lines decide which library the page
+is filed under.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="every-example-writes-a-figure">Every example writes a figure<a href="#every-example-writes-a-figure" class="hash-link" aria-label="Direct link to Every example writes a figure" title="Direct link to Every example writes a figure" translate="no">​</a></h2>
 <p>The gallery rule G11 asks for at least one figure per example. The figure shows the result the example computes,
 from its own data. Where a known answer exists, show the estimate and the truth together.</p>
