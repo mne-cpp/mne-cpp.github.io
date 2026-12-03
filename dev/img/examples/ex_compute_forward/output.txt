@@ -32,8 +32,6 @@ Coordinate transformation: MEG device -> head
 	 0.115790 -0.173570  0.977991	  64.74 mm
 	 0.000000  0.000000  0.000000      1.00
 84 coil definitions read
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
-Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Head coordinate coil definitions created.
 Source spaces are now in head coordinates.
 Setting up the BEM model using resources/data/MNE-sample-data/subjects/sample/bem/sample-5120-5120-5120-bem-sol.fif...
@@ -75,10 +73,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-2 source space points omitted because they are outside the inner skull surface.
-364 source space points omitted because of the    5.0-mm distance limit.
 1 source space points omitted because they are outside the inner skull surface.
 331 source space points omitted because of the    5.0-mm distance limit.
+2 source space points omitted because they are outside the inner skull surface.
+364 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...
@@ -149,11 +147,11 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took: 2720 ms.
-The computation took: 8256 ms.
-Storing the fwd solution took: 264 ms.
-Reading the fwd solution took: 258 ms.
-The recomputation took: 6770 ms.
+The initialization took: 1894 ms.
+The computation took: 5185 ms.
+Storing the fwd solution took: 201 ms.
+Reading the fwd solution took: 211 ms.
+The recomputation took: 3967 ms.
 Reading surface...
 	computing normals
 	

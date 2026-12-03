@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Library Architecture (3.0 Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Library Architecture (3.0 Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 4 of the work plan are done"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 4 of the work plan are done"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Library Architecture","item":"https://mne-cpp.github.io/dev/docs/development/library-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.2a35b018.js" defer="defer"></script>
-<script src="/dev/assets/js/main.4c300f12.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.b3e335da.js" defer="defer"></script>
+<script src="/dev/assets/js/main.d11ca73d.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -152,7 +152,13 @@ named subfolders: <code>fwd/bem</code>, <code>fwd/source_space</code>, <code>fwd
 <code>Projection</code>, <code>Compensation</code> and <code>Raw</code> in MNE-C&#x27;s single precision; the dipole fit,
 the forward computation and the raw inverse move to the data model one operator at
 a time, against their MNE-C oracle tests, and the MNE-C class is deleted. Until then
-a class with one user lives in that user&#x27;s subfolder.</li>
+a class with one user lives in that user&#x27;s subfolder. Done so far: the forward
+computation and the dipole fit take the <code>Compensation</code> matrices of <code>Info</code>; the dipole
+fit reads <code>Evoked</code>, picks a <code>ChannelSelection</code>, and its raw reader holds <code>Info</code>;
+derivations are <code>DerivationRule</code>. MNE-C&#x27;s single-precision arithmetic stays inside the
+operators (<code>ForwardCompensator</code>, <code>inv/dipole_fit/detail</code>). Left, in <code>inv/dipole_fit</code>:
+the noise whitener <code>InvCovMatrix</code>, the compiled projector <code>InvProjOp</code>, and the raw
+reader <code>InvRawData</code> with its overlap-add filter <code>InvFilterDef</code>.</li>
 <li class=""><strong>Models through the interface.</strong> Libraries use models through <code>InferenceModel</code>; a program
 that runs ONNX models links <code>ml_onnx</code>, which registers its backend. The contextual
 minimum norm in <code>inv</code>, which uses <code>ONNXModel</code> directly today, moves to the
