@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Library Architecture (3.0 Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Library Architecture (3.0 Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 4 of the work plan are done"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 4 of the work plan are done"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Library Architecture","item":"https://mne-cpp.github.io/dev/docs/development/library-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.eeb59489.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.29479180.js" defer="defer"></script>
 <script src="/dev/assets/js/main.c36df820.js" defer="defer"></script>
 </head>
 <body>
@@ -83,8 +83,13 @@ application feature, an example), not kept as an unused API.
 <code>scripts/quality/audit_reachability.py</code> reports the classes nothing reaches; the
 ones still unreached are listed with a reason in
 <code>scripts/quality/reachability_policy.json</code>, and the list may only shrink.</li>
-<li class=""><strong>Every library has an umbrella header</strong>, <code>&lt;mne/inv/inv.h&gt;</code>, as <code>acq</code> and <code>lsl</code>
-already do.</li>
+<li class=""><strong>Every library has an access header</strong> named after the library, which includes its
+complete public API: <code>&lt;mne/inv/inv.h&gt;</code>, <code>&lt;mne/acq/fiff/acq_fiff.h&gt;</code> for <code>acq_fiff</code>,
+<code>&lt;mne/viz/backends/qt/viz_qt.h&gt;</code> for <code>viz_qt</code>. The access headers are generated
+(<code>scripts/quality/check_headers.py --fix</code>), and CI fails on one that is missing,
+incomplete or stale. <code>&lt;mne/viz/viz.h&gt;</code> includes no GUI toolkit; Qt and SDL come only
+with the backends&#x27; access headers. Libraries never include another library&#x27;s access
+header, only the headers they use.</li>
 <li class=""><strong>No new granular libraries.</strong> 3.0 adds two: <code>core</code>, the data model taken out of
 <code>fiff</code> and <code>mne</code>, and <code>engine</code>.</li>
 </ul>
@@ -165,7 +170,7 @@ data-model counterpart in the libraries below <code>dsp</code>; its settings are
 that runs ONNX models links <code>ml_onnx</code>, which registers its backend. The contextual
 minimum norm in <code>inv</code>, which uses <code>ONNXModel</code> directly today, moves to the
 interface, so <code>inv</code> no longer pulls in ONNX Runtime.</li>
-<li class=""><strong>A module page per library</strong> in the documentation, with its purpose, its umbrella
+<li class=""><strong>A module page per library</strong> in the documentation, with its purpose, its access
 header, its classes and an example, as Qt has for each module.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="alternatives-considered">Alternatives considered<a href="#alternatives-considered" class="hash-link" aria-label="Direct link to Alternatives considered" title="Direct link to Alternatives considered" translate="no">​</a></h2>
@@ -199,7 +204,7 @@ changes (headers under <code>mne/</code>, one namespace <code>mne</code>), so us
 <ol>
 <li class=""><strong>Policy.</strong> New levels in <code>scripts/quality/dependency_policy.json</code>, checked by the
 dependency audit, with each merge&#x27;s allowed dependencies as listed above, and a
-check that every library has its umbrella header.</li>
+check that every library has its access header.</li>
 <li class=""><strong>Renames and merges.</strong> <code>network</code>, <code>stats</code>, <code>ml/decoding</code>,
 <code>channels/ieeg</code> and <code>acq</code>.</li>
 <li class=""><strong>Data model and formats.</strong> <code>core</code> with the data structures of <code>fiff</code> and <code>mne</code>,

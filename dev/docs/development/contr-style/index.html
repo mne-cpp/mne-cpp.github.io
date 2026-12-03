@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Coding Conventions | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/contr-style/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Coding Conventions | MNE-CPP"><meta data-rh="true" name="description" content="Naming"><meta data-rh="true" property="og:description" content="Naming"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/contr-style/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/contr-style/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/contr-style/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Contributing","item":"https://mne-cpp.github.io/dev/docs/development/contribute"},{"@type":"ListItem","position":2,"name":"Coding Conventions","item":"https://mne-cpp.github.io/dev/docs/development/contr-style"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.eeb59489.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.29479180.js" defer="defer"></script>
 <script src="/dev/assets/js/main.c36df820.js" defer="defer"></script>
 </head>
 <body>
@@ -35,11 +35,16 @@ defines a macro between includes is left for you to arrange.</p>
 and a header of the same library as <code>&quot;file.h&quot;</code>, relative to the including file;
 use <code>&lt;mne/&lt;lib&gt;/...&gt;</code> within a library only where the quoted path would need
 <code>../</code>. Never include another library&#x27;s access header (<code>&lt;mne/io/io.h&gt;</code>): include
-the headers the file uses. An access header <code>&lt;mne/&lt;lib&gt;/&lt;lib&gt;.h&gt;</code> includes every
-public header of its library (the headers its <code>CMakeLists.txt</code> installs) and no
-private one (<code>*_p.h</code>, <code>detail/</code>, <code>backends/</code>). <code>scripts/quality/check_headers.py</code>
-checks these rules against the ceilings in <code>header_policy.json</code>, which may only
-fall; <code>--fix</code> regenerates the access headers the policy enforces.</p>
+the headers the file uses. Every library has an access header named after the
+library without its <code>mne_</code> prefix (<code>&lt;mne/inv/inv.h&gt;</code>, <code>&lt;mne/acq/fiff/acq_fiff.h&gt;</code>,
+<code>&lt;mne/viz/backends/qt/viz_qt.h&gt;</code>); it is installed and includes every public header
+of its library (the headers its <code>CMakeLists.txt</code> installs) and no private one
+(<code>*_p.h</code>, <code>detail/</code>, <code>backends/</code>). Access headers are generated: after adding or
+removing a public header, run <code>python3 scripts/quality/check_headers.py --fix</code>, which
+rewrites the include list and keeps the comment block and include guard.
+<code>scripts/quality/check_headers.py</code> fails on a missing, incomplete or stale access
+header and checks the include rules against the ceilings in <code>header_policy.json</code>,
+which may only fall.</p>
 <p>Use exactly this version: other clang-format releases lay out some constructs
 differently and the check would fail. Most IDEs can run clang-format on save;
 point them at the pinned binary (<code>which clang-format</code> after the <code>pip install</code>).</p>

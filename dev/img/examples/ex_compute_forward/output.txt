@@ -73,10 +73,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-1 source space points omitted because they are outside the inner skull surface.
-331 source space points omitted because of the    5.0-mm distance limit.
 2 source space points omitted because they are outside the inner skull surface.
 364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...
@@ -147,11 +147,11 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took: 2920 ms.
-The computation took: 8971 ms.
-Storing the fwd solution took: 272 ms.
-Reading the fwd solution took: 291 ms.
-The recomputation took: 7116 ms.
+The initialization took: 2510 ms.
+The computation took: 8323 ms.
+Storing the fwd solution took: 243 ms.
+Reading the fwd solution took: 221 ms.
+The recomputation took: 6754 ms.
 Reading surface...
 	computing normals
 	
