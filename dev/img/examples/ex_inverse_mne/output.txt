@@ -21,9 +21,9 @@ Reading inverse operator decomposition from resources/data/MNE-sample-data/MEG/s
 	Reading inverse operator info...
 [done]
 	Reading inverse operator decomposition...
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
-FiffStream::read_named_matrix - Number of columns in matrix data and column names do not match
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of columns in matrix data and column names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
 [done]
 	364 x 364 full covariance (kind = 1) found.
 	Read a total of 4 projection items:

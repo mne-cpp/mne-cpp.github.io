@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::MnaParamTree | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/mna/mna-param-tree/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::MnaParamTree | MNE-CPP"><meta data-rh="true" name="description" content="Namespace MNA Library &amp;nbsp;·&amp;nbsp; Source: mna/mnaparamtree.h"><meta data-rh="true" property="og:description" content="Namespace MNA Library &amp;nbsp;·&amp;nbsp; Source: mna/mnaparamtree.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/mna/mna-param-tree/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/mna/mna-param-tree/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/mna/mna-param-tree/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MNA Library","item":"https://mne-cpp.github.io/dev/docs/api/mna/"},{"@type":"ListItem","position":2,"name":"MnaParamTree","item":"https://mne-cpp.github.io/dev/docs/api/mna/mna-param-tree"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.a2e9255c.js" defer="defer"></script>
-<script src="/dev/assets/js/main.d5e840c9.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.f1e08ce2.js" defer="defer"></script>
+<script src="/dev/assets/js/main.1974e304.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -29,7 +29,7 @@
 &quot;nodeId/attrKey&quot;.</p>
 </li>
 <li class="">
-<p><strong>value</strong> : <em><a class="" href="/dev/docs/api/base/json-value/">JsonValue</a></em>
+<p><strong>value</strong> : <em><a class="" href="/dev/docs/api/base/json-value/">JSONValue</a></em>
 The value.</p>
 </li>
 </ul>
@@ -42,7 +42,7 @@ The value.</p>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>const <a class="" href="/dev/docs/api/base/json-value/">JsonValue</a> &amp;</em> — The value, or an undefined value if there is none.</li>
+<li class=""><em>const <a class="" href="/dev/docs/api/base/json-value/">JSONValue</a> &amp;</em> — The value, or an undefined value if there is none.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="has_parampath">has_param(path)<a href="#has_parampath" class="hash-link" aria-label="Direct link to has_param(path)" title="Direct link to has_param(path)" translate="no">​</a></h3>
@@ -97,7 +97,7 @@ A parameter path.</li>
 <p>Evaluates every binding that is not &quot;manual&quot; and stores the new values.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>results</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JsonObject</a> &amp;</em>
+<li class=""><strong>results</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JSONObject</a> &amp;</em>
 Values that names and <code>ref()</code> fall back to, e.g. &quot;nodeId::portName&quot; results.</li>
 </ul>
 <p><strong>Returns:</strong></p>
@@ -113,26 +113,26 @@ Values that names and <code>ref()</code> fall back to, e.g. &quot;nodeId::portNa
 A formula.</p>
 </li>
 <li class="">
-<p><strong>results</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JsonObject</a> &amp;</em>
+<p><strong>results</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JSONObject</a> &amp;</em>
 Values that names and <code>ref()</code> fall back to after the parameters.</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em><a class="" href="/dev/docs/api/base/json-value/">JsonValue</a></em> — The value of <code>expression</code>, or an undefined value if it cannot be evaluated (unknown name or function, syntax error, division by zero).</li>
+<li class=""><em><a class="" href="/dev/docs/api/base/json-value/">JSONValue</a></em> — The value of <code>expression</code>, or an undefined value if it cannot be evaluated (unknown name or function, syntax error, division by zero).</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="to_json">to_json()<a href="#to_json" class="hash-link" aria-label="Direct link to to_json()" title="Direct link to to_json()" translate="no">​</a></h3>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em><a class="" href="/dev/docs/api/base/json-object/">JsonObject</a></em> — The bindings and the parameters without a binding as a JSON object.</li>
+<li class=""><em><a class="" href="/dev/docs/api/base/json-object/">JSONObject</a></em> — The bindings and the parameters without a binding as a JSON object.</li>
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="static-methods">Static Methods<a href="#static-methods" class="hash-link" aria-label="Direct link to Static Methods" title="Direct link to Static Methods" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="from_jsonjson">from_json(json)<a href="#from_jsonjson" class="hash-link" aria-label="Direct link to from_json(json)" title="Direct link to from_json(json)" translate="no">​</a></h3>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>json</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JsonObject</a> &amp;</em>
+<li class=""><strong>json</strong> : <em>const <a class="" href="/dev/docs/api/base/json-object/">JSONObject</a> &amp;</em>
 A tree as written by <code>to_json()</code>.</li>
 </ul>
 <p><strong>Returns:</strong></p>

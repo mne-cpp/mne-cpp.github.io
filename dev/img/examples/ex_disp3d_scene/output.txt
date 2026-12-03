@@ -1,5 +1,5 @@
 ok   GeometryInfo projects the sensors onto vertices 0 and 15; geodesic distances match scipy
-  ok   Interpolation: sensors kept, vertex 5 = 2, vertex 3 = 2.5
+  ok   MeshInterpolation: sensors kept, vertex 5 = 2, vertex 3 = 2.5
   ok   ElectrodeObject: 4 contacts on one shaft, a ray through LH3 picks it
   ok   SliceObject: the axial slice 128 spans [-128, 128] mm in x and y at z = 0
   ok   VideoOverlay keeps the first frame and ignores the null one
@@ -20,7 +20,7 @@ Creating tag directory for out/Release/resources/general/sensorSurfaces/306m.fif
 Adding additional geometry info
 [done]
 	1 BEM surfaces read
-  ok   DataLoader: the helmet loads and moves with the transform; a missing file yields no sensors
+  ok   BrainDataLoader: the helmet loads and moves with the transform; a missing file yields no sensors
   ok   MultiViewLayout: a 25 % split puts the bar at x = 200
   ok   SensorFieldMapper: 50 fT contours, EEG map on bem_head
 QRhiWidget: QRhi is not supported on this platform.

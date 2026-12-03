@@ -39,10 +39,10 @@ Reading forward solution from resources/data/mne-cpp-test-data/Result/ref-sample
 	2 source spaces read
 MEG solution found
 EEG solution found
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read MEG forward solution (7928 sources, 306 channels, free orientations)
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read EEG forward solution (7928 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined

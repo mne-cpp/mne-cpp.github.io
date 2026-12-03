@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::InvRawInfo | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/inv/inv-raw-info/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::InvRawInfo | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Inverse Library &amp;nbsp;·&amp;nbsp; Source: inv/invrawinfo.h"><meta data-rh="true" property="og:description" content="Namespace Inverse Library &amp;nbsp;·&amp;nbsp; Source: inv/invrawinfo.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/inv/inv-raw-info/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/inv/inv-raw-info/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/inv/inv-raw-info/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inverse Library","item":"https://mne-cpp.github.io/dev/docs/api/inv/"},{"@type":"ListItem","position":2,"name":"InvRawInfo","item":"https://mne-cpp.github.io/dev/docs/api/inv/inv-raw-info"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.a2e9255c.js" defer="defer"></script>
-<script src="/dev/assets/js/main.d5e840c9.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.f1e08ce2.js" defer="defer"></script>
+<script src="/dev/assets/js/main.1974e304.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -31,12 +31,12 @@
 <p>Walks up the tree from the given node by following parent pointers until a node of type FIFFB_MEAS is found.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Starting node from which to search upward.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt;</em> — Shared pointer to the enclosing FIFFB_MEAS node, or an empty shared pointer if no such node is found.</li>
+<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt;</em> — Shared pointer to the enclosing FIFFB_MEAS node, or an empty shared pointer if no such node is found.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="find_meas_infonode">find_meas_info(node)<a href="#find_meas_infonode" class="hash-link" aria-label="Direct link to find_meas_info(node)" title="Direct link to find_meas_info(node)" translate="no">​</a></h3>
@@ -44,12 +44,12 @@ Starting node from which to search upward.</li>
 <p>First locates the enclosing FIFFB_MEAS node by walking up the tree from the given node, then searches its immediate children for a node of type FIFFB_MEAS_INFO.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Starting node from which to search.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt;</em> — Shared pointer to the FIFFB_MEAS_INFO node, or an empty shared pointer if not found.</li>
+<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt;</em> — Shared pointer to the FIFFB_MEAS_INFO node, or an empty shared pointer if not found.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="find_rawnode">find_raw(node)<a href="#find_rawnode" class="hash-link" aria-label="Direct link to find_raw(node)" title="Direct link to find_raw(node)" translate="no">​</a></h3>
@@ -57,12 +57,12 @@ Starting node from which to search.</li>
 <p>Searches the tree under the given node for a FIFFB_RAW_DATA block. If none is found, falls back to searching for a FIFFB_CONTINUOUS_DATA block.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Root node of the subtree to search.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt;</em> — Shared pointer to the raw data directory node, or an empty shared pointer if neither raw nor continuous data blocks are found.</li>
+<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt;</em> — Shared pointer to the raw data directory node, or an empty shared pointer if neither raw nor continuous data blocks are found.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="find_maxshieldnode">find_maxshield(node)<a href="#find_maxshieldnode" class="hash-link" aria-label="Direct link to find_maxshield(node)" title="Direct link to find_maxshield(node)" translate="no">​</a></h3>
@@ -70,12 +70,12 @@ Root node of the subtree to search.</li>
 <p>Searches the tree under the given node for a FIFFB_SMSH_RAW_DATA block, which contains SSS/MaxShield processed raw data.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<li class=""><strong>node</strong> : <em>const std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Root node of the subtree to search.</li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt;</em> — Shared pointer to the MaxShield raw data directory node, or an empty shared pointer if no such block is found.</li>
+<li class=""><em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt;</em> — Shared pointer to the MaxShield raw data directory node, or an empty shared pointer if no such block is found.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="get_meas_infostream-node-id-nchan-sfreq-highpass-lowpass-chp-trans-start_time">get_meas_info(stream, node, id, nchan, sfreq, highpass, lowpass, chp, trans, start_time)<a href="#get_meas_infostream-node-id-nchan-sfreq-highpass-lowpass-chp-trans-start_time" class="hash-link" aria-label="Direct link to get_meas_info(stream, node, id, nchan, sfreq, highpass, lowpass, chp, trans, start_time)" title="Direct link to get_meas_info(stream, node, id, nchan, sfreq, highpass, lowpass, chp, trans, start_time)" translate="no">​</a></h3>
@@ -84,15 +84,15 @@ Root node of the subtree to search.</li>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>stream</strong> : <em><a class="" href="/dev/docs/api/io/fiff-stream/">FiffStream</a> &amp;</em>
+<p><strong>stream</strong> : <em><a class="" href="/dev/docs/api/io/fiff-stream/">FIFFStream</a> &amp;</em>
 Open FIFF stream to read tags from.</p>
 </li>
 <li class="">
-<p><strong>node</strong> : <em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<p><strong>node</strong> : <em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Starting directory node (typically the raw data node).</p>
 </li>
 <li class="">
-<p><strong>id</strong> : <em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-id/">FiffId</a> &gt; &amp;</em>
+<p><strong>id</strong> : <em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-id/">FIFFId</a> &gt; &amp;</em>
 Measurement ID (managed via unique_ptr). Reset if absent.</p>
 </li>
 <li class="">
@@ -120,7 +120,7 @@ List of channel information structures, one per channel.</p>
 Device-to-head coordinate transformation.</p>
 </li>
 <li class="">
-<p><strong>start_time</strong> : <em><a class="" href="/dev/docs/api/io/fiff-time/">FiffTime</a> &amp;</em>
+<p><strong>start_time</strong> : <em><a class="" href="/dev/docs/api/io/fiff-time/">FIFFTime</a> &amp;</em>
 Measurement start time. Populated from FIFF_MEAS_DATE if present; otherwise from the measurement ID time; otherwise zeroed.</p>
 </li>
 </ul>
@@ -134,15 +134,15 @@ Measurement start time. Populated from FIFF_MEAS_DATE if present; otherwise from
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>stream</strong> : <em><a class="" href="/dev/docs/api/io/fiff-stream/">FiffStream</a> &amp;</em>
+<p><strong>stream</strong> : <em><a class="" href="/dev/docs/api/io/fiff-stream/">FIFFStream</a> &amp;</em>
 Open FIFF stream to read tags from.</p>
 </li>
 <li class="">
-<p><strong>node</strong> : <em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FiffDirNode</a> &gt; &amp;</em>
+<p><strong>node</strong> : <em>std::shared_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-dir-node/">FIFFDirNode</a> &gt; &amp;</em>
 Starting directory node (typically the raw data node).</p>
 </li>
 <li class="">
-<p><strong>id</strong> : <em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-id/">FiffId</a> &gt; &amp;</em>
+<p><strong>id</strong> : <em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/io/fiff-id/">FIFFId</a> &gt; &amp;</em>
 Measurement ID (managed via unique_ptr). Reset if absent.</p>
 </li>
 <li class="">

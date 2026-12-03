@@ -75,10 +75,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-2 source space points omitted because they are outside the inner skull surface.
-364 source space points omitted because of the    5.0-mm distance limit.
 1 source space points omitted because they are outside the inner skull surface.
 331 source space points omitted because of the    5.0-mm distance limit.
+2 source space points omitted because they are outside the inner skull surface.
+364 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...
@@ -133,10 +133,10 @@ Reading forward solution from resources/data/mne-cpp-test-data/Result/sample_aud
 	2 source spaces read
 MEG solution found
 EEG solution found
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read MEG forward solution (7498 sources, 306 channels, free orientations)
-FiffStream::read_named_matrix - Number of rows in matrix data and row names do not match
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
 Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Read EEG forward solution (7498 sources, 60 channels, free orientations)
 	MEG and EEG forward solutions combined
@@ -149,11 +149,11 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took: 2830 ms.
-The computation took: 8880 ms.
-Storing the fwd solution took: 262 ms.
-Reading the fwd solution took: 280 ms.
-The recomputation took: 6965 ms.
+The initialization took: 2576 ms.
+The computation took: 8725 ms.
+Storing the fwd solution took: 245 ms.
+Reading the fwd solution took: 229 ms.
+The recomputation took: 7232 ms.
 Reading surface...
 	computing normals
 	
