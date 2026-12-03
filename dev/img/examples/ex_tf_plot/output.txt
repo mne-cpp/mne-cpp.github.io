@@ -1,18 +1,10 @@
-Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
-Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
 Line frequency is not defined
-	Read a total of 4 projection items:
-		PCA-v1 (1 x 102) active
-		PCA-v2 (1 x 102) active
-		PCA-v3 (1 x 102) active
-		Average EEG reference (1 x 60) active
-	Found the data of interest:
-		t =    -199.80 ...     499.49 ms (Right Auditory)
-		nave = 61 - aspect type = 100
-
-	Preprocessing...
-	376 channels remain after picking
-	Created an SSP operator (subspace dimension = 4)
-	4 projection items activated.
-	SSP projectors applied to the evoked data
-	No baseline correction applied
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif...
+[Epochs::readEpochs] 73 matching events found
+[Epochs::readEpochs] Read a total of 73 epochs of type 2 and marked 0 for rejection.

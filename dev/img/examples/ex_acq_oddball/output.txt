@@ -1,7 +1,7 @@
 check electrode EEG 003: 11 kOhm
   check electrode EEG 004: 11 kOhm
   check electrode EEG 005: 14 kOhm
-Synthetic oddball session, seed 7
+Synthetic oddball session, seed 7, ECoG at 2000 Hz
   synthetic: 9 channels (8 EEG) at 1000 Hz
 
   setting gain          Multiplies every EEG/MEG sample from the next block on.
@@ -20,3 +20,6 @@ Synthetic oddball session, seed 7
         16      1.43 uV          1.55 uV
         32      0.88 uV          1.10 uV
         64      0.69 uV          0.79 uV
+
+  ecog at 2000 Hz: 331 standards, 68 targets, 2000 samples per epoch
+  P300, target - standard    32.5 uV at 358 ms at ECOG 001
