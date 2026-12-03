@@ -1,5 +1,5 @@
 ok   LSLChannelDescription: labels and units travel with the stream's full info
-  ok   LSLStreamInfo: 3 channels at 250 Hz, served on port 34699
+  ok   LSLStreamInfo: 3 channels at 250 Hz, served on port 44523
   ok   LSLStreamInlet received 3 of 3 samples in order
   ok   resolve_stream finds the outlet by name
   ok   LSLStreamInlet received 250 of 250 published samples unchanged
