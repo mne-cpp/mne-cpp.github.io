@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Library Architecture (3.0 Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Library Architecture (3.0 Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 5 of the work plan are done"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, partly implemented: steps 1 to 5 of the work plan are done"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/library-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Library Architecture","item":"https://mne-cpp.github.io/dev/docs/development/library-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.c3f466a1.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.33bbc3eb.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e76b4467.js" defer="defer"></script>
 </head>
 <body>
@@ -145,7 +145,8 @@ and the library disappears:</p>
 instead of <code>MNE-CPP::mne_inv</code>.</li>
 <li class=""><strong>One capitalisation of acronyms:</strong> in capitals, as MNE-Python (see the principles).</li>
 <li class=""><strong>One style for free functions,</strong> snake case as in <code>base</code>:
-<code>register_brainamp_scheme()</code> next to <code>register_gusbamp_scheme()</code>.</li>
+<code>register_brainamp_scheme()</code> (formerly <code>registerBrainAmpScheme()</code>) next to
+<code>register_gusbamp_scheme()</code>.</li>
 <li class=""><strong>Names by meaning</strong> (see the principles), library by library together with its
 inner structure, so each library is touched once. <code>check_duplicate_symbols.py --classes</code> checks in CI that every class name is defined in one header only and
 starts with no library abbreviation; the classes that still do are listed in
@@ -191,14 +192,34 @@ behind a name that does not say what is inside.</li>
 the linker takes only what is referenced. For small acquisition programs and
 embedded targets, 3.0 adds:</p>
 <ul>
-<li class=""><strong>Explicit registration</strong> in every library and backend, as <code>acq</code> already does
-(<code>register_gusbamp_scheme()</code>), because a static link drops objects that only
-register themselves.</li>
-<li class=""><strong>Dead-code elimination</strong> in static release builds (function and data sections
-with section garbage collection, or link-time optimisation).</li>
-<li class=""><strong>A size check in CI</strong> of a minimal static acquisition program, so growth is
-noticed.</li>
+<li class=""><strong>Explicit registration</strong> in every library and backend, because a static link
+drops objects that only register themselves. Loading a library registers
+nothing; a program calls the register function of each backend it uses, once,
+before it uses it: <code>register_fiff_scheme()</code> (<code>acq_fiff</code>), <code>register_lsl_scheme()</code>
+(<code>acq_lsl</code>), <code>register_brainamp_scheme()</code> and the other device schemes, or
+<code>register_device_schemes()</code> for all of them (<code>acq</code>), <code>register_onnx_backend()</code>
+(<code>ml_onnx</code>). They are idempotent and return an error value where registration can
+fail. Only <code>synthetic://</code> is built into <code>DeviceRegistry</code>. The engine&#x27;s
+<code>OperationRegistry</code> reads its schemas from files when it is first used, <code>read_raw()</code>
+of <code>io</code> picks the reader by file extension, and the <code>viz</code> backends are classes a
+program creates, so none of them registers anything at load time.
+<code>audit_reachability.py --check</code> fails on library code that registers itself when
+the library is loaded (a namespace-scope registrar object or
+<code>Q_COREAPP_STARTUP_FUNCTION</code>).</li>
+<li class=""><strong>Dead-code elimination</strong> in static release builds: with <code>BUILD_SHARED_LIBS=OFF</code>,
+the option <code>MNE_DEAD_CODE_ELIMINATION</code> (on by default) compiles with function and
+data sections (<code>-ffunction-sections -fdata-sections</code>, <code>/Gy /Gw</code>) and links with
+section garbage collection (<code>--gc-sections</code>, <code>-dead_strip</code>, <code>/OPT:REF /OPT:ICF</code>).</li>
+<li class=""><strong>A size check in CI</strong> of a minimal static acquisition program,
+<code>test_acq_minimal_program</code>: it registers <code>fiff://</code> and <code>brainamp://</code>, records
+<code>synthetic://</code> to FIFF, replays the file, reads a simulated BrainAmp, and checks
+that <code>DeviceRegistry</code> lists exactly the schemes it registered. The <code>StaticBuild</code>
+job builds and tests the Qt-free tree statically and fails when the stripped
+program grows beyond its ceiling in <code>scripts/quality/static_size_policy.json</code> plus
+headroom (<code>check_static_size.py</code>); it was 679 KiB on macOS (arm64) when the check
+was introduced.</li>
 </ul>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">cmake </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-S</span><span class="token plain"> </span><span class="token builtin class-name" style="color:rgb(189, 147, 249)">.</span><span class="token plain"> </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-B</span><span class="token plain"> build/static </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-DCMAKE_BUILD_TYPE</span><span class="token operator">=</span><span class="token plain">Release </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-DBUILD_SHARED_LIBS</span><span class="token operator">=</span><span class="token plain">OFF </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">-DMNE_BUILD_QT</span><span class="token operator">=</span><span class="token plain">OFF</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">cmake </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--build</span><span class="token plain"> build/static </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--target</span><span class="token plain"> test_acq_minimal_program</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">python3 scripts/quality/check_static_size.py </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--binary</span><span class="token plain"> out/Release/tests/test_acq_minimal_program </span><span class="token parameter variable" style="color:rgb(189, 147, 249);font-style:italic">--check</span><br></div></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="breaking-changes">Breaking changes<a href="#breaking-changes" class="hash-link" aria-label="Direct link to Breaking changes" title="Direct link to Breaking changes" translate="no">​</a></h2>
 <p>3.0 renames and moves without a compatibility layer, together with the other 3.0
 changes (headers under <code>mne/</code>, one namespace <code>mne</code>), so users migrate once:</p>
