@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::GraphExecutor | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/engine/graph-executor/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::GraphExecutor | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Engine Library &amp;nbsp;·&amp;nbsp; Source: engine/graphexecutor.h"><meta data-rh="true" property="og:description" content="Namespace Engine Library &amp;nbsp;·&amp;nbsp; Source: engine/graphexecutor.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/engine/graph-executor/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/engine/graph-executor/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/engine/graph-executor/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Engine Library","item":"https://mne-cpp.github.io/dev/docs/api/engine/"},{"@type":"ListItem","position":2,"name":"GraphExecutor","item":"https://mne-cpp.github.io/dev/docs/api/engine/graph-executor"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.29479180.js" defer="defer"></script>
-<script src="/dev/assets/js/main.c36df820.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.c49a0880.js" defer="defer"></script>
+<script src="/dev/assets/js/main.ffe492c5.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -17,15 +17,15 @@
 <div class="language-cpp codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-cpp codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">class</span><span class="token plain"> </span><span class="token class-name">mne</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token plain">GraphExecutor</span><br></div></code></pre></div></div>
 <p>Executes a computational graph by traversing nodes in topological order and invoking registered operation functions, external programs (IPC nodes) or interpreters (Script nodes).</p>
 <p>Results are stored as &quot;nodeId::portName&quot;; graph inputs as &quot;graph::portName&quot;. Checks and parameter bindings see the scalar values among them (numbers, booleans, text); {{name}} placeholders in IPC arguments and scripts are replaced by the text of a node input or attribute.</p>
-<p>Stateless batch and stream-mode runner for an <a class="" href="/dev/docs/api/mna/mna-graph/"><code>MnaGraph</code></a>.</p>
+<p>Stateless batch and stream-mode runner for an <a class="" href="/dev/docs/api/mna/pipeline-graph/"><code>PipelineGraph</code></a>.</p>
 <div class="language-cpp codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockTitle_OeMC">src/examples/ex_mna/main.cpp</div><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-cpp codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">GraphExecutor</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token plain">Context ctx </span><span class="token operator">=</span><span class="token plain"> </span><span class="token class-name">GraphExecutor</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">execute</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">graph</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">double</span><span class="token plain"> first </span><span class="token operator">=</span><span class="token plain"> </span><span class="token function" style="color:rgb(80, 250, 123)">number</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">ctx</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token plain">results</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;shift::out&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"> </span><span class="token comment" style="color:rgb(98, 114, 164)">// &quot;nodeId::port&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">double</span><span class="token plain"> gainAfterFirst </span><span class="token operator">=</span><span class="token plain"> graph</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token plain">param_tree</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token function" style="color:rgb(80, 250, 123)">param</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;scale/gain&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token function" style="color:rgb(80, 250, 123)">to_double</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">graph</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token function" style="color:rgb(80, 250, 123)">node</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;source&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token plain">attributes</span><span class="token punctuation" style="color:rgb(248, 248, 242)">[</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;value&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">]</span><span class="token plain"> </span><span class="token operator">=</span><span class="token plain"> </span><span class="token number">1.0</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">graph</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token function" style="color:rgb(80, 250, 123)">node</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token string" style="color:rgb(255, 121, 198)">&quot;source&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token plain">dirty </span><span class="token operator">=</span><span class="token plain"> </span><span class="token boolean">true</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"> </span><span class="token comment" style="color:rgb(98, 114, 164)">// only source and its downstream nodes run again</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token class-name">GraphExecutor</span><span class="token double-colon punctuation" style="color:rgb(248, 248, 242)">::</span><span class="token function" style="color:rgb(80, 250, 123)">execute_incremental</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">graph</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> ctx</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">const</span><span class="token plain"> </span><span class="token keyword" style="color:rgb(189, 147, 249);font-style:italic">double</span><span class="token plain"> second </span><span class="token operator">=</span><span class="token plain"> </span><span class="token function" style="color:rgb(80, 250, 123)">number</span><span class="token punctuation" style="color:rgb(248, 248, 242)">(</span><span class="token plain">ctx</span><span class="token punctuation" style="color:rgb(248, 248, 242)">.</span><span class="token plain">results</span><span class="token punctuation" style="color:rgb(248, 248, 242)">,</span><span class="token plain"> </span><span class="token string" style="color:rgb(255, 121, 198)">&quot;shift::out&quot;</span><span class="token punctuation" style="color:rgb(248, 248, 242)">)</span><span class="token punctuation" style="color:rgb(248, 248, 242)">;</span><br></div></code></pre></div></div>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="static-methods">Static Methods<a href="#static-methods" class="hash-link" aria-label="Direct link to Static Methods" title="Direct link to Static Methods" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="validategraph">validate(graph)<a href="#validategraph" class="hash-link" aria-label="Direct link to validate(graph)" title="Direct link to validate(graph)" translate="no">​</a></h3>
-<p>Checks a graph before it runs: its structure (<code>MnaGraph::validate()</code>) and every node against the schema of its op type in the <a class="" href="/dev/docs/api/engine/operation-registry/"><code>OperationRegistry</code></a> (<code>OperationRegistry::validate()</code>).</p>
+<p>Checks a graph before it runs: its structure (<code>PipelineGraph::validate()</code>) and every node against the schema of its op type in the <a class="" href="/dev/docs/api/engine/operation-registry/"><code>OperationRegistry</code></a> (<code>OperationRegistry::validate()</code>).</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li class=""><strong>graph</strong> : <em>const <a class="" href="/dev/docs/api/mna/mna-graph/">MnaGraph</a> &amp;</em>
+<li class=""><strong>graph</strong> : <em>const <a class="" href="/dev/docs/api/mna/pipeline-graph/">PipelineGraph</a> &amp;</em>
 The graph.</li>
 </ul>
 <p><strong>Returns:</strong></p>
@@ -38,11 +38,11 @@ The graph.</li>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/mna-graph/">MnaGraph</a> &amp;</em>
+<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/pipeline-graph/">PipelineGraph</a> &amp;</em>
 The graph; parameter bindings and node verification are updated.</p>
 </li>
 <li class="">
-<p><strong>graph_inputs</strong> : <em>const MnaValues &amp;</em>
+<p><strong>graph_inputs</strong> : <em>const PortValues &amp;</em>
 Named inputs fed into graph-level input ports.</p>
 </li>
 </ul>
@@ -56,7 +56,7 @@ Named inputs fed into graph-level input ports.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/mna-graph/">MnaGraph</a> &amp;</em>
+<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/pipeline-graph/">PipelineGraph</a> &amp;</em>
 The graph.</p>
 </li>
 <li class="">
@@ -70,17 +70,17 @@ Prior results; updated with the new ones.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>node</strong> : <em>const <a class="" href="/dev/docs/api/mna/mna-node/">MnaNode</a> &amp;</em>
+<p><strong>node</strong> : <em>const <a class="" href="/dev/docs/api/mna/pipeline-node/">PipelineNode</a> &amp;</em>
 The node.</p>
 </li>
 <li class="">
-<p><strong>inputs</strong> : <em>const MnaValues &amp;</em>
+<p><strong>inputs</strong> : <em>const PortValues &amp;</em>
 Input values keyed by port name.</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>MnaValues</em> — Output values keyed by port name; IPC and Script nodes give &quot;stdout&quot;, &quot;stderr&quot; (std::string) and &quot;exit_code&quot; (int, -1 if the program did not run to completion).</li>
+<li class=""><em>PortValues</em> — Output values keyed by port name; IPC and Script nodes give &quot;stdout&quot;, &quot;stderr&quot; (std::string) and &quot;exit_code&quot; (int, -1 if the program did not run to completion).</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set_progress_callbackcallback">set_progress_callback(callback)<a href="#set_progress_callbackcallback" class="hash-link" aria-label="Direct link to set_progress_callback(callback)" title="Direct link to set_progress_callback(callback)" translate="no">​</a></h3>
@@ -96,7 +96,7 @@ Progress callback; an empty callback disables reporting.</li>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
-<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/mna-graph/">MnaGraph</a> &amp;</em>
+<p><strong>graph</strong> : <em><a class="" href="/dev/docs/api/mna/pipeline-graph/">PipelineGraph</a> &amp;</em>
 The pipeline graph.</p>
 </li>
 <li class="">
