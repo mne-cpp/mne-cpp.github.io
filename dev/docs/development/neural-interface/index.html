@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Neural Interface | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Neural Interface | MNE-CPP"><meta data-rh="true" name="description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><meta data-rh="true" property="og:description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Interface","item":"https://mne-cpp.github.io/dev/docs/development/neural-interface"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.9203c512.js" defer="defer"></script>
-<script src="/dev/assets/js/main.20b1ab8a.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.a4a04aa2.js" defer="defer"></script>
+<script src="/dev/assets/js/main.bdc7281b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -242,10 +242,14 @@ The engine owns the memory, allocated once when a graph is compiled. Acquisition
 rings keep the device&#x27;s native format and may wrap; the stream source decodes them
 once into the engine&#x27;s block, so offline and real-time runs see identical blocks.
 Sources add <code>acquire</code>, where a real-time thread waits for the next block; <code>process</code>
-never waits. Nodes still to be converted to the standard declare
-<code>allocation_free = false</code> (today <code>CovarianceStream</code>, whose rank update allocates
-Eigen&#x27;s blocking buffers, and the spectrum, connectivity, head position and source
-estimate nodes), and a compiled graph reports whether all of its nodes meet it.</p>
+never waits. Nodes that do not meet the standard yet declare
+<code>allocation_free = false</code> (today the connectivity node, whose metrics keep running
+sums over the trials of the window and transform each trial when it arrives, and
+the head position node, whose iterative coil fit allocates), and a compiled graph
+reports whether all of its nodes meet it. The covariance, noise spectrum and source
+estimate nodes work in memory <code>prepare</code> allocated: the rank update and the
+source estimate avoid Eigen&#x27;s general matrix product on the heap, and the spectrum
+makes its FFT plan before the first block.</p>
 </li>
 <li class="">
 <p><strong>Real-time safety checked by the compiler and at run time.</strong> <code>MNE_NONBLOCKING</code>
@@ -253,7 +257,14 @@ estimate nodes), and a compiled graph reports whether all of its nodes meet it.<
 effect analysis rejects allocation, locks and blocking calls in <code>nonblocking</code>
 functions at compile time, and
 <a href="https://clang.llvm.org/docs/RealtimeSanitizer.html" target="_blank" rel="noopener noreferrer" class="">RealtimeSanitizer</a> catches the
-rest in CI on replayed recordings.</p>
+rest in CI on replayed recordings (the <code>Realtime</code> job). The analysis cannot see
+that Eigen&#x27;s resizing paths are never taken on storage sized in <code>prepare</code>, so
+per-block Eigen code is limited to coefficient-wise expressions, assignments into
+preallocated blocks and maps, <code>lazyProduct</code> and products small enough for Eigen&#x27;s
+stack buffers; such kernels sit between <code>MNE_NONBLOCKING_UNCHECKED_BEGIN</code> and
+<code>MNE_NONBLOCKING_UNCHECKED_END</code>, so the compiler still checks their callers and
+RealtimeSanitizer checks the kernels. Code that is known to allocate, in a node
+with <code>allocation_free = false</code>, runs in a <code>RealtimeExemption</code>.</p>
 </li>
 <li class="">
 <p><strong>One standard for all libraries.</strong> There is no separate real-time library.

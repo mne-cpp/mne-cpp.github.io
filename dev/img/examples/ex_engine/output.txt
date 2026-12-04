@@ -15,7 +15,7 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   Offline: 94 blocks of 64 samples in 1.686 s; every node allocation-free per block
+  ok   Offline: 94 blocks of 64 samples in 0.913 s; every node allocation-free per block
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:

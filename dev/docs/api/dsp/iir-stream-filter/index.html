@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::IIRStreamFilter | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/dsp/iir-stream-filter/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::IIRStreamFilter | MNE-CPP"><meta data-rh="true" name="description" content="Namespace DSP Library &amp;nbsp;·&amp;nbsp; Source: dsp/filter/iirfilter.h"><meta data-rh="true" property="og:description" content="Namespace DSP Library &amp;nbsp;·&amp;nbsp; Source: dsp/filter/iirfilter.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/dsp/iir-stream-filter/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/dsp/iir-stream-filter/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/dsp/iir-stream-filter/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DSP Library","item":"https://mne-cpp.github.io/dev/docs/api/dsp/"},{"@type":"ListItem","position":2,"name":"IIRStreamFilter","item":"https://mne-cpp.github.io/dev/docs/api/dsp/iir-stream-filter"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.9203c512.js" defer="defer"></script>
-<script src="/dev/assets/js/main.20b1ab8a.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.a4a04aa2.js" defer="defer"></script>
+<script src="/dev/assets/js/main.bdc7281b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -23,6 +23,7 @@
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="public-methods">Public Methods<a href="#public-methods" class="hash-link" aria-label="Direct link to Public Methods" title="Direct link to Public Methods" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="iirstreamfiltersos-channels">IIRStreamFilter(sos, channels)<a href="#iirstreamfiltersos-channels" class="hash-link" aria-label="Direct link to IIRStreamFilter(sos, channels)" title="Direct link to IIRStreamFilter(sos, channels)" translate="no">​</a></h3>
+<p>Allocates the state of every channel and section; the real-time standard&#x27;s prepare step.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
@@ -36,7 +37,7 @@ Rows of every block.</p>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="processblock">process(block)<a href="#processblock" class="hash-link" aria-label="Direct link to process(block)" title="Direct link to process(block)" translate="no">​</a></h3>
-<p>Filters <code>block</code> (channels x samples) in place, continuing from the previous block.</p>
+<p>Filters <code>block</code> (channels x samples) in place, continuing from the previous block; allocates nothing (noexcept and MNE_NONBLOCKING since 3.0.0).</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class=""><strong>block</strong> : <em>Eigen::Ref&lt; Eigen::MatrixXd &gt;</em>
@@ -48,7 +49,7 @@ The next samples of every channel.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="reset">reset()<a href="#reset" class="hash-link" aria-label="Direct link to reset()" title="Direct link to reset()" translate="no">​</a></h3>
-<p>Returns every channel to rest (zero state), as before the first block.</p>
+<p>Returns every channel to rest (zero state), as before the first block; allocates nothing.</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="channels">channels()<a href="#channels" class="hash-link" aria-label="Direct link to channels()" title="Direct link to channels()" translate="no">​</a></h3>
 <p><strong>Returns:</strong></p>
