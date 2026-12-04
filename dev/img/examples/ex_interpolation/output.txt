@@ -29,6 +29,6 @@ Adding additional geometry info
 [done]
 	3 BEM surfaces read
 Projecting duration: 0 ms 
-SCDC duration: 12 ms 
-Weight matrix duration: 6 ms 
+SCDC duration: 10 ms 
+Weight matrix duration: 5 ms 
 Real time interpol. : 0 ms
