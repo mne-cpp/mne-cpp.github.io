@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Neural Interface | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Neural Interface | MNE-CPP"><meta data-rh="true" name="description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><meta data-rh="true" property="og:description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Interface","item":"https://mne-cpp.github.io/dev/docs/development/neural-interface"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.f009fe3c.js" defer="defer"></script>
-<script src="/dev/assets/js/main.b424ec4c.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.3baf3653.js" defer="defer"></script>
+<script src="/dev/assets/js/main.89709000.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -181,7 +181,7 @@ partitions (<code>process_partition</code>).</li>
 hand-off (0.25–3.3 µs at p99 today, more under load), splitting it or passing it
 to another thread makes it slower. Whether a node runs on one thread or on a team,
 and how many cores it gets, is set when the graph is compiled (<code>team_size</code>, at
-most its units); measuring it there follows with the per-node timing of T14.1.</li>
+most its units); the per-node timing of T14.1 measures it there.</li>
 <li class=""><strong>Parallel chains.</strong> Independent chains (several devices, several decoders) run on
 their own cores at the same time. Built: per block, lanes on the pool claim the
 nodes whose inputs are ready, with one barrier per block; on the four-band
@@ -271,9 +271,27 @@ estimated. Every node records its compute time from the cycle counter into a
 per-thread lock-free ring, aggregated off the hot path as p50, p99 and p99.9. CI fails
 when a budget is exceeded on reference hardware (Apple silicon, x86 with an NVIDIA
 GPU, an Android phone).</p>
-<table><thead><tr><th></th><th>Current</th><th>Target</th></tr></thead><tbody><tr><td>Acquisition ring throughput, 4096 channels</td><td>20.6 GB/s</td><td>–</td></tr><tr><td>Commit-to-wake latency, p99.9</td><td>8–22 µs</td><td>under 10 µs</td></tr><tr><td>Amplifier to cleaned block</td><td>not measured</td><td>under 2 ms plus device block</td></tr><tr><td>Decoder step, p99</td><td>not measured</td><td>under 5 ms</td></tr><tr><td>Neural evidence to audio, p95</td><td>not measured</td><td>under 250 ms</td></tr><tr><td>Output jitter, p99.9</td><td>not measured</td><td>under 1 ms</td></tr><tr><td>Missed deadlines</td><td>not measured</td><td>reported; below 1 in 10⁵ blocks</td></tr></tbody></table>
+<p>Built (T14.1): an <code>OutputCapture</code> in <code>mne_acq</code> plays an output stream for its device
+and records every emitted sample, fill included, into an input stream at the same
+sample index, so the output is a channel on the device&#x27;s clock;
+<code>synthetic://?trigger_out=1</code> has such a trigger output, with an output FIFO of one
+block. A graph compiled with <code>CompileOptions::timing</code> times every node and block with
+<code>CycleClock</code> (rdtsc, <code>cntvct_el0</code>) into a single-producer ring per lane and per isolated
+node; the executor&#x27;s watchdog thread drains them into a <code>DurationHistogram</code> per node
+(<code>NodeStats::timing</code>, <code>CompiledGraph::block_timing()</code>), allocation-free and lock-free
+on the real-time threads. Budgets are declared per node in its <code>NodePolicy</code>.
+<code>mne_acq_bench --latency synthetic</code> runs replay -&gt; filter -&gt; <code>TriggerOutput</code> (blocks of
+2 ms at 5 kHz) and reports the amplifier-to-output latency of every trial as p50, p99
+and p99.9; the AcqSoak CI job runs it for two minutes and
+<code>check_latency_budget.py</code> fails on a regression against
+<code>latency_budget_policy.json</code> (provisional ceilings per platform). On an Apple M4
+under heavy load from parallel builds: p50 3.19 ms (the block fills and the device&#x27;s
+FIFO holds one block, so 2–4 ms is the floor of this setup), p99 8.0–8.6 ms, p99.9
+16–23 ms; 1.5% of the pulses were committed after the device had passed their sample.</p>
+<table><thead><tr><th></th><th>Current</th><th>Target</th></tr></thead><tbody><tr><td>Acquisition ring throughput, 4096 channels</td><td>20.6 GB/s</td><td>–</td></tr><tr><td>Commit-to-wake latency, p99.9</td><td>8–22 µs</td><td>under 10 µs</td></tr><tr><td>Amplifier to trigger output (replay -&gt; filter -&gt; trigger, 2 ms blocks), p50 / p99 / p99.9</td><td>3.2 / 8.0–8.6 / 16–23 ms, under load</td><td>–</td></tr><tr><td>Amplifier to cleaned block</td><td>not measured</td><td>under 2 ms plus device block</td></tr><tr><td>Decoder step, p99</td><td>not measured</td><td>under 5 ms</td></tr><tr><td>Neural evidence to audio, p95</td><td>not measured</td><td>under 250 ms</td></tr><tr><td>Output jitter, p99.9</td><td>not measured</td><td>under 1 ms</td></tr><tr><td>Missed deadlines</td><td>1.5% of the trigger pulses, under load</td><td>reported; below 1 in 10⁵ blocks</td></tr></tbody></table>
 <p>Current values are from the <a class="" href="/dev/docs/performance/">Performance</a> page (Apple M4,
-<code>mne_acq_bench</code>).</p>
+<code>mne_acq_bench</code>); the latency rows from <code>mne_acq_bench --latency synthetic</code> (Apple M4,
+two runs of 120 s, 4 Dec 2026).</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="platforms">Platforms<a href="#platforms" class="hash-link" aria-label="Direct link to Platforms" title="Direct link to Platforms" translate="no">​</a></h3>
 <p>Acquisition, cleaning, encoding and reflex loops run at the device; decoding and
 models on a workstation, phone or local accelerator; remote models only outside the
@@ -375,7 +393,7 @@ only the difference;</li>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="work-plan">Work plan<a href="#work-plan" class="hash-link" aria-label="Direct link to Work plan" title="Direct link to Work plan" translate="no">​</a></h2>
 <ol>
 <li class=""><strong>Latency measurement.</strong> End-to-end measurement with outputs recorded back,
-per-node timing, budget tests in CI.</li>
+per-node timing, budget tests in CI (built).</li>
 <li class=""><strong>Real-time standard.</strong> The node interface and the executor with worker teams,
 parallel chains, several sources, degradation order and a watchdog per node in
 <code>mne_engine</code>, compiled graphs, the real-time capable <code>ThreadPool</code>, the safety
