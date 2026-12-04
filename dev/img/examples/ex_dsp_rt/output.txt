@@ -183,5 +183,5 @@ Creating non pca whitener.
 Computing SVD of whitened and weighted lead field matrix.
 	largest singular value = 4.769832
 	scaling factor to adjust the trace = 86688898780024663353327616.000000
-  ok   Updating takes 334 ms, rebuilding the 305-channel operator 998 ms
+  ok   Updating takes 396 ms, rebuilding the 305-channel operator 1213 ms
 All dsp real-time checks passed.
