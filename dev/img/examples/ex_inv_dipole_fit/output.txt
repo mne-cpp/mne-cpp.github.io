@@ -143,35 +143,35 @@ Using standard MEG coil definitions.
 Spherical guess space, rad = 80.0 mm
 Guess grid       :   10.0 mm
 Guess exclude    :   20.0 mm
-Data             : /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif
+Data             : /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif
 SSP sources      :
-	/tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif
-dip output      : /tmp/ex_inv_dipole_fit-IcNiBz/fit.dat
+	/tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif
+dip output      : /tmp/ex_inv_dipole_fit-fQTmaa/fit.dat
 ---- Setting up...
 Coordinate transformation: MRI (surface RAS) -> head
 	 1.000000  0.000000  0.000000	   0.00 mm
 	 0.000000  1.000000  0.000000	   0.00 mm
 	 0.000000  0.000000  1.000000	   0.00 mm
 	 0.000000  0.000000  0.000000      1.00
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
 Coordinate transformation: MEG device -> head
 	 0.991420 -0.039936 -0.124467	  -6.13 mm
 	 0.060661  0.984012  0.167456	   0.06 mm
 	 0.115790 -0.173570  0.977991	  64.74 mm
 	 0.000000  0.000000  0.000000      1.00
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
 0 bad channels total.
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
 		PCA-v2 (1 x 102) active
 		PCA-v3 (1 x 102) active
 		Average EEG reference (1 x 60) active
-Will use 305 MEG channels from /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif
+Will use 305 MEG channels from /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif
 84 coil definitions read
 Head coordinate coil definitions created.
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
@@ -181,13 +181,13 @@ Line frequency is not defined
 No coils to duplicate
 Sphere model origin :    0.0    0.0   40.0 mm.
 No coils to duplicate
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
 		PCA-v2 (1 x 102) active
 		PCA-v3 (1 x 102) active
 		Average EEG reference (1 x 60) active
-Loaded projection from /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif:
+Loaded projection from /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif:
 	# 1 : PCA-v1 : 1 vecs : 102 chs MEG active
 	# 2 : PCA-v2 : 1 vecs : 102 chs MEG active
 	# 3 : PCA-v3 : 1 vecs : 102 chs MEG active
@@ -204,8 +204,8 @@ Decomposing the noise covariance...
 Decomposition not needed for a diagonal covariance matrix.
 
 ---- Reading data...
-Creating tag directory for /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif...
-Reading /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif ...
+Creating tag directory for /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif...
+Reading /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif ...
 Line frequency is not defined
 	Read a total of 4 projection items:
 		PCA-v1 (1 x 102) active
@@ -222,7 +222,7 @@ Line frequency is not defined
 	No baseline correction applied
 	Data time range:      0.0 ...      1.7 ms
 	No baseline setting in effect.
-	Read data set 1 from /tmp/ex_inv_dipole_fit-IcNiBz/synthetic-ave.fif : 305 MEG and 0 EEG
+	Read data set 1 from /tmp/ex_inv_dipole_fit-fQTmaa/synthetic-ave.fif : 305 MEG and 0 EEG
 
 ---- Computing the forward solution for the guesses...
 Making a spherical guess space with radius    80.0 mm...
@@ -264,7 +264,7 @@ Go through all guess source locations...
 ---- Fitting :     0.0 ...     1.7 ms (step:    1.7 ms integ:    0.0 ms)
 [done]
 1 dipoles fitted
-Save 1 dipoles in dip format to /tmp/ex_inv_dipole_fit-IcNiBz/fit.dip
-Read 1 dipoles in dip format from /tmp/ex_inv_dipole_fit-IcNiBz/fit.dip
+Save 1 dipoles in dip format to /tmp/ex_inv_dipole_fit-fQTmaa/fit.dip
+Read 1 dipoles in dip format from /tmp/ex_inv_dipole_fit-fQTmaa/fit.dip
   ok   DipoleFitSettings/DipoleFit/Dipole: the pipeline fit matches mne.fit_dipole and round-trips through .dip
 All dipole fit checks passed.

@@ -15,7 +15,7 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   Offline: 94 blocks of 64 samples in 1.231 s; every node allocation-free per block
+  ok   Offline: 94 blocks of 64 samples in 0.919 s; every node allocation-free per block
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:
@@ -99,4 +99,22 @@ Projection::make_projector - No projectors nproj=0
 	4 projection items activated.
   ok   The graph of the MNA document computes the same evoked responses
   ok   Engine: inspect sees 6 averaged epochs, the command found a peak of 0.968, the history has 1 node
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+  ok   Model-driven stimulation listed by default, refused by the application: model node 'decoder' reaches the stimulation output 'tacs' (decoder -> tacs); the safety policy refuses stimulation driven by a model
+  ok   Neurofeedback: 20 blocks delivered, 20 silent after the decoder's confidence fell; 8 events (IncidentConfidence)
 All engine checks passed.

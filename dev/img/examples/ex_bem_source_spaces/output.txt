@@ -1,0 +1,138 @@
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
+	Completing triangulation info...
+Adding additional geometry info
+[done]
+	1 BEM surfaces read
+  ok   BEMSurfaceSet/BEMSurface: inner skull with 2562 vertices and normals like mne.read_bem_surfaces
+  ok   SurfaceProjector: closest triangles, points and distances match an exhaustive search
+[mne::discardOutliers] 0 digitizers discarded.
+[mne::icp] ICP was successful and converged after 1 iterations with RMSE dist: 8.3509985e-06 mm.
+  ok   fitMatchedPoints/discard3DPointOutliers/performIcp recover the known head-to-MRI transform
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
+	Computing patch statistics...
+	Patch information added...
+	Completing triangulation info...
+[done]
+	Completing selection triangulation info...
+[done]
+	Completing triangle and vertex neighboring info...
+[done]
+	Computing patch statistics...
+	Patch information added...
+	Completing triangulation info...
+[done]
+	Completing selection triangulation info...
+[done]
+	Completing triangle and vertex neighboring info...
+[done]
+	2 source spaces read
+  ok   SourceSpaces/SourceSpaceHemisphere: oct-6 source space with patches like mne.read_source_spaces
+Triangle file : created by gramfort on Thu Sep 15 19:44:31 2011
+ nvert = 155407 ntri = 310810
+	Triangle 
+and vertex 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[932430 distances done]
+  ok   SourceSpace::load_surface reads lh.white like nibabel read_geometry
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
+Source spaces are in 
+MRI coordinates.
+Checking that the sources are inside the inner skull 
+and at least    5.0 mm away
+ (will take a few...)
+2 source space points omitted because they are outside the inner skull surface.
+364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
+Computing patch statistics...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[932430 distances done]
+	areas, average normals, and mean deviations...
+ 3732/3732 [done]
+Computing patch statistics...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[941184 distances done]
+	areas, average normals, and mean deviations...
+ 3766/3766 [done]
+Thank you for waiting.
+
+  ok   SourceSpace::filter_source_spaces keeps the sources mne keeps at mindist 5 mm
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+[Epochs::readEpochs] 6 matching events found
+[Epochs::readEpochs] Read a total of 6 epochs of type 1 and marked 0 for rejection.
+[Epochs::average] Calculate evoked. 
+[Epochs::average] 6 averages used [done]
+	No projector specified for these data.
+  ok   Epochs/EpochData: 6 epochs of event 1 match mne.Epochs
+  ok   Epochs::average matches mne Epochs.average
+[Epochs::readEpochs] 6 matching events found
+[Epochs::checkForArtifact] Reject trial because of channel MEG 0143
+[Epochs::checkForArtifact] Reject trial because of channel EEG 015
+[Epochs::checkForArtifact] Reject trial because of channel MEG 0143
+[Epochs::readEpochs] Read a total of 6 epochs of type 1 and marked 3 for rejection.
+  ok   Epochs rejection keeps the epochs mne.Epochs(reject=...) keeps
+Creating tag directory for src/examples/ex_bem_source_spaces/../../tests/test_fwd_ctf_comp_python/data/ctf_grade3_raw.fif...
+Line frequency is not defined
+	Read 5 compensation matrices
+	Range : 0 ... 20  =      0.000 ...     0.042 secs
+  ok   Compensation: grade 3 -> 0 like raw.apply_gradient_compensation
+  ok   AverageDescription: one category averages like mne.Epochs with a baseline
+[Covariance::compute_from_epochs] Rejected epoch at 13988 EEG 001 : 0.0 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 14385 EEG 015 : 0.0 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 14826 EEG 007 : 0.0 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 15620 EEG 001 : 0.0 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 16856 EEG 015 : 0.0 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 17266 EEG 001 : 0.1 uV > 0.0 uV
+[Covariance::compute_from_epochs] Computed: 376 channels, 6 epochs, 366 total samples.
+  ok   CovDescription: pre-stimulus windows with EEG rejection give nfree 365 like mne.compute_covariance
+Creating tag directory for src/examples/ex_bem_source_spaces/../../tests/test_fiff_raw_formats_python/data/raw_sss_raw.fif...
+  ok   SSSInfo: Maxwell filter parameters like info['proc_history'] of the fixture
+Creating tag directory for /tmp/ex_bem_source_spaces-wEvGnL/audvis-eve.fif...
+	4 projection items activated.
+  ok   Events/Projection: event file round trip and SSP projector like mne.find_events / make_projector
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[15360 distances done]
+  ok   MeshSurface: solid angles show the inner skull is closed, like mne._get_solids
+  ok   BEMSurfaceSet/BEMSurface: the inner skull and its extent, like mne.read_bem_surfaces
+  ok   ChannelDerivation/DerivationRule: MNE-C montage file applied to channels read from the raw data
+  ok   Layout/LayoutPort: Vectorview layout like mne.channels.read_layout, zoom and channel matching
+Reading surface...
+	computing normals
+	Read a surface with 162 vertices from src/examples/ex_bem_source_spaces/../../tests/test_fwd_source_space_ops_python/data/morph-subjects/small/surf/lh.sphere.reg
+[done]
+Reading surface...
+	computing normals
+	Read a surface with 642 vertices from src/examples/ex_bem_source_spaces/../../tests/test_fwd_source_space_ops_python/data/morph-subjects/large/surf/lh.sphere.reg
+[done]
+Creating tag directory for /tmp/ex_bem_source_spaces-wEvGnL/small-large-morph.fif...
+  ok   MorphMap: sphere-registered morph map like mne.read_morph_map, saved and reloaded
+All mne checks passed.

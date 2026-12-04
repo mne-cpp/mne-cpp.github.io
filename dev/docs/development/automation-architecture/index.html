@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.7aa8494e.js" defer="defer"></script>
-<script src="/dev/assets/js/main.87da58ec.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.f009fe3c.js" defer="defer"></script>
+<script src="/dev/assets/js/main.b424ec4c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -398,6 +398,15 @@ operator (<code>stimulate</code>, stopping a running recording). <code>stimulate
 available headless.</li>
 <li class=""><strong>Emergency stop is local.</strong> Stopping acquisition and stimulation is always
 possible in the application and on the device, independently of any client.</li>
+<li class=""><strong>Outputs to a person.</strong> The engine and <code>mne_acq</code> provide mechanisms with safe
+defaults: detection of model-driven stimulation, limits per output, fail-silent
+reactions to faults, missed deadlines and low confidence, and underrun to zero (see
+<a class="" href="/dev/docs/development/neural-interface/#safety">Neural Interface</a>). The end (medical) application owns
+its risk controls (IEC 62304, ISO 14971) and may change them; every change is
+declared in the setup, and every safety action is an <code>ExecutionEvent</code> that clients
+see. Resuming an output (<code>CompiledGraph::resume_person_outputs()</code>) and changing the
+safety settings of a setup belong, like <code>stimulate</code>, to the commands that always
+need the operator. Agents never run in the data plane (D23).</li>
 <li class=""><strong>Recording integrity.</strong> The recording is written by the data plane and cannot be
 rewritten by a client. Every change made by a client is written into the recording
 as an annotation and into the processing history, with the sample, the client and
