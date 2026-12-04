@@ -11,5 +11,5 @@ Line frequency is not defined
   ok   BadChannelsMaxwell::find ranks MEG 0423 worst (z = 151), flagged: MEG 0422, MEG 0423, MEG 0421
   ok   MovementCompensation without movement equals SSS; head positions round-trip
   ok   FineCalibration round-trips a magnetometer line
-  ok   filterChpi keeps 10 Hz (1.000) and removes the 83 Hz coil (-0.000)
+  ok   filter_chpi keeps 10 Hz (1.000) and removes the 83 Hz coil (-0.000)
 All dsp Maxwell checks passed.

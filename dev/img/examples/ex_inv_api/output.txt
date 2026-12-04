@@ -504,7 +504,7 @@ Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
   ok   compute_whitener/MxNE: whitened rank 360, MxNE picks the 3 V1 sources mne.inverse_sparse finds
   ok   GammaMAP: 11 of 70 V1 sources keep a nonzero variance
   ok   TFMxNE: 3 V1 sources, including the strongest MxNE source 8
-  ok   tokenize/fromTokens: 126 tokens carry 5 x 10 samples and the dipole, coupling and connectivity layers
+  ok   tokenize/from_tokens: 126 tokens carry 5 x 10 samples and the dipole, coupling and connectivity layers
   ok   SourceEstimate: CSV and .stc round trips
 Reading surface...
 	computing normals
