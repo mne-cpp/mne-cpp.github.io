@@ -26,4 +26,4 @@ Adding additional geometry info
 QRhiWidget: QRhi is not supported on this platform.
   ok   BrainView switches between two panes and a single view
 	computing normals
-All disp3D scene checks passed.
+All 3D scene checks passed.

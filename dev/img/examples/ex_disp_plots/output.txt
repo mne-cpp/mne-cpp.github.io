@@ -7,4 +7,4 @@ ok   Colormap viridis, jet and cool match matplotlib to 1-5 levels
   ok   TimeFrequencyPlot draws the 20-30 Hz band in the top colour over a bottom-colour background
   ok   FilterPlot marks the two edges of the band pass in red
   ok   SVGWriter writes the line plot as an SVG document with paths
-All disp plot checks passed.
+All plot widget checks passed.
