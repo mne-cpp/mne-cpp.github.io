@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Neural Interface | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Neural Interface | MNE-CPP"><meta data-rh="true" name="description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><meta data-rh="true" property="og:description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Interface","item":"https://mne-cpp.github.io/dev/docs/development/neural-interface"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.a4a04aa2.js" defer="defer"></script>
-<script src="/dev/assets/js/main.bdc7281b.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.7aa8494e.js" defer="defer"></script>
+<script src="/dev/assets/js/main.87da58ec.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -133,13 +133,21 @@ than it saves:</p>
 <li class=""><strong>Data parallelism within a node.</strong> Work larger than the cost of waking and
 joining workers (a few microseconds with spinning workers) is split across a team
 of persistent worker threads pinned to reserved cores: channels, sources,
-frequency bands, model layers. This shortens latency, not only throughput.</li>
+frequency bands, model layers. This shortens latency, not only throughput. Built:
+a node declares its independent units (<code>partition_units</code>, the channels of a
+filter), and the executor runs it on a team of the <code>ThreadPool</code> with fixed
+partitions (<code>process_partition</code>).</li>
 <li class=""><strong>Small nodes stay on the chain&#x27;s thread.</strong> Where a node&#x27;s work is smaller than a
 hand-off (0.25–3.3 µs at p99 today, more under load), splitting it or passing it
 to another thread makes it slower. Whether a node runs on one thread or on a team,
-and how many cores it gets, is measured when the graph is built.</li>
+and how many cores it gets, is set when the graph is compiled (<code>team_size</code>, at
+most its units); measuring it there follows with the per-node timing of T14.1.</li>
 <li class=""><strong>Parallel chains.</strong> Independent chains (several devices, several decoders) run on
-their own cores at the same time.</li>
+their own cores at the same time. Built: per block, lanes on the pool claim the
+nodes whose inputs are ready, with one barrier per block; on the four-band
+acceptance graph four threads are 2.6–3.4 times faster than one, bit-identical.
+Several sources are aligned on one timebase: exactly by their clocks in a common
+domain (<code>map_range_exact</code>), otherwise nominally.</li>
 <li class=""><strong>Pipelining for sustained rate.</strong> Splitting a chain into stages on different
 threads raises the rate a chain can sustain but adds hand-offs to its latency. It
 is used when one block&#x27;s work cannot be split further and would otherwise exceed
@@ -149,7 +157,9 @@ fixed order, so results are bit-identical regardless of thread timing and
 regression tests stay exact.</li>
 <li class=""><strong>Asynchronous side branches.</strong> A node whose compute exceeds the block period,
 such as a large model, runs on its own cores with its own budget. The chain uses
-its latest result and never waits for it.</li>
+its latest result and never waits for it. Built for sinks: an isolated node runs on
+a thread of its own with copies of its inputs and misses blocks while it is busy;
+passing its latest result back into the chain follows with T14.5.</li>
 <li class=""><strong>Cascades.</strong> Small, fast models sit in the chain; larger models refine
 asynchronously. The fast path never depends on the slow one.</li>
 <li class=""><strong>Compiled graphs.</strong> A graph is validated, ordered and fused once: buffers are
@@ -159,7 +169,12 @@ branch-free and dispatch-free. Changes are built off the hot path and swapped in
 atomically at a block boundary, with state carried over.</li>
 <li class=""><strong>Bounded overload.</strong> Each graph defines a degradation order: skip optional nodes,
 switch to a smaller model, enlarge the block. Acquisition is never blocked, and
-output to the person is never late; it is dropped.</li>
+output to the person is never late; it is dropped. Built: nodes carry a
+degradation level; blocks over their budget skip or decimate the lowest levels
+first, with the nodes that read from them, and quiet blocks bring them back;
+sources and essential outputs are never degraded. A watchdog per node bypasses or
+stops a node that overruns its budget repeatedly and reports one that hangs; both
+are reported through a lock-free ring.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="kernels-and-data">Kernels and data<a href="#kernels-and-data" class="hash-link" aria-label="Direct link to Kernels and data" title="Direct link to Kernels and data" translate="no">​</a></h3>
 <ul>
@@ -321,9 +336,10 @@ only the difference;</li>
 <ol>
 <li class=""><strong>Latency measurement.</strong> End-to-end measurement with outputs recorded back,
 per-node timing, budget tests in CI.</li>
-<li class=""><strong>Real-time standard.</strong> The node interface and the executor with worker teams in
-<code>mne_engine</code>, compiled graphs, the real-time capable <code>ThreadPool</code>, and function
-effect analysis and RealtimeSanitizer in CI, applied library by library.</li>
+<li class=""><strong>Real-time standard.</strong> The node interface and the executor with worker teams,
+parallel chains, several sources, degradation order and a watchdog per node in
+<code>mne_engine</code>, compiled graphs, the real-time capable <code>ThreadPool</code> (all built), and
+function effect analysis and RealtimeSanitizer in CI, applied library by library.</li>
 <li class=""><strong>Streaming kernels and models.</strong> Causal streaming kernels, stateful ONNX nodes
 with bound buffers, placement by measured latency, low-latency audio output as a
 clocked stream.</li>

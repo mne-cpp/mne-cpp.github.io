@@ -1,0 +1,126 @@
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+  ok   The project with two setups round-trips through experiment.mna (27354 bytes)
+RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+  ok   auditory_bands_sequential: 94 blocks on 1 lane(s), filters in teams of 1; the 250 Hz stream delivered 5001 samples (nominally aligned)
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+  ok   auditory_bands: 94 blocks on 5 lane(s), filters in teams of 5; the 250 Hz stream delivered 5001 samples (nominally aligned)
+        delta    94 blocks,  699.6 us per block on average, longest  745.0 us, 0 overruns, Active
+        theta    94 blocks,  703.2 us per block on average, longest  752.2 us, 0 overruns, Active
+        alpha    94 blocks,  705.9 us per block on average, longest  746.4 us, 0 overruns, Active
+        beta     94 blocks,  706.4 us per block on average, longest  757.6 us, 0 overruns, Active
+        0 execution events (overruns, degradation, hangs)
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+  ok   The parallel run gives the evoked responses of the sequential one bit for bit; 1479.5 ms against 1634.6 ms
+  ok   The parameter tree and the node policies of the document are in the compiled graph
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+All engine setup checks passed.
