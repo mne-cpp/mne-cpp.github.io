@@ -147,11 +147,11 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-The initialization took: 2807 ms.
-The computation took: 8325 ms.
-Storing the fwd solution took: 260 ms.
-Reading the fwd solution took: 250 ms.
-The recomputation took: 6740 ms.
+The initialization took: 2926 ms.
+The computation took: 8915 ms.
+Storing the fwd solution took: 278 ms.
+Reading the fwd solution took: 295 ms.
+The recomputation took: 6928 ms.
 Reading surface...
 	computing normals
 	
