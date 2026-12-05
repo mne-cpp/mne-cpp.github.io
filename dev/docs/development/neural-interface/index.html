@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Neural Interface | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Neural Interface | MNE-CPP"><meta data-rh="true" name="description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><meta data-rh="true" property="og:description" content="In development. This page describes the real-time neural interface MNE-CPP is being"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/neural-interface/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Neural Interface","item":"https://mne-cpp.github.io/dev/docs/development/neural-interface"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.3baf3653.js" defer="defer"></script>
-<script src="/dev/assets/js/main.89709000.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.da674787.js" defer="defer"></script>
+<script src="/dev/assets/js/main.69d62275.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -156,7 +156,12 @@ processing time:</p>
 <table><thead><tr><th>Loop</th><th>Target</th><th>Examples</th></tr></thead><tbody><tr><td>Reflex</td><td>under 5 ms end to end</td><td>Phase-locked triggers, artefact gating</td></tr><tr><td>Decoding</td><td>under 50 ms</td><td>Neurofeedback, attention decoding, BCI control</td></tr><tr><td>Language</td><td>under 250 ms p95 after the neural evidence</td><td>Decoding → model → synthesized speech</td></tr></tbody></table>
 <p>Algorithmic delay counts toward the budget: real-time nodes use causal,
 minimum-phase filters and streaming methods, and declare their delay so budgets are
-checked when the graph is built. In language loops, speculative execution hides
+checked when the graph is built. Built in <code>mne_dsp</code>: <code>minimum_phase_fir()</code> turns a
+linear-phase design into its minimum-phase counterpart (MNE-Python&#x27;s default 1-40 Hz
+band-pass at 1 kHz then peaks after 22 ms instead of 1650 ms), <code>FIRStreamFilter</code> runs it
+block by block, directly or by FFT overlap-add, and <code>RecursiveCovariance</code> keeps a
+covariance with exponential forgetting through rank-one updates; each equals its
+block-free reference (bit for bit or within 1e-12) and allocates nothing per block. In language loops, speculative execution hides
 model latency: likely responses are prepared while evidence accumulates and are
 committed or discarded when it crosses a threshold.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="real-time-architecture">Real-time architecture<a href="#real-time-architecture" class="hash-link" aria-label="Direct link to Real-time architecture" title="Direct link to Real-time architecture" translate="no">​</a></h2>
@@ -198,8 +203,10 @@ regression tests stay exact.</li>
 <li class=""><strong>Asynchronous side branches.</strong> A node whose compute exceeds the block period,
 such as a large model, runs on its own cores with its own budget. The chain uses
 its latest result and never waits for it. Built for sinks: an isolated node runs on
-a thread of its own with copies of its inputs and misses blocks while it is busy;
-passing its latest result back into the chain follows with T14.5.</li>
+a thread of its own with copies of its inputs and misses blocks while it is busy.
+The head position node hands each due window to a fit thread of its own without
+waiting and publishes the fits from there; a fit due while one runs moves to a later
+block. Passing such a result back into the chain as a signal is still open.</li>
 <li class=""><strong>Cascades.</strong> Small, fast models sit in the chain; larger models refine
 asynchronously. The fast path never depends on the slow one.</li>
 <li class=""><strong>Compiled graphs.</strong> A graph is validated, ordered and fused once: buffers are
@@ -223,7 +230,11 @@ they are sequential in time; spatial filters, projections and inverse operators 
 matrix products on contiguous blocks. Buffers are aligned to cache lines, and data
 written by different threads never shares one.</li>
 <li class=""><strong>Denormals flushed to zero</strong> on real-time threads; decaying recursive filters
-otherwise slow down by orders of magnitude.</li>
+otherwise slow down by orders of magnitude on x86. Built: the block executor holds a
+<code>DenormalFlushScope</code> (FTZ and DAZ in MXCSR on x86, FZ in FPCR on arm64) on its
+thread, on the pool&#x27;s workers while they run a block and on isolated nodes&#x27; threads.
+Apple silicon computes with denormals at full speed (a decaying IIR tail takes as
+long either way), so there it mainly keeps results identical across platforms.</li>
 <li class=""><strong>Double precision by default</strong>, as in the rest of MNE-CPP. Single precision only
 for kernels where it is measured to matter, validated against the double-precision
 result. The precision of a model is part of the ONNX model.</li>
@@ -231,13 +242,22 @@ result. The precision of a model is part of the ONNX model.</li>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="accelerators">Accelerators<a href="#accelerators" class="hash-link" aria-label="Direct link to Accelerators" title="Direct link to Accelerators" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Placement by measured latency.</strong> Each node runs on the device that is fastest
-<em>at its block size</em>, measured when the graph is built. For small blocks a CPU or an
+<em>at its block size</em>, measured when the graph is built. Built for the CPU: the
+<code>inference_stream</code> node times each candidate placement (operator threads, spinning)
+on its bound tensors in <code>prepare</code> and keeps the fastest; further execution providers
+become candidates once <code>mne_ml_onnx</code> offers them. For small blocks a CPU or an
 NPU often beats a discrete GPU, whose launch and transfer costs dominate.</li>
 <li class=""><strong>No copies.</strong> Unified memory on Apple silicon and phones; pinned rings and
 CUDA graphs or persistent kernels on discrete GPUs; tensors through DLPack.</li>
 <li class=""><strong>Inference configured for real time.</strong> ONNX Runtime (<code>mne_ml_onnx</code>) with input and
 output bound to preallocated buffers, its threads pinned to reserved cores, and
-spinning limited so it never competes with the acquisition core. Accelerators are
+spinning limited so it never competes with the acquisition core. Built: the
+<code>inference_stream</code> node binds its tensors once through an IoBinding
+(<code>InferenceModel::bind()</code>, <code>BoundInference</code>) and carries a recurrent model&#x27;s state
+outputs into its state inputs; the node itself allocates nothing per block, but
+ONNX Runtime allocates inside <code>Run</code> (18 allocations per block for a small recurrent
+model, with the memory arena and memory pattern on), so the node is not
+allocation-free yet. Accelerators are
 used through the platform&#x27;s execution provider (Core ML, NNAPI or QNN, TensorRT,
 DirectML).</li>
 </ul>
@@ -254,7 +274,14 @@ speed); network amplifiers need dedicated interfaces. Devices with small blocks 
 hardware timestamps are preferred.</li>
 <li class=""><strong>Low-latency audio.</strong> Core Audio with audio workgroups, WASAPI exclusive mode,
 PipeWire or ALSA, and AAudio in MMAP mode, with buffers of 64–128 frames. Bluetooth
-audio typically adds 100 ms or more and is not used in language loops.</li>
+audio typically adds 100 ms or more and is not used in language loops. Built: audio
+is a clocked output stream of <code>mne_acq</code>; <code>simulated-audio://</code> plays it period by
+period on a device clock through an <code>OutputCapture</code>, zeros on underrun, recorded back
+and into a file if asked, and reports the jitter of its clock. The <code>SignalOutput</code> node
+writes a signal into such a stream; with the <code>TriggerOutput</code> node it forms one family
+of output sinks (<code>StreamOutput</code>) that never waits, keeps a margin of silence against
+the graph&#x27;s jitter, and declares what it delivers to a person for the safety rules. The platform
+backends follow.</li>
 <li class=""><strong>One clock.</strong> All streams, including outputs, are mapped to the acquisition&#x27;s
 reference clock; several devices are synchronised by hardware triggers or PTP
 (IEEE 1588).</li>
@@ -288,7 +315,7 @@ and p99.9; the AcqSoak CI job runs it for two minutes and
 under heavy load from parallel builds: p50 3.19 ms (the block fills and the device&#x27;s
 FIFO holds one block, so 2–4 ms is the floor of this setup), p99 8.0–8.6 ms, p99.9
 16–23 ms; 1.5% of the pulses were committed after the device had passed their sample.</p>
-<table><thead><tr><th></th><th>Current</th><th>Target</th></tr></thead><tbody><tr><td>Acquisition ring throughput, 4096 channels</td><td>20.6 GB/s</td><td>–</td></tr><tr><td>Commit-to-wake latency, p99.9</td><td>8–22 µs</td><td>under 10 µs</td></tr><tr><td>Amplifier to trigger output (replay -&gt; filter -&gt; trigger, 2 ms blocks), p50 / p99 / p99.9</td><td>3.2 / 8.0–8.6 / 16–23 ms, under load</td><td>–</td></tr><tr><td>Amplifier to cleaned block</td><td>not measured</td><td>under 2 ms plus device block</td></tr><tr><td>Decoder step, p99</td><td>not measured</td><td>under 5 ms</td></tr><tr><td>Neural evidence to audio, p95</td><td>not measured</td><td>under 250 ms</td></tr><tr><td>Output jitter, p99.9</td><td>not measured</td><td>under 1 ms</td></tr><tr><td>Missed deadlines</td><td>1.5% of the trigger pulses, under load</td><td>reported; below 1 in 10⁵ blocks</td></tr></tbody></table>
+<table><thead><tr><th></th><th>Current</th><th>Target</th></tr></thead><tbody><tr><td>Acquisition ring throughput, 4096 channels</td><td>20.6 GB/s</td><td>–</td></tr><tr><td>Commit-to-wake latency, p99.9</td><td>8–22 µs</td><td>under 10 µs</td></tr><tr><td>Amplifier to trigger output (replay -&gt; filter -&gt; trigger, 2 ms blocks), p50 / p99 / p99.9</td><td>3.2 / 8.0–8.6 / 16–23 ms, under load</td><td>–</td></tr><tr><td>Amplifier to cleaned block</td><td>not measured</td><td>under 2 ms plus device block</td></tr><tr><td>Decoder step, p99</td><td>not measured</td><td>under 5 ms</td></tr><tr><td>Neural evidence to audio, p95</td><td>not measured</td><td>under 250 ms</td></tr><tr><td>Output jitter, p99.9</td><td>30–120 µs (simulated device clock, time-constraint thread)</td><td>under 1 ms</td></tr><tr><td>Missed deadlines</td><td>1.5% of the trigger pulses, under load</td><td>reported; below 1 in 10⁵ blocks</td></tr></tbody></table>
 <p>Current values are from the <a class="" href="/dev/docs/performance/">Performance</a> page (Apple M4,
 <code>mne_acq_bench</code>); the latency rows from <code>mne_acq_bench --latency synthetic</code> (Apple M4,
 two runs of 120 s, 4 Dec 2026).</p>
@@ -318,8 +345,9 @@ Sources add <code>acquire</code>, where a real-time thread waits for the next bl
 never waits. Nodes that do not meet the standard yet declare
 <code>allocation_free = false</code> (today the connectivity node, whose metrics keep running
 sums over the trials of the window and transform each trial when it arrives, and
-the head position node, whose iterative coil fit allocates), and a compiled graph
-reports whether all of its nodes meet it. The covariance, noise spectrum and source
+the inference node with an ONNX model, since ONNX Runtime allocates inside <code>Run</code>;
+the head position node fits on a thread of its own and meets it), and a compiled
+graph reports whether all of its nodes meet it. The covariance, noise spectrum and source
 estimate nodes work in memory <code>prepare</code> allocated: the rank update and the
 source estimate avoid Eigen&#x27;s general matrix product on the heap, and the spectrum
 makes its FFT plan before the first block.</p>
@@ -401,7 +429,8 @@ mechanisms for outputs to a person (all built), and function
 effect analysis and RealtimeSanitizer in CI, applied library by library.</li>
 <li class=""><strong>Streaming kernels and models.</strong> Causal streaming kernels, stateful ONNX nodes
 with bound buffers, placement by measured latency, low-latency audio output as a
-clocked stream.</li>
+clocked stream (built; the platform audio backends and an ONNX Runtime run without
+allocation are open).</li>
 <li class=""><strong>First closed loops.</strong> Error, surprise and attention responses, and auditory
 attention decoding, with a local model and auditory output.</li>
 <li class=""><strong>Mobile and embedded.</strong> Android, iOS and embedded builds with wearable EEG and

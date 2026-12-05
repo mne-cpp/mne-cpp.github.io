@@ -17,6 +17,6 @@ channel MEG 0113 is flat
   ok   RasterImage filled a triangle and encoded a PNG
   ok   run_process ran a program and the host was described
   ok   CircularBuffer pops in FIFO order, one element left
-  ok   CycleClock timed 1000 square roots: 1694 ns (hardware counter)
+  ok   CycleClock timed 1000 square roots: 1760 ns (hardware counter)
   ok   DurationHistogram reports p50, p99 and p99.9 within 1/128
   ok   the example's files were removed

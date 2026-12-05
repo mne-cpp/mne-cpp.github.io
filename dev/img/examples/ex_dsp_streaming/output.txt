@@ -1,0 +1,6 @@
+ok   3301 taps by FFT overlap-add in blocks of 32 equal the causal convolution of the recording (relative error 1.1e-13)
+  ok   minimum phase peaks after 22 ms instead of 1650 ms
+  denormals flushed to zero on this thread: yes
+  ok   recursive covariance of 625 blocks equals the weighted covariance of the recording (relative error 8.1e-15)
+  ok   the updated inverse inverts the updated covariance (error 1.4e-14)
+All streaming kernel checks passed.
