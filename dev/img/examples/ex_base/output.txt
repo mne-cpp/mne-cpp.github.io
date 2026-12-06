@@ -16,7 +16,8 @@ channel MEG 0113 is flat
   ok   SHA256 hashed a message in one call and incrementally
   ok   RasterImage filled a triangle and encoded a PNG
   ok   run_process ran a program and the host was described
+  ok   SharedMemorySegment shared its bytes under a name
   ok   CircularBuffer pops in FIFO order, one element left
-  ok   CycleClock timed 1000 square roots: 2986 ns (hardware counter)
+  ok   CycleClock timed 1000 square roots: 2755 ns (hardware counter)
   ok   DurationHistogram reports p50, p99 and p99.9 within 1/128
   ok   the example's files were removed

@@ -1,0 +1,17 @@
+Closed-loop MRI on the libraries: blochsim:// FLASH, matrix 32, the head turns by 12 deg at TR 12, an EEG trigger asks for 30 deg
+  ok   still head: 32 TRs, 32 trajectories verified, no late feedback
+  ok   closed loop: 32 TRs, 32 trajectories verified, no late feedback
+  ok   motion not corrected: 32 TRs, 32 trajectories verified, no late feedback
+  EEG trigger: 2 trigger(s), flip angle 30 deg from TR 17 on
+  motion correction: the gradient axes turned by 12.0 deg from TR 13 on
+  fidelity against the still head: 1.0000 with prospective correction, 0.9848 without
+  the engine's image and the one reconstructed directly differ by 0.0e+00 of the peak
+  ok   the EEG trigger raised the flip angle
+  ok   the closed loop turned the gradient axes with the head
+  ok   the corrected image matches the still head, the uncorrected one does not
+  ok   MRIReconstructionStream equals KSpaceReconstruction on the decoded readouts
+  real-time fMRI: 16 volumes of 16x16x6 at TR 1.0 s from the folder, task - rest 40.0 in the region, at most 2.4 outside
+  ok   every exported volume arrived once, with its geometry
+  ok   the volumes carry their acquisition times
+  ok   the task region lights up in the block design
+all checks passed

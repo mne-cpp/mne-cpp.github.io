@@ -1,0 +1,200 @@
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+  ok   noise_reduction_stream smooths EEG 001: sample-to-sample change 0.00173 uV -> 0.000729 uV
+RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+Creating tag directory for resources/data/mne-cpp-test-data/Result/ref-sample_audvis-meg-eeg-oct-6-fwd.fif...
+Reading forward solution from resources/data/mne-cpp-test-data/Result/ref-sample_audvis-meg-eeg-oct-6-fwd.fif...
+	Computing patch statistics...
+	Patch information added...
+	Completing triangulation info...
+[done]
+	Completing selection triangulation info...
+[done]
+	Completing triangle and vertex neighboring info...
+[done]
+	Computing patch statistics...
+	Patch information added...
+	Completing triangulation info...
+[done]
+	Completing selection triangulation info...
+[done]
+	Completing triangle and vertex neighboring info...
+[done]
+	2 source spaces read
+MEG solution found
+EEG solution found
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
+	Read MEG forward solution (7928 sources, 306 channels, free orientations)
+FIFFStream::read_named_matrix - Number of rows in matrix data and row names do not match
+Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
+	Read EEG forward solution (7928 sources, 60 channels, free orientations)
+	MEG and EEG forward solutions combined
+	Source spaces transformed to the forward solution coordinate frame
+	Cartesian source orientations...
+[done]
+	306 out of 366 channels remain after picking
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Applying loose dipole orientations. Loose value of 0.200000.
+	8 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.050000
+	Regularize MAG: 0.050000
+	Created an SSP operator for MAG (dimension = 3).
+	Creating the depth weighting matrix...
+	203 planar channels
+	limit = 7616/7928 = 10.006490
+	scale = 3.15697e-08 exp = 0.8
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+	8 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.050000
+	Regularize MAG: 0.050000
+	Created an SSP operator for MAG (dimension = 3).
+	Creating the depth weighting matrix...
+	203 planar channels
+	limit = 7616/7928 = 10.006490
+	scale = 3.15697e-08 exp = 0.8
+Projection::make_projector - No projectors nproj=0
+Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
+Projection::make_projector - No projectors nproj=0
+  ok   inverse_dspm: 61 blocks; 8 covariances published, the last of 5600 degrees of freedom
+  ok   source_estimate_stream localized 1 averages of event 1 with the operator of the newest covariance; the last of 6 epochs, 7928 sources
+  ok   the live h_freq of the noise reduction is in the setup's attributes
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
+	Range : 6600 ... 12720  =     11.000 ...    21.200 secs
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
+Source space                 : resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif
+MRI -> head transform source : resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif
+Measurement data             : resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif
+BEM model                    : resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif
+Accurate field computations
+Do computations in head coordinates.
+Free source orientations
+Destination for the solution : 
+Reading resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
+Read 2 source spaces a total of 8196 active source locations
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
+Coordinate transformation: MRI (surface RAS) -> head
+	 0.999310  0.009985 -0.035787	  -3.17 mm
+	 0.012759  0.812405  0.582954	   6.86 mm
+	 0.034894 -0.583009  0.811716	  28.88 mm
+	 0.000000  0.000000  0.000000      1.00
+Read 306 MEG channels from resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif
+Coordinate transformation: MEG device -> head
+	 0.997050 -0.052061 -0.056392	  -0.88 mm
+	 0.053220  0.998397  0.019245	 -10.80 mm
+	 0.055300 -0.022190  0.998223	  53.47 mm
+	 0.000000  0.000000  0.000000      1.00
+EEG not requested. EEG channels omitted.
+84 coil definitions read
+Head coordinate coil definitions created.
+Source spaces are now in head coordinates.
+Setting up the BEM model using resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
+Loading surfaces...
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
+Desired surface not found in resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[15360 distances done]
+Homogeneous model surface loaded.
+Loading the solution matrix...
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
+
+Loaded linear collocation BEM solution from resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif
+Employing the head->MRI coordinate transform with the BEM model.
+BEM model resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif is now set up
+Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem-sol.fif...
+Source spaces are in 
+head coordinates.
+Checking that the sources are inside the inner skull 
+and at least    5.0 mm away
+ (will take a few...)
+2 source space points omitted because they are outside the inner skull surface.
+364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
+Computing patch statistics...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[932430 distances done]
+	areas, average normals, and mean deviations...
+ 3732/3732 [done]
+Computing patch statistics...
+	Triangle 
+normals and neighboring triangles...
+[done]
+	Vertex neighbors...
+[done]
+	Distances between neighboring vertices...
+[941184 distances done]
+	areas, average normals, and mean deviations...
+ 3766/3766 [done]
+Thank you for waiting.
+
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
+No coils to duplicate
+Composing the field computation matrix...
+[done]
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
+Computing MEG at 7498 source locations (free orientations)...
+done.
+84 coil definitions read
+No coils to duplicate
+Composing the field computation matrix...
+[done]
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
+Computing MEG at 7498 source locations (free orientations)...
+done.
+No coils to duplicate
+Composing the field computation matrix...
+[done]
+4 processors. I will use 6 threads : 2 source spaces x 3 source components.
+Computing MEG at 7498 source locations (free orientations)...
+done.
+  ok   head_tracking: 29 head positions accepted, the last 0.4 mm from the reference; forward_stream computed its solution of 7498 sources 3 times as the head moved
+  ok   connectivity_stream published 10 coherence networks of 102 gradiometers
+All MNE Scan node checks passed.

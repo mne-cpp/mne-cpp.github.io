@@ -1,0 +1,89 @@
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif: 376 channels, 6007 samples at 300.3 Hz, 6 event codes
+Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
+Creating tag directory for memory...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+  filter/type (choice, -, block_boundary): bandpass
+  filter/order (int, -, block_boundary): 4
+  filter/l_freq (double, Hz, block_boundary): 1
+  filter/h_freq (double, Hz, block_boundary): 40
+  ok   Application command scan.stop added
+RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
+  ok   Registry: 9 operations, 4 device controls, 18 node parameters and results; 4 notifications, version 4
+  ok   devices/amp/gain set to 2 through the registry and read back
+  ok   An order of 99 is refused: the parameters of 'pipeline/filter/order' do not match its schema; /value: 99 is above the maximum 16 (Read the entry's 'params' schema.)
+{"apply":"block_boundary","binding":"internal","default_shortcut":"","description":"Upper cut-off of low-pass, band-pass and band-stop filters.","effects":["configure"],"enabled":true,"examples":[{"value":40},{}],"group":"Filter","id":"pipeline/filter/h_freq","invocable":true,"kind":"parameter","label":"Low-pass cut-off","menu_path":"","params":{"additionalProperties":false,"properties":{"at":{"default":"now","description":"When the change takes effect: \"now\" (the next block) or the earliest sample index.","minimum":0,"type":["string","integer"]},"value":{"description":"Upper cut-off of low-pass, band-pass and band-stop filters.","minimum":0,"title":"Low-pass cut-off","type":"number","x-step":1,"x-unit":"Hz"}},"type":"object"},"result":{"additionalProperties":false,"properties":{"apply":{"type":"string"},"ticket":{"description":"Identifies the change in the commits.","type":"integer"},"value":{"description":"Upper cut-off of low-pass, band-pass and band-stop filters.","minimum":0,"title":"Low-pass cut-off","type":"number","x-step":1,"x-unit":"Hz"}},"required":["value"],"type":"object"},"source":"pipeline","ui_hints":{"default":40,"minimum":0,"step":1,"widget":"slider"},"version":"1","when":""}
+  ok   pipeline/filter/h_freq set to 8 Hz while the graph runs: {"apply":"block_boundary","ticket":1,"value":8}
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+  ok   While running: evoked responses of 4 codes published 8 times, newest 2 epochs of code 1
+  filter/h_freq = 8 from sample 1216 (block 19)
+  average/averages = 10 from sample 1216 (block 19)
+  average/post_stim = 120 from sample 2560 (block 0, restart)
+  ok   Three changes took effect at block boundaries; the cut-off from sample 1216 (4.05 s)
+  ok   6007 samples in 94 blocks, one graph swapped in for the new epoch length, no gap
+  ok   The view read 1502 frames of every 4th sample, 0 dropped
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+Projection::make_projector - No projectors nproj=0
+	The projection vectors do not apply to these channels
+	4 projection items activated.
+  ok   The rebuilt averaging node publishes epochs of 120 samples
+  ok   The values in effect are saved into a parameter tree, so the setup reloads with them
+  ok   pipeline/average/results/evoked: {"channels":376,"codes":[1,2,3,4,5,32],"kind":"evoked","name":"evoked","nave":[4,4,4,3,1,1],"sample":3392,"samples":150,"version":16}
+  ok   A 64x64x30 volume stream reaches the engine with its geometry
+  ok   A reader attached to the shared ring 'mne33930-0' by its name and read 64 frames
+  operator 'ex_engine_live' changed control.grant
+  agent 'assistant' changed pipeline/filter/h_freq
+  ok   Over the control channel an agent read the cut-off, was refused to change it ('pipeline/filter/h_freq' changes the acquisition and agents may only observe), and changed it once granted
+Creating tag directory for memory...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+		Average EEG reference (1 x 60) idle
+  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_33930/live_raw.fif
+All live engine checks passed.

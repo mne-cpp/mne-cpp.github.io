@@ -1,0 +1,27 @@
+Creating tag directory for src/examples/ex_viz_workbench/../../../resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
+Creating tag directory for src/examples/ex_viz_workbench/../../../resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
+Reading src/examples/ex_viz_workbench/../../../resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	Found the data of interest:
+		t =    -199.80 ...     499.49 ms (Left Auditory)
+		nave = 55 - aspect type = 100
+
+	Preprocessing...
+	376 channels remain after picking
+	Created an SSP operator (subspace dimension = 4)
+	4 projection items activated.
+	SSP projectors applied to the evoked data
+Applying baseline correction ... (mode: mean)
+Record screen 1600 x 1000 at 2x: first frame 2177.4 ms, unchanged 184.7 ms, after a hover 191.0 ms
+Record screen 1600 x 1000 at 1x: unchanged 31.2 ms

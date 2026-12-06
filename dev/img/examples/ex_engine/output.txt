@@ -15,7 +15,7 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   Offline: 94 blocks of 64 samples in 1.812 s; every node allocation-free per block
+  ok   Offline: 94 blocks of 64 samples in 1.591 s; every node allocation-free per block
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Line frequency is not defined
 	Read a total of 4 projection items:
@@ -118,6 +118,6 @@ Line frequency is not defined
   ok   Model-driven stimulation listed by default, refused by the application: model node 'decoder' reaches the stimulation output 'tacs' (decoder -> tacs); the safety policy refuses stimulation driven by a model
   ok   Neurofeedback: 20 blocks delivered, 20 silent after the decoder's confidence fell; 8 events (IncidentConfidence)
   ok   OutputCapture recorded the pulse at samples 5 and 6 of what the device emitted
-  filter: p50 747 ns, p99 1063 ns, p99.9 1239 ns of 200 blocks
+  filter: p50 611 ns, p99 1079 ns, p99.9 1633 ns of 200 blocks
   ok   Closed loop: 19 of 19 triggers answered, amplifier to output p50 8.03 ms, p99 10.00 ms
 All engine checks passed.

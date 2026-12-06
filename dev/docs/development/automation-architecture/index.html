@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, not yet implemented. It replaces MNE Analyze Studio as the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.43932566.js" defer="defer"></script>
-<script src="/dev/assets/js/main.ede3fddb.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.eec6407a.js" defer="defer"></script>
+<script src="/dev/assets/js/main.84e13900.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -118,8 +118,22 @@ real time:</p>
 <p>The history is an MNA graph: it saves as a reproducible pipeline, and the
 <code>GraphExecutor</code> replays it, the inputs the engine was given becoming graph inputs.
 Commands run on the calling thread and return their result; jobs with progress and
-cancellation (<code>JobHandle</code>), setup patches (<code>plan</code>, <code>apply</code>), the event stream and the
-<code>at</code> argument follow with the command registry (TASK 15).</p>
+cancellation (<code>JobHandle</code>), setup patches (<code>plan</code>, <code>apply</code>) and the event stream follow
+with TASK 15.</p>
+<p>Nodes publish typed live parameters (<code>NodeParameterInfo</code>, shaped like
+<code>DeviceControlInfo</code>), and a change never blocks the real-time thread: the node stages it
+on the caller&#x27;s thread (<code>Node::stage_parameter</code>, which may allocate and compute new
+filter coefficients), a preallocated lock-free mailbox of the compiled graph carries it to
+the real-time thread, which commits it at a block boundary (a pointer or value swap), and
+the replaced state is released back on the control side
+(<code>CompiledGraph::retire_parameters</code>). The <code>at</code> argument (<code>now</code> or a sample index) sets the
+earliest sample a change applies to; the commit is reported with the sample it took effect
+at. A parameter that needs a new <code>prepare</code> (an epoch length) is applied by a rebuilt graph
+swapped in between two blocks (<code>BlockExecutor::set_parameter</code>), and the values in effect
+are saved into the setup&#x27;s parameter tree. Results that are not block outputs (evoked
+responses, a covariance) are published into latest-value slots that any thread reads
+without blocking the node, and <code>DisplayOutput</code> feeds views through a lock-free ring whose
+memory can be shared with another process.</p>
 <p>Graphs run on the <code>BlockExecutor</code>. A graph is built in code (<code>NodeGraph</code>) or from an
 MNA document (<code>NodeRegistry::instantiate</code>, <code>GraphExecutor::compile_stream</code>) and
 compiled once (<code>CompiledGraph::compile</code>): it is validated (every input connected
@@ -176,7 +190,21 @@ and <code>RunStats</code>.</p>
 <p>Operations of the <code>OperationRegistry</code> that work on whole recordings stay batch
 operations of the <code>GraphExecutor</code>; where they have a streaming form, a streaming MNA
 graph names the node type instead:</p>
-<table><thead><tr><th>Operation</th><th>Batch (<code>GraphExecutor::execute</code>)</th><th>Streaming (<code>NodeRegistry</code>)</th></tr></thead><tbody><tr><td><code>load_fiff_raw</code>, <code>load_fiff_evoked</code>, <code>load_fiff_cov</code>, <code>load_forward</code></td><td>whole files</td><td><code>recording_source</code> (a file), <code>stream_source</code> (a device or replay by URI)</td></tr><tr><td><code>filter_bandpass</code></td><td>zero-phase over the recording</td><td><code>filter_bandpass</code>: a causal <code>FilterStream</code></td></tr><tr><td><code>compute_covariance</code></td><td>windows of the recording</td><td><code>covariance_stream</code>: <code>CovarianceStream</code>, running, optionally exponentially weighted</td></tr><tr><td><code>make_inverse_operator</code>, <code>apply_inverse</code></td><td>whole evoked responses</td><td><code>SourceEstimateStream</code>, built in code from a forward solution</td></tr><tr><td><code>ipc_command</code></td><td>an external program</td><td>–</td></tr></tbody></table>
+<table><thead><tr><th>Operation</th><th>Batch (<code>GraphExecutor::execute</code>)</th><th>Streaming (<code>NodeRegistry</code>)</th></tr></thead><tbody><tr><td><code>load_fiff_raw</code>, <code>load_fiff_evoked</code>, <code>load_fiff_cov</code>, <code>load_forward</code></td><td>whole files</td><td><code>recording_source</code> (a file), <code>stream_source</code> (a device or replay by URI)</td></tr><tr><td><code>filter_bandpass</code></td><td>zero-phase over the recording</td><td><code>filter_bandpass</code>: a causal <code>FilterStream</code></td></tr><tr><td><code>compute_covariance</code></td><td>windows of the recording</td><td><code>covariance_stream</code>: <code>CovarianceStream</code>, running, optionally exponentially weighted</td></tr><tr><td><code>make_inverse_operator</code>, <code>apply_inverse</code></td><td>whole evoked responses</td><td><code>source_estimate_stream</code>: <code>SourceEstimateStream</code>, its operator built on a side thread from a forward solution and the latest published covariance</td></tr><tr><td><code>ipc_command</code></td><td>an external program</td><td>–</td></tr></tbody></table>
+<p>The processing of the MNE Scan 2.x plugins runs as registered node types, each with typed
+live parameters and its results published for other nodes and views, and each checked
+against the outputs of the 2.x plugins it replaces (<code>test_engine_scan2x_equivalence</code>):</p>
+<table><thead><tr><th>Node type</th><th>2.x plugin</th><th>Published</th></tr></thead><tbody><tr><td><code>noise_reduction_stream</code></td><td>Noise Reduction: SSP and compensation, a causal FIR filter, SPHARA, each switched at a block boundary</td><td>– (block output)</td></tr><tr><td><code>evoked_stream</code></td><td>Averaging</td><td><code>evoked</code></td></tr><tr><td><code>covariance_stream</code></td><td>Covariance</td><td><code>covariance</code></td></tr><tr><td><code>head_position_stream</code></td><td>HPI fitting, fits on a side thread, the movement and rotation of the head</td><td><code>head_position</code></td></tr><tr><td><code>forward_stream</code></td><td>RtFwd: a forward solution recomputed as the head moves, optionally clustered</td><td><code>forward</code></td></tr><tr><td><code>source_estimate_stream</code></td><td>RtcMne: MNE, dSPM or sLORETA of the stream and of the latest average</td><td><code>estimate</code>, <code>evoked_estimate</code></td></tr><tr><td><code>connectivity_stream</code></td><td>Neuronal Connectivity, estimated on a worker thread from trials of any block size</td><td><code>network</code></td></tr></tbody></table>
+<p>A node&#x27;s attributes name its data in two ways. An attribute that names a file is a path
+(<code>forward</code>, <code>covariance</code>, <code>digitizer</code>, <code>bem</code>, <code>src</code>, <code>mri_head</code>, <code>meas</code>, <code>atlas</code>,
+<code>sphara_dir</code>). An attribute <code>&lt;data&gt;_from</code> names the node that publishes the data
+(<code>covariance_from</code>, <code>evoked_from</code>, <code>forward_from</code>, <code>head_position_from</code>): after creating
+every node of a graph, and again after a graph is rebuilt, <code>NodeRegistry::bind_observers</code>
+hands each such node the publishing node (<code>Node::observe</code>). The observer reads the
+publications on a side thread of its own and hands what it builds from them (a new
+inverse operator, a recomputed forward solution) to the real-time thread by a pointer swap,
+so a published result never blocks the node that publishes it. The dSPM setup of
+<code>resources/examples/scan/inverse_dspm.mna</code> and <code>ex_engine_scan</code> show both.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-new-library">One new library<a href="#one-new-library" class="hash-link" aria-label="Direct link to One new library" title="Direct link to One new library" translate="no">​</a></h3>
 <p>The design adds one library, <code>mne_engine</code>, and no further granular ones; the
 <a class="" href="/dev/docs/development/library-architecture/">Library Architecture</a> describes where it sits among the
@@ -217,6 +245,14 @@ are all generated from the same C++ declaration, so they cannot disagree.</p>
 <p>Clients are notified when entries appear or disappear (a device is opened, a node is
 added), so a user interface panel, a command-line completion and an agent&#x27;s tool list
 stay current without code for each device.</p>
+<p>The registry core is <code>CommandRegistry</code> in <code>mne_engine</code> (one <code>CommandEntry</code> per command,
+parameters and results as JSON Schema 2020-12, structured errors with a code, a message
+and a hint, a version counter with listeners). Adapters fill it from the
+<code>OperationRegistry</code> (<code>operations/&lt;op_type&gt;</code>), from the controls of an opened device
+(<code>devices/&lt;device&gt;/&lt;control&gt;</code>) and from the live parameters and published results of the
+nodes of a running graph (<code>pipeline/&lt;node&gt;/&lt;parameter&gt;</code>); invoking a node parameter goes
+through the graph&#x27;s mailbox. The exported registry is validated in CI
+(<code>scripts/validate_command_registry.py</code>).</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="adding-a-device">Adding a device<a href="#adding-a-device" class="hash-link" aria-label="Direct link to Adding a device" title="Direct link to Adding a device" translate="no">​</a></h3>
 <p>A device is added by implementing a <code>DeviceBackend</code> in <code>mne_acq</code> and declaring its
 controls; vendor SDKs are loaded at run time, as today. Loading MNE-CPP backends from
@@ -285,6 +321,12 @@ render the screenshots in this documentation.</li>
 dropped samples), <code>scan.start</code> and <code>scan.stop</code>.</li>
 </ul>
 <p>Subscriptions push observations and registry changes.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>In place</div><div class="admonitionContent_BuS1"><p><code>ControlServer</code> and <code>ControlClient</code> in <code>mne_engine</code> serve a <code>CommandRegistry</code> over loopback
+TCP (newline-delimited JSON-RPC 2.0, <code>control.hello</code> with the token first, then
+<code>control.registry</code>, <code>control.subscribe</code>, <code>control.clients</code>, <code>control.grant</code>) and
+<code>ApplicationInstance</code> publishes the instance files; <code>mne_scan --headless --control</code> is the
+first service using both. Agents connect observe-only until an operator grants more. The
+local socket and the WebSocket endpoint are still to come.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="discovery">Discovery<a href="#discovery" class="hash-link" aria-label="Direct link to Discovery" title="Direct link to Discovery" translate="no">​</a></h3>
 <p>Each engine with an open control channel publishes an instance file in the per-user
 settings folder (<code>instances/&lt;app&gt;-&lt;pid&gt;.json</code>: application, version, port, token,
@@ -320,15 +362,34 @@ returns only the bad ones, instead of pulling every value through its context.</
 <li class=""><strong>High-signal answers.</strong> Results are summaries with a <code>detail</code> level
 (<code>summary</code>, <code>normal</code>, <code>full</code>), semantic ids instead of indices, and pagination.</li>
 <li class=""><strong>Annotations from effects.</strong> Tool annotations are derived from the <code>effects</code> of
-the commands a tool can run: <code>observe</code> only gives <code>readOnlyHint</code>; <code>acquire</code>,
-<code>record</code> and <code>stimulate</code> act on hardware and people and give <code>openWorldHint</code>;
-<code>stimulate</code> also gives <code>destructiveHint</code>; repeatable commands give
-<code>idempotentHint</code>. Clients use them for approval prompts. The engine still enforces
-the rules itself, because annotations are only hints.</li>
+the commands a tool can run: <code>observe</code> only gives <code>readOnlyHint</code>; <code>record</code>,
+<code>stimulate</code> and <code>write_file</code> give <code>destructiveHint</code>; reading and setting values
+give <code>idempotentHint</code>; <code>openWorldHint</code> is false, because the gateway reaches only
+the applications on this computer. Clients use them for approval prompts. The
+engine still enforces the rules itself, because annotations are only hints.</li>
 <li class=""><strong>Deterministic order and change notifications.</strong> <code>tools/list</code> is stable;
 <code>listChanged</code> tells clients when the registry changes.</li>
 </ul>
 <table><thead><tr><th>Tool</th><th>Actions</th></tr></thead><tbody><tr><td><code>mne_instances</code></td><td><code>list</code>, <code>launch</code> (an application, or a headless engine on a replay)</td></tr><tr><td><code>mne_setup</code></td><td><code>get</code>, <code>plan</code>, <code>apply</code>, <code>undo</code>, <code>save</code></td></tr><tr><td><code>mne_device</code></td><td><code>discover</code>, <code>controls</code>, <code>get</code>, <code>set</code>, <code>invoke</code></td></tr><tr><td><code>mne_acquisition</code></td><td><code>start</code>, <code>stop</code>, <code>record_start</code>, <code>record_stop</code>, <code>annotate</code></td></tr><tr><td><code>mne_observe</code></td><td><code>status</code>, <code>snapshot</code>, <code>wait</code>, <code>screenshot</code></td></tr><tr><td><code>mne_data</code></td><td><code>open</code>, <code>inspect</code>, <code>preview</code>, <code>save</code>, <code>close</code></td></tr><tr><td><code>mne_command</code></td><td><code>search</code>, <code>describe</code>, <code>run</code>, <code>batch</code>, for the long tail of offline commands</td></tr></tbody></table>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>In place</div><div class="admonitionContent_BuS1"><p><code>mne_mcp</code> (<code>src/tools/server/mne_mcp</code>; <code>mne mcp</code> once the dispatcher exists) serves MCP
+2026-07-28 over stdio and, for today&#x27;s clients, the <code>initialize</code> handshake of 2025-11-25
+and earlier revisions in the same process. It reaches every application with an instance
+file as an <code>agent</code> client and generates <code>mne_instances</code>, <code>mne_setup</code>, <code>mne_device</code>,
+<code>mne_pipeline</code> (the live node parameters, <code>pipeline/&lt;node&gt;/&lt;parameter&gt;</code>),
+<code>mne_acquisition</code>, <code>mne_observe</code> and <code>mne_command</code> from the registries: each action runs
+one entry, whose parameter schema, result schema, description, example and effects the
+tool takes over; device controls and node parameters are addressed by name, and every
+other entry through <code>mne_command</code> <code>run</code>, so every command of MNE Scan is reachable. A
+registry change sends <code>notifications/tools/list_changed</code>; the static part of each
+registry is remembered per application, so the tools stay described while it is not
+running. Instance handles are the stems of the instance files (<code>mne_scan-4711</code>). Results
+are <code>structuredContent</code> with a <code>detail</code> level; a refused action is a tool error that
+says how the operator grants. Observation is also offered as resources
+(<code>mne://instances/{instance}/status</code>, <code>alerts</code>, <code>results</code>) with subscriptions. Not yet:
+<code>mne_setup</code> <code>plan</code>, <code>apply</code> and <code>undo</code> (setup patches), <code>mne_device</code> <code>discover</code>,
+<code>mne_observe</code> <code>snapshot</code> and <code>screenshot</code>, <code>mne_data</code>, <code>batch</code>, the Events and Tasks
+extensions and <em>input required</em> results; the <a class="" href="/dev/docs/manual/tools-mcp/">manual page</a> lists
+what is there.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="observation">Observation<a href="#observation" class="hash-link" aria-label="Direct link to Observation" title="Direct link to Observation" translate="no">​</a></h3>
 <p>Agents observe in terms an operator would use, not in raw samples:</p>
 <ul>
