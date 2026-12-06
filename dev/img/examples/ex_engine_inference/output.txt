@@ -1,5 +1,4 @@
-[0;93m2026-12-06 17:53:44.783414890 [W:onnxruntime:mne-cpp, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
-  ok   80 blocks of 25 through the ONNX model equal the cumulative sum of the recording (relative error 1.3e-15)
-  ok   placement by measured latency: median run 2.5 us on 1 thread, 2.6 us on 2; kept 1
+ok   80 blocks of 25 through the ONNX model equal the cumulative sum of the recording (relative error 1.3e-15)
+  ok   placement by measured latency: median run 2.0 us on 1 thread, 2.0 us on 2; kept 1
   ONNX Runtime allocates inside Run, so the node reports allocation_free = false
 All inference checks passed.

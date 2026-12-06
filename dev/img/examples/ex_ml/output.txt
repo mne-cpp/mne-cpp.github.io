@@ -1,5 +1,4 @@
 ok   InferenceTensor: {2, 3} from Eigen, reshape shares data, matrix() maps it back
-[0;93m2026-12-06 17:56:27.021502351 [W:onnxruntime:mne-cpp, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
   ok   InferenceBackendRegistry: after register_onnx_backend(), .onnx files load as InferenceModel
   ok   ONNXModel: p(task) = 0.331812, 0.997648 match NumPy; classes 'rest,task'
   ok   ONNXModel on 81 rows matches softmax(x W + b): max error 2.98023e-08
