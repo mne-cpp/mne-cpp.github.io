@@ -18,6 +18,6 @@ channel MEG 0113 is flat
   ok   run_process ran a program and the host was described
   ok   SharedMemorySegment shared its bytes under a name
   ok   CircularBuffer pops in FIFO order, one element left
-  ok   CycleClock timed 1000 square roots: 1581 ns (hardware counter)
+  ok   CycleClock timed 1000 square roots: 2925 ns (hardware counter)
   ok   DurationHistogram reports p50, p99 and p99.9 within 1/128
   ok   the example's files were removed
