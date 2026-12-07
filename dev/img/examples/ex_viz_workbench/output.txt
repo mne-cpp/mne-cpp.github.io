@@ -23,5 +23,5 @@ Line frequency is not defined
 	4 projection items activated.
 	SSP projectors applied to the evoked data
 Applying baseline correction ... (mode: mean)
-Record screen 1600 x 1000 at 2x: first frame 652.5 ms, unchanged 0.1 ms, after a hover 9.3 ms
-Record screen 1600 x 1000 at 1x: unchanged 0.2 ms
+Record screen 1600 x 1000 at 2x: first frame 624.6 ms, unchanged 0.2 ms, after a hover 9.3 ms
+Record screen 1600 x 1000 at 1x: unchanged 0.1 ms
