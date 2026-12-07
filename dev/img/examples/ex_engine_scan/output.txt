@@ -149,10 +149,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-2 source space points omitted because they are outside the inner skull surface.
-364 source space points omitted because of the    5.0-mm distance limit.
 1 source space points omitted because they are outside the inner skull surface.
 331 source space points omitted because of the    5.0-mm distance limit.
+2 source space points omitted because they are outside the inner skull surface.
+364 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...

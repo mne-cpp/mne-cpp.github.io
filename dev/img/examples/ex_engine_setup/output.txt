@@ -26,10 +26,10 @@ Line frequency is not defined
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
   ok   auditory_bands: 94 blocks on 5 lane(s), filters in teams of 5; the 250 Hz stream delivered 5001 samples (nominally aligned)
-        delta    94 blocks,  540.1 us per block on average, longest  566.1 us, 0 overruns, Active
-        theta    94 blocks,  539.7 us per block on average, longest  566.8 us, 0 overruns, Active
-        alpha    94 blocks,  564.5 us per block on average, longest 1630.3 us, 0 overruns, Active
-        beta     94 blocks,  550.9 us per block on average, longest  580.9 us, 0 overruns, Active
+        delta    94 blocks,  702.0 us per block on average, longest  736.7 us, 0 overruns, Active
+        theta    94 blocks,  702.0 us per block on average, longest  735.5 us, 0 overruns, Active
+        alpha    94 blocks,  704.2 us per block on average, longest  733.1 us, 0 overruns, Active
+        beta     94 blocks,  698.1 us per block on average, longest  726.9 us, 0 overruns, Active
         0 execution events (overruns, degradation, hangs)
 Projection::make_projector - No projectors nproj=0
 	The projection vectors do not apply to these channels
@@ -67,7 +67,7 @@ Projection::make_projector - No projectors nproj=0
 Projection::make_projector - No projectors nproj=0
 	The projection vectors do not apply to these channels
 	4 projection items activated.
-  ok   The parallel run gives the evoked responses of the sequential one bit for bit; 916.5 ms against 1018.9 ms
+  ok   The parallel run gives the evoked responses of the sequential one bit for bit; 1618.1 ms against 1768.2 ms
   ok   The parameter tree and the node policies of the document are in the compiled graph
 Projection::make_projector - No projectors nproj=0
 	The projection vectors do not apply to these channels
