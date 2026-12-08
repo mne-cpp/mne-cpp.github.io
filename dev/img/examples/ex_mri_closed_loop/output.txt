@@ -3,83 +3,83 @@ Phantom: 16 x 16 voxels, 880 isochromats (gray matter, white matter, CSF at 3 T)
 
 Closed-loop scan, telemetry of every TR:
 TR  1 | seq    ky -12  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed 11 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3410 us, 24 samples emitted  3410 us after dispatch
-      | scan   |S|max   0.24  k-space energy      0.5  trajectory ok (3e-14 dk)  latency  3410 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4220 us, 24 samples emitted  4220 us after dispatch
+      | scan   |S|max   0.24  k-space energy      0.5  trajectory ok (3e-14 dk)  latency  4221 us
 TR  2 | seq    ky -11  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3352 us, 24 samples emitted  3352 us after dispatch
-      | scan   |S|max   1.46  k-space energy     16.1  trajectory ok (3e-14 dk)  latency  3353 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4222 us, 24 samples emitted  4222 us after dispatch
+      | scan   |S|max   1.46  k-space energy     16.1  trajectory ok (3e-14 dk)  latency  4223 us
 TR  3 | seq    ky -10  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3355 us, 24 samples emitted  3355 us after dispatch
-      | scan   |S|max   1.31  k-space energy     23.7  trajectory ok (3e-14 dk)  latency  3356 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4231 us, 24 samples emitted  4231 us after dispatch
+      | scan   |S|max   1.31  k-space energy     23.7  trajectory ok (3e-14 dk)  latency  4232 us
 TR  4 | seq    ky  -9  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3455 us, 24 samples emitted  3455 us after dispatch
-      | scan   |S|max   1.20  k-space energy     33.1  trajectory ok (3e-14 dk)  latency  3455 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4266 us, 24 samples emitted  4266 us after dispatch
+      | scan   |S|max   1.20  k-space energy     33.1  trajectory ok (3e-14 dk)  latency  4267 us
 TR  5 | seq    ky  -8  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3404 us, 24 samples emitted  3405 us after dispatch
-      | scan   |S|max   1.44  k-space energy     44.5  trajectory ok (3e-14 dk)  latency  3405 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4216 us, 24 samples emitted  4216 us after dispatch
+      | scan   |S|max   1.44  k-space energy     44.5  trajectory ok (3e-14 dk)  latency  4217 us
 TR  6 | seq    ky  -7  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3379 us, 24 samples emitted  3380 us after dispatch
-      | scan   |S|max   1.32  k-space energy     53.4  trajectory ok (3e-14 dk)  latency  3380 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4208 us, 24 samples emitted  4209 us after dispatch
+      | scan   |S|max   1.32  k-space energy     53.4  trajectory ok (3e-14 dk)  latency  4210 us
 TR  7 | seq    ky  -6  TE_min 1.35 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.6 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3424 us, 24 samples emitted  3425 us after dispatch
-      | scan   |S|max   1.57  k-space energy     72.0  trajectory ok (3e-14 dk)  latency  3425 us  -> tracker: yaw 15.0 deg, prospective correction sent
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4253 us, 24 samples emitted  4254 us after dispatch
+      | scan   |S|max   1.57  k-space energy     72.0  trajectory ok (3e-14 dk)  latency  4254 us  -> tracker: yaw 15.0 deg, prospective correction sent
 TR  8 | seq    ky  -5  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  6 nodes  <- pose: axes yaw 15.0 deg
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3460 us, 24 samples emitted  3463 us after dispatch  ** the head turns
-      | scan   |S|max   1.67  k-space energy     88.7  trajectory ok (2e-07 dk)  latency  3463 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4310 us, 24 samples emitted  4314 us after dispatch  ** the head turns
+      | scan   |S|max   1.67  k-space energy     88.7  trajectory ok (2e-07 dk)  latency  4314 us
 TR  9 | seq    ky  -4  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3426 us, 24 samples emitted  3426 us after dispatch
-      | scan   |S|max   2.12  k-space energy    113.9  trajectory ok (2e-07 dk)  latency  3427 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4317 us, 24 samples emitted  4318 us after dispatch
+      | scan   |S|max   2.12  k-space energy    113.9  trajectory ok (2e-07 dk)  latency  4318 us
 TR 10 | seq    ky  -3  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3512 us, 24 samples emitted  3513 us after dispatch
-      | scan   |S|max   2.85  k-space energy    147.7  trajectory ok (2e-07 dk)  latency  3513 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4324 us, 24 samples emitted  4324 us after dispatch
+      | scan   |S|max   2.85  k-space energy    147.7  trajectory ok (2e-07 dk)  latency  4324 us
 TR 11 | seq    ky  -2  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3489 us, 24 samples emitted  3489 us after dispatch
-      | scan   |S|max   3.10  k-space energy    205.7  trajectory ok (2e-07 dk)  latency  3490 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4318 us, 24 samples emitted  4319 us after dispatch
+      | scan   |S|max   3.10  k-space energy    205.7  trajectory ok (2e-07 dk)  latency  4319 us
 TR 12 | seq    ky  -1  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3486 us, 24 samples emitted  3487 us after dispatch
-      | scan   |S|max  12.75  k-space energy    492.8  trajectory ok (2e-07 dk)  latency  3487 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4305 us, 24 samples emitted  4306 us after dispatch
+      | scan   |S|max  12.75  k-space energy    492.8  trajectory ok (2e-07 dk)  latency  4306 us
 TR 13 | seq    ky  +0  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3471 us, 24 samples emitted  3472 us after dispatch
-      | scan   |S|max  23.77  k-space energy   1502.5  trajectory ok (2e-07 dk)  latency  3472 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4317 us, 24 samples emitted  4317 us after dispatch
+      | scan   |S|max  23.77  k-space energy   1502.5  trajectory ok (2e-07 dk)  latency  4318 us
 TR 14 | seq    ky  +1  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3471 us, 24 samples emitted  3472 us after dispatch
-      | scan   |S|max  12.43  k-space energy   1770.3  trajectory ok (2e-07 dk)  latency  3472 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4309 us, 24 samples emitted  4309 us after dispatch
+      | scan   |S|max  12.43  k-space energy   1770.3  trajectory ok (2e-07 dk)  latency  4309 us
 TR 15 | seq    ky  +2  TE_min 1.43 ms  RF 480 us G-limited   flip 15.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3520 us, 24 samples emitted  3521 us after dispatch
-      | scan   |S|max   3.06  k-space energy   1821.2  trajectory ok (2e-07 dk)  latency  3521 us  -> EEG trigger at 147 ms: flip boost sent
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4319 us, 24 samples emitted  4319 us after dispatch
+      | scan   |S|max   3.06  k-space energy   1821.2  trajectory ok (2e-07 dk)  latency  4320 us  -> EEG trigger at 147 ms: flip boost sent
 TR 16 | seq    ky  +3  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  8 nodes  <- EEG trigger: flip 30 deg
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3521 us, 24 samples emitted  3522 us after dispatch
-      | scan   |S|max   4.42  k-space energy   1911.6  trajectory ok (2e-07 dk)  latency  3522 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4327 us, 24 samples emitted  4328 us after dispatch
+      | scan   |S|max   4.42  k-space energy   1911.6  trajectory ok (2e-07 dk)  latency  4328 us
 TR 17 | seq    ky  +4  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3466 us, 24 samples emitted  3467 us after dispatch
-      | scan   |S|max   3.17  k-space energy   1963.5  trajectory ok (2e-07 dk)  latency  3467 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4318 us, 24 samples emitted  4318 us after dispatch
+      | scan   |S|max   3.17  k-space energy   1963.5  trajectory ok (2e-07 dk)  latency  4319 us
 TR 18 | seq    ky  +5  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3529 us, 24 samples emitted  3530 us after dispatch
-      | scan   |S|max   2.50  k-space energy   1991.1  trajectory ok (2e-07 dk)  latency  3530 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4317 us, 24 samples emitted  4317 us after dispatch
+      | scan   |S|max   2.50  k-space energy   1991.1  trajectory ok (2e-07 dk)  latency  4318 us
 TR 19 | seq    ky  +6  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3514 us, 24 samples emitted  3514 us after dispatch
-      | scan   |S|max   1.76  k-space energy   2015.3  trajectory ok (2e-07 dk)  latency  3515 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4331 us, 24 samples emitted  4332 us after dispatch
+      | scan   |S|max   1.76  k-space energy   2015.3  trajectory ok (2e-07 dk)  latency  4333 us
 TR 20 | seq    ky  +7  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3507 us, 24 samples emitted  3509 us after dispatch
-      | scan   |S|max   1.29  k-space energy   2025.3  trajectory ok (2e-07 dk)  latency  3509 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4332 us, 24 samples emitted  4332 us after dispatch
+      | scan   |S|max   1.29  k-space energy   2025.3  trajectory ok (2e-07 dk)  latency  4332 us
 TR 21 | seq    ky  +8  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3434 us, 24 samples emitted  3435 us after dispatch
-      | scan   |S|max   1.46  k-space energy   2034.3  trajectory ok (2e-07 dk)  latency  3435 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4314 us, 24 samples emitted  4314 us after dispatch
+      | scan   |S|max   1.46  k-space energy   2034.3  trajectory ok (2e-07 dk)  latency  4315 us
 TR 22 | seq    ky  +9  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3479 us, 24 samples emitted  3479 us after dispatch
-      | scan   |S|max   1.02  k-space energy   2040.1  trajectory ok (2e-07 dk)  latency  3480 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4341 us, 24 samples emitted  4341 us after dispatch
+      | scan   |S|max   1.02  k-space energy   2040.1  trajectory ok (2e-07 dk)  latency  4342 us
 TR 23 | seq    ky +10  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3466 us, 24 samples emitted  3466 us after dispatch
-      | scan   |S|max   0.99  k-space energy   2044.4  trajectory ok (2e-07 dk)  latency  3466 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4373 us, 24 samples emitted  4374 us after dispatch
+      | scan   |S|max   0.99  k-space energy   2044.4  trajectory ok (2e-07 dk)  latency  4374 us
 TR 24 | seq    ky +11  TE_min 1.41 ms  RF 520 us B1-limited  flip 30.0 deg  G_phys 40.0 mT/m  slew 148.1 T/m/s  recomputed  3 nodes
-      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  3521 us, 24 samples emitted  3521 us after dispatch
-      | scan   |S|max   0.96  k-space energy   2050.7  trajectory ok (2e-07 dk)  latency  3521 us
-  closed loop                      completed, 24 of 24 trajectories verified, largest end-to-end latency 3530 us
+      | bloch  1000 ticks = 10.0 ms of scanner time, simulated in  4357 us, 24 samples emitted  4357 us after dispatch
+      | scan   |S|max   0.96  k-space energy   2050.7  trajectory ok (2e-07 dk)  latency  4358 us
+  closed loop                      completed, 24 of 24 trajectories verified, largest end-to-end latency 4374 us
 
 Reference scans:
-  open loop: motion not corrected  completed, 24 of 24 trajectories verified, largest end-to-end latency 4434 us
-  still head, EEG trigger          completed, 24 of 24 trajectories verified, largest end-to-end latency 3581 us
-  still head, no EEG trigger       completed, 24 of 24 trajectories verified, largest end-to-end latency 3439 us
+  open loop: motion not corrected  completed, 24 of 24 trajectories verified, largest end-to-end latency 4263 us
+  still head, EEG trigger          completed, 24 of 24 trajectories verified, largest end-to-end latency 4218 us
+  still head, no EEG trigger       completed, 24 of 24 trajectories verified, largest end-to-end latency 4300 us
 
 Summary
   reactive graph: 11 nodes computed for TR 1, 3 recomputed on a plain TR, 6 at TR 8 (pose), 8 at TR 16 (EEG trigger)
