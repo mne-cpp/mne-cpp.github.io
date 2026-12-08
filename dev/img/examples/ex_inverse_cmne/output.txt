@@ -81,7 +81,7 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
   [dSPM kernel] Eigendecomposition of noise covariance ( 366 x 366 ) …
   [dSPM kernel] Whitening gain matrix …
   [dSPM kernel] Computing MNE kernel (LDLT solve, 366 x 366 ) …
@@ -90,6 +90,6 @@ Line frequency is not defined
   ok   329 auditory sources x 421 samples; the dSPM kernel maps sensor noise to unit variance
   ok   the first k = 20 samples have no context: CMNE equals the rectified, z-scored dSPM
   ok   without a model, CMNE is the control estimate
-  dSPM peak: rh vertex 112210 at 83 ms
-  CMNE peak: rh vertex 83028 at 55 ms
+  dSPM peak: rh vertex 83028 at 52 ms
+  CMNE peak: rh vertex 83028 at 57 ms
 All CMNE checks passed.

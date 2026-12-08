@@ -64,11 +64,8 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 Binary event file resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif read
 72 matching events found
 Read 72 epochs, 61 samples each.
-Select following epochs to average:
-55
-42
 [Epochs::average] Calculate evoked. 
-[Epochs::average] 2 averages used [done]
+[Epochs::average] 72 averages used [done]
 	No projector specified for these data.
 Cluster forward solution using cityblock.
 Cluster Left Hemisphere
@@ -525,3 +522,18 @@ failed! Label contains no sources.
 [added]
 Clustering...
 [done]
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	7 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.100000
+	Regularize MAG: 0.100000
+	Created an SSP operator for MAG (dimension = 3).
+Created an SSP operator (subspace dimension = 3)
+	364 out of 366 channels remain after picking

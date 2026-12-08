@@ -43,7 +43,7 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
 evoked first -120; last 300
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
 Reading forward solution from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
@@ -531,3 +531,18 @@ failed! Label contains no sources.
 [added]
 Clustering...
 [done]
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	8 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.100000
+	Regularize MAG: 0.100000
+	Created an SSP operator for MAG (dimension = 3).
+Created an SSP operator (subspace dimension = 4)
+	364 out of 366 channels remain after picking

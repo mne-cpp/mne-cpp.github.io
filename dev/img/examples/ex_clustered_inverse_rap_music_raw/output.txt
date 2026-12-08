@@ -63,24 +63,22 @@ Line frequency is not defined
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif...
 Binary event file resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif read
 72 matching events found
-Read 72 epochs, 602 samples each.
--1.44653e-11 -1.54297e-11 -7.71484e-12 -4.82178e-12 -9.64355e-12  -1.3501e-11 -6.75049e-12 -2.89307e-12 -3.85742e-12 -1.15723e-11
--5.78613e-12 -4.82178e-12 -1.92871e-12 -9.64355e-13 -3.85742e-12 -2.89307e-12  1.92871e-12 -6.28136e-29 -6.75049e-12 -1.25366e-11
- 1.14238e-13  4.36488e-14  1.00114e-13  1.01777e-13  4.18674e-14   1.1843e-13  2.37606e-13  2.17042e-13  1.71585e-13  1.50766e-13
- -8.6792e-12  -1.6394e-11 -1.44653e-11 -3.85742e-12 -9.64355e-13 -3.85742e-12 -3.85742e-12 -1.92871e-12  -8.6792e-12  -1.3501e-11
- 9.64355e-13  9.64355e-13  9.64355e-13 -4.82178e-12 -4.82178e-12  9.64355e-13 -2.89307e-12 -5.78613e-12  9.64355e-13  2.89307e-12
- 3.11896e-13  2.83186e-13  3.25546e-13  3.70297e-13  3.64255e-13  3.66624e-13  3.84431e-13  4.44002e-13  3.85973e-13  2.78514e-13
- 9.64355e-13  9.64355e-13 -1.92871e-12 -1.92871e-12 -9.64355e-13 -2.89307e-12 -9.64355e-13            0 -3.85742e-12 -5.78613e-12
--1.92871e-12 -7.71484e-12 -7.71484e-12 -2.89307e-12 -2.89307e-12 -4.82178e-12 -4.82178e-12 -6.75049e-12 -1.25366e-11 -6.75049e-12
- 1.92694e-13   1.1152e-13    2.056e-13  2.79703e-13  2.47994e-13  1.96849e-13  2.22926e-13  2.53486e-13  2.11184e-13  1.49882e-13
--6.75049e-12 -5.78613e-12 -9.64355e-13 -1.92871e-12 -1.92871e-12 -9.64355e-13  9.64355e-13            0 -3.85742e-12 -4.82178e-12
--0.501153 -0.499488 -0.497823 -0.496158 -0.494493 -0.492828 -0.491163 -0.489498 -0.487833 -0.486168
-Select following epochs to average:
-60
- 6
+Read 72 epochs, 601 samples each.
+-1.54297e-11 -7.71484e-12 -4.82178e-12 -9.64355e-12  -1.3501e-11 -6.75049e-12 -2.89307e-12 -3.85742e-12 -1.15723e-11 -1.44653e-11
+-4.82178e-12 -1.92871e-12 -9.64355e-13 -3.85742e-12 -2.89307e-12  1.92871e-12 -6.28136e-29 -6.75049e-12 -1.25366e-11 -6.75049e-12
+ 4.36488e-14  1.00114e-13  1.01777e-13  4.18674e-14   1.1843e-13  2.37606e-13  2.17042e-13  1.71585e-13  1.50766e-13  8.32324e-14
+ -1.6394e-11 -1.44653e-11 -3.85742e-12 -9.64355e-13 -3.85742e-12 -3.85742e-12 -1.92871e-12  -8.6792e-12  -1.3501e-11 -1.44653e-11
+ 9.64355e-13  9.64355e-13 -4.82178e-12 -4.82178e-12  9.64355e-13 -2.89307e-12 -5.78613e-12  9.64355e-13  2.89307e-12            0
+ 2.83186e-13  3.25546e-13  3.70297e-13  3.64255e-13  3.66624e-13  3.84431e-13  4.44002e-13  3.85973e-13  2.78514e-13  2.47076e-13
+ 9.64355e-13 -1.92871e-12 -1.92871e-12 -9.64355e-13 -2.89307e-12 -9.64355e-13            0 -3.85742e-12 -5.78613e-12 -5.78613e-12
+-7.71484e-12 -7.71484e-12 -2.89307e-12 -2.89307e-12 -4.82178e-12 -4.82178e-12 -6.75049e-12 -1.25366e-11 -6.75049e-12            0
+  1.1152e-13    2.056e-13  2.79703e-13  2.47994e-13  1.96849e-13  2.22926e-13  2.53486e-13  2.11184e-13  1.49882e-13  1.14996e-13
+-5.78613e-12 -9.64355e-13 -1.92871e-12 -1.92871e-12 -9.64355e-13  9.64355e-13            0 -3.85742e-12 -4.82178e-12 -2.89307e-12
+-0.499488 -0.497823 -0.496158 -0.494493 -0.492828 -0.491163 -0.489498 -0.487833 -0.486168 -0.484503
 [Epochs::average] Calculate evoked. 
-[Epochs::average] 2 averages used [done]
+[Epochs::average] 72 averages used [done]
 	No projector specified for these data.
+Applying baseline correction ... (mode: mean)
 Cluster forward solution using cityblock.
 Cluster Left Hemisphere
 	Cluster 2 / 76 G_and_S_frontomargin...
@@ -536,3 +534,18 @@ failed! Label contains no sources.
 [added]
 Clustering...
 [done]
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	7 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.100000
+	Regularize MAG: 0.100000
+	Created an SSP operator for MAG (dimension = 3).
+Created an SSP operator (subspace dimension = 3)
+	364 out of 366 channels remain after picking
