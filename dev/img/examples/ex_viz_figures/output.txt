@@ -8,6 +8,7 @@ ok   the filter response is -3 dB at its cut-off
   ok   a value beyond the range is clamped and heard once
   ok   the baseline range waits for the baseline switch
   ok   a click on a compensator's check box chooses its grade
+  ok   PanelView gives a panel without a figure the whole view
   ok   text is typeset in the bundled font, kerned
         installed UI font: DejaVu Sans
   ok   the brain scene is rendered on the CPU

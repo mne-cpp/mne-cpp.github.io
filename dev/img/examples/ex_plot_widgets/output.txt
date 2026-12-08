@@ -1,10 +1,10 @@
 ok   Colormap viridis, jet and cool match matplotlib to 1-5 levels
   ok   BarChart heights 38, 158, 78, 118 px for counts 5, 20, 10, 15
   ok   SplinePlot draws its curve
-  ok   LinePlot spans 277 px vertically for a full sine period
-  ok   HeatmapPlot maps the first and last columns to the ends of viridis (x 43 and 292)
-  ok   Plot renders axes and data
-  ok   TimeFrequencyPlot draws the 20-30 Hz band in the top colour over a bottom-colour background
-  ok   FilterPlot marks the two edges of the band pass in red
-  ok   SVGWriter writes the line plot as an SVG document with paths
-All plot widget checks passed.
+  ok   LineChart spans 185 px vertically for a full sine period
+  ok   ImagePlot maps the first and last columns to the ends of viridis (x 44 and 291)
+  ok   VectorPlot renders axes and data
+  ok   ImagePlot::set_time_frequency draws the 20-30 Hz band in the top colour over a bottom-colour background
+  ok   FilterResponseFigure marks the two edges of the band pass in red
+  ok   to_svg writes the line chart as an SVG document with polylines
+All plot checks passed.
