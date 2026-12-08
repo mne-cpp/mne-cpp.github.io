@@ -74,7 +74,7 @@ Projection::make_projector - No projectors nproj=0
   ok   The values in effect are saved into a parameter tree, so the setup reloads with them
   ok   pipeline/average/results/evoked: {"channels":376,"codes":[1,2,3,4,5,32],"kind":"evoked","name":"evoked","nave":[4,4,4,3,1,1],"sample":3392,"samples":150,"version":16}
   ok   A 64x64x30 volume stream reaches the engine with its geometry
-  ok   A reader attached to the shared ring 'mne33686-0' by its name and read 64 frames
+  ok   A reader attached to the shared ring 'mne33935-0' by its name and read 64 frames
   operator 'ex_engine_live' changed control.grant
   agent 'assistant' changed pipeline/filter/h_freq
   ok   Over the control channel an agent read the cut-off, was refused to change it ('pipeline/filter/h_freq' changes the acquisition and agents may only observe), and changed it once granted
@@ -85,5 +85,5 @@ Line frequency is not defined
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
-  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_33686/live_raw.fif
+  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_33935/live_raw.fif
 All live engine checks passed.

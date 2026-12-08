@@ -1,11 +1,11 @@
 ok   GeometryInfo projects the sensors onto vertices 0 and 15; geodesic distances match scipy
   ok   MeshInterpolation: sensors kept, vertex 5 = 2, vertex 3 = 2.5
   ok   ElectrodeObject: 4 contacts on one shaft, a ray through LH3 picks it
-  ok   SliceObject: the axial slice 128 spans [-128, 128] mm in x and y at z = 0
-  ok   VideoOverlay keeps the first frame and ignores the null one
-  ok   MultimodalScene bounds equal the electrode extent
+  ok   MRISliceObject: the axial slice through the centre spans [-128, 128] mm in x and y at z = 0
+  ok   BrainSceneView draws the video overlay of the first frame and ignores the empty one
+  ok   SceneState bounds equal the electrode extent
   ok   Hiding the only layer falls back to the unit cube
-  ok   MultimodalScene keeps the reported contact pick
+  ok   SceneState keeps the reported contact pick
 	computing normals
   ok   BrainSurface: a downward ray hits the patch 5 cm below, nearest vertex 2
   ok   MeshFactory: the marker sphere spans 5 mm around its centre, the rod has triangles
@@ -21,9 +21,8 @@ Adding additional geometry info
 [done]
 	1 BEM surfaces read
   ok   BrainDataLoader: the helmet loads and moves with the transform; a missing file yields no sensors
-  ok   MultiViewLayout: a 25 % split puts the bar at x = 200
+  ok   PaneLayout: a 25 % split puts the bar at x = 200
   ok   SensorFieldMapper: 50 fT contours, EEG map on bem_head
-QRhiWidget: QRhi is not supported on this platform.
-  ok   BrainView switches between two panes and a single view
+  ok   BrainSceneView switches between two panes and a single view and draws the sensor in software
 	computing normals
 All 3D scene checks passed.

@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">MNE Inspect — Multimodal Workflow | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/mne-inspect-multimodal/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="MNE Inspect — Multimodal Workflow | MNE-CPP"><meta data-rh="true" name="description" content="This page walks through the intracranial multimodal workflow of MNE Inspect"><meta data-rh="true" property="og:description" content="This page walks through the intracranial multimodal workflow of MNE Inspect"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/mne-inspect-multimodal/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/mne-inspect-multimodal/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/mne-inspect-multimodal/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"MNE Inspect Multimodal","item":"https://mne-cpp.github.io/dev/docs/manual/mne-inspect-multimodal"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.4636bcd7.css">
-<script src="/dev/assets/js/runtime~main.72694a8f.js" defer="defer"></script>
-<script src="/dev/assets/js/main.16f7d1a4.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.06e70921.js" defer="defer"></script>
+<script src="/dev/assets/js/main.43becb4a.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -26,10 +26,17 @@ coregistration helper used to bring digitisation into MRI space, see
 who need to look at electrode positions, the MRI they were planned
 from, and the cortical surface they sit on <strong>in the same scene</strong>, and
 to see recorded data and source estimates rendered in registration with
-that anatomy. The same <code>MultimodalScene</code> controller backs <code>mne_align</code>
-and the cortical workflow in <code>mne_analyze</code>, so layer / pick / overlay
-behaviour is consistent across the apps.</p>
+that anatomy. The same toolkit-free brain scene (<code>BrainSceneView</code> with
+its <code>SceneState</code>) backs <code>mne_align</code> and the cortical workflow in
+<code>mne_analyze</code>, so layer / pick / overlay behaviour is consistent across
+the apps. <code>ex_brain_scene --show qt|sdl</code> opens the same scene with
+synthetic data in a Qt or an SDL window.</p>
 <p><img decoding="async" loading="lazy" alt="Multimodal scene overview" src="/dev/assets/images/overview-3d4794f78e377e0a4699f65b9f16ce36.png" width="1440" height="900" class="img_ev3q"></p>
+<p>The scene itself, here the demo MRI slab cut by its three orthogonal slices
+and the four-array electrode montage (two depth leads, a strip and a 4 x 4
+grid), is drawn the same way by every backend; this image comes from the
+software renderer:</p>
+<p><img decoding="async" loading="lazy" alt="The multimodal scene with MRI slices and electrodes" src="/dev/assets/images/scene-4e9e1a61b5f236f5a8940b802ea5b0d9.png" width="1200" height="800" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisites">Prerequisites<a href="#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites" translate="no">​</a></h2>
 <p>Before you start, make sure you have:</p>
 <ul>
@@ -57,7 +64,7 @@ into the MRI frame before you load them here.</p></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-by-step-walkthrough">Step-by-step walkthrough<a href="#step-by-step-walkthrough" class="hash-link" aria-label="Direct link to Step-by-step walkthrough" title="Direct link to Step-by-step walkthrough" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-launch-mne_inspect">1. Launch <code>mne_inspect</code><a href="#1-launch-mne_inspect" class="hash-link" aria-label="Direct link to 1-launch-mne_inspect" title="Direct link to 1-launch-mne_inspect" translate="no">​</a></h3>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token comment" style="color:rgb(98, 114, 164)"># Linux / macOS</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">./bin/mne_inspect</span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain"></span><span class="token comment" style="color:rgb(98, 114, 164)"># Windows</span><span class="token plain"></span><br></div><div class="token-line" style="color:#F8F8F2"><span class="token plain">bin</span><span class="token punctuation" style="color:rgb(248, 248, 242)">\</span><span class="token plain">mne_inspect.exe</span><br></div></code></pre></div></div>
-<p>The main window opens with an empty <code>MultimodalScene</code> in the centre,
+<p>The main window opens with an empty brain scene in the centre,
 the <strong>Layers</strong> dock on the left, and the <strong>Pick</strong> / <strong>Overlay</strong> docks
 stacked on the right. The scene is empty until you load data through
 the <code>File</code> menu.</p>
@@ -203,7 +210,7 @@ flags.</li>
 <li class=""><a class="" href="/dev/docs/manual/mne-align/">MNE Align</a> — coregistration wizard that produces the
 <code>-trans.fif</code> consumed by this workflow.</li>
 <li class=""><a class="" href="/dev/docs/manual/analyze/">MNE Analyze</a> — the cortical / vertex workflow that
-shares the same <code>MultimodalScene</code> primitives.</li>
+shares the same brain scene.</li>
 <li class=""><a class="" href="/dev/docs/manual/tools-mna-bids-converter/">MNA BIDS Converter</a> — resample BIDS
 electrodes into the MRI frame before loading.</li>
 <li class=""><a class="" href="/dev/docs/manual/mna-format/">MNA / MNX Project Format</a> — on-disk layout for
