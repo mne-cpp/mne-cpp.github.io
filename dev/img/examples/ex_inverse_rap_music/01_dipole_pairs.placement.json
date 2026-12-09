@@ -1,0 +1,22 @@
+{
+    "figure": "01_dipole_pairs.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "name": "pair 1",
+            "role": "dipole",
+            "value": 0.8136504646377722,
+            "vertex": 76814
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 1",
+            "role": "dipole",
+            "value": 0.8136504646377722,
+            "vertex": 80439
+        }
+    ],
+    "surface": "white"
+}

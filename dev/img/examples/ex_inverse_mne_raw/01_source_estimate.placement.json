@@ -1,0 +1,28 @@
+{
+    "figure": "01_source_estimate.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "name": "lh vertex 70819",
+            "role": "peak_source",
+            "value": 40.374155711993915,
+            "vertex": 70819
+        },
+        {
+            "hemi": "lh",
+            "role": "peak",
+            "value": 38.05162048339844,
+            "vertex": 69482
+        },
+        {
+            "hemi": "rh",
+            "role": "peak",
+            "value": 22.245853424072266,
+            "vertex": 76482
+        }
+    ],
+    "surface": "white",
+    "time_ms": 101.56255960464478
+}

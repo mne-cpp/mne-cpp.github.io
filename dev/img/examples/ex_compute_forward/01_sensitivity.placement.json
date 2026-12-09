@@ -1,0 +1,32 @@
+{
+    "figure": "01_sensitivity.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "role": "grad_peak",
+            "value": 0.842042863368988,
+            "vertex": 25607
+        },
+        {
+            "hemi": "rh",
+            "role": "grad_peak",
+            "value": 0.993566632270813,
+            "vertex": 60670
+        },
+        {
+            "hemi": "lh",
+            "role": "eeg_peak",
+            "value": 0.9984599351882935,
+            "vertex": 102778
+        },
+        {
+            "hemi": "rh",
+            "role": "eeg_peak",
+            "value": 0.9851865768432617,
+            "vertex": 107635
+        }
+    ],
+    "surface": "white"
+}

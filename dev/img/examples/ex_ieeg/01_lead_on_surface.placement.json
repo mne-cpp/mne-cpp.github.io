@@ -1,0 +1,47 @@
+{
+    "figure": "01_lead_on_surface.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "head",
+    "points": [
+        {
+            "name": "LA3",
+            "position": [
+                -0.029999999329447746,
+                0,
+                0.007000000216066837
+            ],
+            "role": "strongest_contact",
+            "value": 30
+        },
+        {
+            "name": "LA1",
+            "position": [
+                -0.029999999329447746,
+                0,
+                0
+            ],
+            "role": "contact",
+            "value": 10
+        },
+        {
+            "name": "LA2",
+            "position": [
+                -0.029999999329447746,
+                0,
+                0.0035000001080334187
+            ],
+            "role": "contact",
+            "value": 15
+        },
+        {
+            "position": [
+                -0.028567150235176086,
+                0,
+                0.004991781897842884
+            ],
+            "role": "painted_peak",
+            "value": 39.3030308580184
+        }
+    ],
+    "surface": "white"
+}

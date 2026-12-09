@@ -1,0 +1,21 @@
+{
+    "figure": "01_orthogonal_slices.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "position": [
+                -0.0430000014603138,
+                -0.015000000596046448,
+                0.03500000014901161
+            ],
+            "role": "cursor",
+            "voxel": [
+                171,
+                93,
+                113
+            ]
+        }
+    ],
+    "surface": "white"
+}

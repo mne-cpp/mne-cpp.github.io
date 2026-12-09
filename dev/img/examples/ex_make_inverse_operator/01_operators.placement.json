@@ -1,0 +1,45 @@
+{
+    "figure": "01_operators.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "role": "MEG+EEG",
+            "value": 23.674880981445312,
+            "vertex": 68214
+        },
+        {
+            "hemi": "rh",
+            "role": "MEG+EEG",
+            "value": 13.142204284667969,
+            "vertex": 76469
+        },
+        {
+            "hemi": "lh",
+            "role": "MEG",
+            "value": 28.467941284179688,
+            "vertex": 70802
+        },
+        {
+            "hemi": "rh",
+            "role": "MEG",
+            "value": 15.436121940612793,
+            "vertex": 75148
+        },
+        {
+            "hemi": "lh",
+            "role": "EEG",
+            "value": 11.676456451416016,
+            "vertex": 64155
+        },
+        {
+            "hemi": "rh",
+            "role": "EEG",
+            "value": 9.42063045501709,
+            "vertex": 69007
+        }
+    ],
+    "surface": "white",
+    "time_ms": 103.22752594947815
+}

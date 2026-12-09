@@ -15,7 +15,7 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
 	Found the data of interest:
 		t =    -199.80 ...     499.49 ms (Right Auditory)
 		nave = 61 - aspect type = 100
@@ -25,7 +25,7 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
 	Found the data of interest:
 		t =    -199.80 ...     499.49 ms (Left visual)
 		nave = 67 - aspect type = 100
@@ -35,7 +35,7 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
 	Found the data of interest:
 		t =    -199.80 ...     499.49 ms (Right visual)
 		nave = 58 - aspect type = 100
@@ -45,6 +45,6 @@ Line frequency is not defined
 	Created an SSP operator (subspace dimension = 4)
 	4 projection items activated.
 	SSP projectors applied to the evoked data
-	No baseline correction applied
+Applying baseline correction ... (mode: mean)
 
 Computing the amplitudes......[done]

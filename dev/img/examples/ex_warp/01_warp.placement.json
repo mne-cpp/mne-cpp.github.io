@@ -1,0 +1,136 @@
+{
+    "figure": "01_warp.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "head",
+    "points": [
+        {
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                2,
+                0,
+                0
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                0,
+                1.5,
+                0
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                2,
+                1.5,
+                0
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                0,
+                0,
+                1.25
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                2,
+                0,
+                1.25
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                0,
+                1.5,
+                1.25
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                2,
+                1.5,
+                1.25
+            ],
+            "role": "landmark"
+        },
+        {
+            "position": [
+                0,
+                7.105427357601002e-15,
+                2.1316282072803006e-14
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                -7.18517298992083e-08,
+                1.2941448801484512e-08,
+                1.2500001192092896
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                -9.861265937161079e-08,
+                1.5000001192092896,
+                -3.3113352060354373e-09
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                -9.923046206949948e-08,
+                1.5000001192092896,
+                1.25
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                2,
+                -1.3620145011827844e-08,
+                1.2116257153138577e-07
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                2,
+                2.4257175823549915e-08,
+                1.25
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                2,
+                1.5,
+                -1.5390011753879662e-07
+            ],
+            "role": "warped_corner"
+        },
+        {
+            "position": [
+                2,
+                1.5,
+                1.25
+            ],
+            "role": "warped_corner"
+        }
+    ],
+    "surface": "white"
+}

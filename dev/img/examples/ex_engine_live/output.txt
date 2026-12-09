@@ -48,7 +48,7 @@ Projection::make_projector - No projectors nproj=0
   ok   While running: evoked responses of 4 codes published 8 times, newest 2 epochs of code 1
   filter/h_freq = 8 from sample 1216 (block 19)
   average/averages = 10 from sample 1216 (block 19)
-  average/post_stim = 120 from sample 2560 (block 0, restart)
+  average/post_stim = 120 from sample 2496 (block 0, restart)
   ok   Three changes took effect at block boundaries; the cut-off from sample 1216 (4.05 s)
   ok   6007 samples in 94 blocks, one graph swapped in for the new epoch length, no gap
   ok   The view read 1502 frames of every 4th sample, 0 dropped
@@ -72,9 +72,9 @@ Projection::make_projector - No projectors nproj=0
 	4 projection items activated.
   ok   The rebuilt averaging node publishes epochs of 120 samples
   ok   The values in effect are saved into a parameter tree, so the setup reloads with them
-  ok   pipeline/average/results/evoked: {"channels":376,"codes":[1,2,3,4,5,32],"kind":"evoked","name":"evoked","nave":[4,4,4,3,1,1],"sample":3392,"samples":150,"version":16}
+  ok   pipeline/average/results/evoked: {"channels":376,"codes":[1,2,3,4,5,32],"kind":"evoked","name":"evoked","nave":[4,4,4,3,1,1],"sample":3456,"samples":150,"version":16}
   ok   A 64x64x30 volume stream reaches the engine with its geometry
-  ok   A reader attached to the shared ring 'mne20418-0' by its name and read 64 frames
+  ok   A reader attached to the shared ring 'mne20883-0' by its name and read 64 frames
   operator 'ex_engine_live' changed control.grant
   agent 'assistant' changed pipeline/filter/h_freq
   ok   Over the control channel an agent read the cut-off, was refused to change it ('pipeline/filter/h_freq' changes the acquisition and agents may only observe), and changed it once granted
@@ -85,5 +85,5 @@ Line frequency is not defined
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
-  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_20418/live_raw.fif
+  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_20883/live_raw.fif
 All live engine checks passed.

@@ -1,0 +1,36 @@
+{
+    "figure": "01_lcmv_power.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "name": "10",
+            "position": [
+                -0.01193296443670988,
+                -0.07665631920099258,
+                8.775220339884982e-05
+            ],
+            "role": "true_source",
+            "vertex": 5020
+        },
+        {
+            "hemi": "lh",
+            "name": "50",
+            "position": [
+                -0.01867966167628765,
+                -0.06095697358250618,
+                0.019067838788032532
+            ],
+            "role": "true_source",
+            "vertex": 21740
+        },
+        {
+            "hemi": "lh",
+            "role": "peak",
+            "value": 16.5306453704834,
+            "vertex": 3620
+        }
+    ],
+    "surface": "white"
+}

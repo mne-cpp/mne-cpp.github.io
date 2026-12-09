@@ -1,0 +1,28 @@
+{
+    "figure": "01_source_estimate.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "name": "lh S_temporal_transverse",
+            "role": "peak_source",
+            "value": 15.441499272155289,
+            "vertex": 80471
+        },
+        {
+            "hemi": "lh",
+            "role": "peak",
+            "value": 15.441498756408691,
+            "vertex": 76770
+        },
+        {
+            "hemi": "rh",
+            "role": "peak",
+            "value": 5.7271952629089355,
+            "vertex": 77752
+        }
+    ],
+    "surface": "white",
+    "time_ms": 88.24288845062256
+}

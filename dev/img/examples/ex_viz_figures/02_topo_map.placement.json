@@ -1,0 +1,56 @@
+{
+    "figure": "02_topo_map.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "layout": [
+                0,
+                0.6
+            ],
+            "name": "Fz",
+            "role": "sensor"
+        },
+        {
+            "layout": [
+                -0.6,
+                0
+            ],
+            "name": "C3",
+            "role": "sensor"
+        },
+        {
+            "layout": [
+                0,
+                0
+            ],
+            "name": "Cz",
+            "role": "sensor"
+        },
+        {
+            "layout": [
+                0.6,
+                0
+            ],
+            "name": "C4",
+            "role": "sensor"
+        },
+        {
+            "layout": [
+                0,
+                -0.6
+            ],
+            "name": "Pz",
+            "role": "sensor"
+        },
+        {
+            "layout": [
+                0,
+                -0.95
+            ],
+            "name": "Oz",
+            "role": "sensor"
+        }
+    ],
+    "surface": "white"
+}

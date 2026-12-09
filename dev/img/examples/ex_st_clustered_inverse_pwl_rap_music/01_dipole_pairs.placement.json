@@ -1,0 +1,78 @@
+{
+    "figure": "01_dipole_pairs.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "rh",
+            "name": "pair 1",
+            "role": "dipole",
+            "value": 0.8155847731258209,
+            "vertex": 149346
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 1",
+            "role": "dipole",
+            "value": 0.8155847731258209,
+            "vertex": 149201
+        },
+        {
+            "hemi": "lh",
+            "name": "pair 2",
+            "role": "dipole",
+            "value": 0.5959976904093637,
+            "vertex": 132105
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 2",
+            "role": "dipole",
+            "value": 0.5959976904093637,
+            "vertex": 125783
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 3",
+            "role": "dipole",
+            "value": 0.5376696728152136,
+            "vertex": 137793
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 3",
+            "role": "dipole",
+            "value": 0.5376696728152136,
+            "vertex": 131865
+        },
+        {
+            "hemi": "lh",
+            "name": "pair 4",
+            "role": "dipole",
+            "value": 0.5112977123800652,
+            "vertex": 149582
+        },
+        {
+            "hemi": "lh",
+            "name": "pair 4",
+            "role": "dipole",
+            "value": 0.5112977123800652,
+            "vertex": 139880
+        },
+        {
+            "hemi": "lh",
+            "name": "pair 5",
+            "role": "dipole",
+            "value": 0.45042473947832307,
+            "vertex": 85943
+        },
+        {
+            "hemi": "rh",
+            "name": "pair 5",
+            "role": "dipole",
+            "value": 0.45042473947832307,
+            "vertex": 138479
+        }
+    ],
+    "surface": "white"
+}

@@ -1,0 +1,1232 @@
+{
+    "figure": "01_parcellation.png",
+    "format": "mne-cpp-figure-placement/1",
+    "frame": "mri",
+    "points": [
+        {
+            "hemi": "lh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 44200
+        },
+        {
+            "hemi": "lh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 60624
+        },
+        {
+            "hemi": "lh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 73259
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 90118
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 119805
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 136795
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 78607
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 103908
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 119650
+        },
+        {
+            "hemi": "lh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 26
+        },
+        {
+            "hemi": "lh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 7260
+        },
+        {
+            "hemi": "lh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 31796
+        },
+        {
+            "hemi": "lh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 103600
+        },
+        {
+            "hemi": "lh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 117413
+        },
+        {
+            "hemi": "lh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 154987
+        },
+        {
+            "hemi": "lh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 23055
+        },
+        {
+            "hemi": "lh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 71166
+        },
+        {
+            "hemi": "lh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 155165
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 2580
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 23609
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 53163
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 35684
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 84647
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 155132
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 35470
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 50466
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 154439
+        },
+        {
+            "hemi": "lh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 0
+        },
+        {
+            "hemi": "lh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 12662
+        },
+        {
+            "hemi": "lh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 44476
+        },
+        {
+            "hemi": "lh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 121130
+        },
+        {
+            "hemi": "lh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 138508
+        },
+        {
+            "hemi": "lh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 155370
+        },
+        {
+            "hemi": "lh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 3609
+        },
+        {
+            "hemi": "lh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 33414
+        },
+        {
+            "hemi": "lh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 68437
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 108689
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 142268
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 155310
+        },
+        {
+            "hemi": "lh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 29082
+        },
+        {
+            "hemi": "lh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 84525
+        },
+        {
+            "hemi": "lh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 155042
+        },
+        {
+            "hemi": "lh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 61964
+        },
+        {
+            "hemi": "lh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 87115
+        },
+        {
+            "hemi": "lh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 109895
+        },
+        {
+            "hemi": "lh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 23240
+        },
+        {
+            "hemi": "lh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 49662
+        },
+        {
+            "hemi": "lh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 72807
+        },
+        {
+            "hemi": "lh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 105234
+        },
+        {
+            "hemi": "lh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 122843
+        },
+        {
+            "hemi": "lh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 134476
+        },
+        {
+            "hemi": "lh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 130499
+        },
+        {
+            "hemi": "lh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 144886
+        },
+        {
+            "hemi": "lh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 151884
+        },
+        {
+            "hemi": "lh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 123884
+        },
+        {
+            "hemi": "lh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 137531
+        },
+        {
+            "hemi": "lh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 145480
+        },
+        {
+            "hemi": "lh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 1380
+        },
+        {
+            "hemi": "lh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 13452
+        },
+        {
+            "hemi": "lh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 31812
+        },
+        {
+            "hemi": "lh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 19770
+        },
+        {
+            "hemi": "lh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 62629
+        },
+        {
+            "hemi": "lh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 154598
+        },
+        {
+            "hemi": "lh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 48769
+        },
+        {
+            "hemi": "lh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 71677
+        },
+        {
+            "hemi": "lh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 99444
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 30875
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 77436
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 119052
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 3698
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 30012
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 57945
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 111658
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 138151
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 155032
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 112331
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 140239
+        },
+        {
+            "hemi": "lh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 155406
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 56177
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 108297
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 155357
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 97
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 16748
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 154426
+        },
+        {
+            "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 50404
+        },
+        {
+            "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 94079
+        },
+        {
+            "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 134915
+        },
+        {
+            "hemi": "lh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 29916
+        },
+        {
+            "hemi": "lh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 56737
+        },
+        {
+            "hemi": "lh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 84025
+        },
+        {
+            "hemi": "lh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 152140
+        },
+        {
+            "hemi": "lh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 154006
+        },
+        {
+            "hemi": "lh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 155404
+        },
+        {
+            "hemi": "lh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 121272
+        },
+        {
+            "hemi": "lh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 129876
+        },
+        {
+            "hemi": "lh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 155222
+        },
+        {
+            "hemi": "lh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 64118
+        },
+        {
+            "hemi": "lh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 77897
+        },
+        {
+            "hemi": "lh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 92821
+        },
+        {
+            "hemi": "lh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 61565
+        },
+        {
+            "hemi": "lh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 106604
+        },
+        {
+            "hemi": "lh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 155139
+        },
+        {
+            "hemi": "rh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 54605
+        },
+        {
+            "hemi": "rh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 63565
+        },
+        {
+            "hemi": "rh",
+            "name": "bankssts",
+            "role": "parcel",
+            "vertex": 74110
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 97959
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 125246
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalanteriorcingulate",
+            "role": "parcel",
+            "vertex": 140274
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 81240
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 99852
+        },
+        {
+            "hemi": "rh",
+            "name": "caudalmiddlefrontal",
+            "role": "parcel",
+            "vertex": 121563
+        },
+        {
+            "hemi": "rh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 669
+        },
+        {
+            "hemi": "rh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 12140
+        },
+        {
+            "hemi": "rh",
+            "name": "cuneus",
+            "role": "parcel",
+            "vertex": 155974
+        },
+        {
+            "hemi": "rh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 101712
+        },
+        {
+            "hemi": "rh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 116773
+        },
+        {
+            "hemi": "rh",
+            "name": "entorhinal",
+            "role": "parcel",
+            "vertex": 156694
+        },
+        {
+            "hemi": "rh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 22711
+        },
+        {
+            "hemi": "rh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 68163
+        },
+        {
+            "hemi": "rh",
+            "name": "fusiform",
+            "role": "parcel",
+            "vertex": 133789
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 1966
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 28625
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiorparietal",
+            "role": "parcel",
+            "vertex": 55859
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 30767
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 85865
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiortemporal",
+            "role": "parcel",
+            "vertex": 156163
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 35989
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 54434
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "parcel",
+            "vertex": 156050
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 0
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 13363
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "parcel",
+            "vertex": 51201
+        },
+        {
+            "hemi": "rh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 118714
+        },
+        {
+            "hemi": "rh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 139167
+        },
+        {
+            "hemi": "rh",
+            "name": "lateralorbitofrontal",
+            "role": "parcel",
+            "vertex": 156803
+        },
+        {
+            "hemi": "rh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 6338
+        },
+        {
+            "hemi": "rh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 36163
+        },
+        {
+            "hemi": "rh",
+            "name": "lingual",
+            "role": "parcel",
+            "vertex": 156040
+        },
+        {
+            "hemi": "rh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 115421
+        },
+        {
+            "hemi": "rh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 146891
+        },
+        {
+            "hemi": "rh",
+            "name": "medialorbitofrontal",
+            "role": "parcel",
+            "vertex": 156854
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 23635
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 83203
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "parcel",
+            "vertex": 156673
+        },
+        {
+            "hemi": "rh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 66527
+        },
+        {
+            "hemi": "rh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 84502
+        },
+        {
+            "hemi": "rh",
+            "name": "parahippocampal",
+            "role": "parcel",
+            "vertex": 105141
+        },
+        {
+            "hemi": "rh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 24175
+        },
+        {
+            "hemi": "rh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 53029
+        },
+        {
+            "hemi": "rh",
+            "name": "paracentral",
+            "role": "parcel",
+            "vertex": 81153
+        },
+        {
+            "hemi": "rh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 104550
+        },
+        {
+            "hemi": "rh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 117358
+        },
+        {
+            "hemi": "rh",
+            "name": "parsopercularis",
+            "role": "parcel",
+            "vertex": 131534
+        },
+        {
+            "hemi": "rh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 130859
+        },
+        {
+            "hemi": "rh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 143978
+        },
+        {
+            "hemi": "rh",
+            "name": "parsorbitalis",
+            "role": "parcel",
+            "vertex": 156817
+        },
+        {
+            "hemi": "rh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 123665
+        },
+        {
+            "hemi": "rh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 134230
+        },
+        {
+            "hemi": "rh",
+            "name": "parstriangularis",
+            "role": "parcel",
+            "vertex": 143357
+        },
+        {
+            "hemi": "rh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 1172
+        },
+        {
+            "hemi": "rh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 17033
+        },
+        {
+            "hemi": "rh",
+            "name": "pericalcarine",
+            "role": "parcel",
+            "vertex": 155987
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 20356
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 63022
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "parcel",
+            "vertex": 103645
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 51810
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 77422
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "parcel",
+            "vertex": 105560
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 33760
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 75804
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "parcel",
+            "vertex": 156654
+        },
+        {
+            "hemi": "rh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 1287
+        },
+        {
+            "hemi": "rh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 30208
+        },
+        {
+            "hemi": "rh",
+            "name": "precuneus",
+            "role": "parcel",
+            "vertex": 156039
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 121766
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 141656
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralanteriorcingulate",
+            "role": "parcel",
+            "vertex": 147431
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 103168
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 140266
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "parcel",
+            "vertex": 156865
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 59039
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 117026
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorfrontal",
+            "role": "parcel",
+            "vertex": 156757
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 168
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 13811
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "parcel",
+            "vertex": 51920
+        },
+        {
+            "hemi": "rh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 57181
+        },
+        {
+            "hemi": "rh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 98238
+        },
+        {
+            "hemi": "rh",
+            "name": "superiortemporal",
+            "role": "parcel",
+            "vertex": 136294
+        },
+        {
+            "hemi": "rh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 41063
+        },
+        {
+            "hemi": "rh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 61954
+        },
+        {
+            "hemi": "rh",
+            "name": "supramarginal",
+            "role": "parcel",
+            "vertex": 156079
+        },
+        {
+            "hemi": "rh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 153828
+        },
+        {
+            "hemi": "rh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 155416
+        },
+        {
+            "hemi": "rh",
+            "name": "frontalpole",
+            "role": "parcel",
+            "vertex": 155945
+        },
+        {
+            "hemi": "rh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 122046
+        },
+        {
+            "hemi": "rh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 131088
+        },
+        {
+            "hemi": "rh",
+            "name": "temporalpole",
+            "role": "parcel",
+            "vertex": 156775
+        },
+        {
+            "hemi": "rh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 64854
+        },
+        {
+            "hemi": "rh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 84129
+        },
+        {
+            "hemi": "rh",
+            "name": "transversetemporal",
+            "role": "parcel",
+            "vertex": 99292
+        },
+        {
+            "hemi": "rh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 64802
+        },
+        {
+            "hemi": "rh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 111190
+        },
+        {
+            "hemi": "rh",
+            "name": "insula",
+            "role": "parcel",
+            "vertex": 156627
+        }
+    ],
+    "surface": "white"
+}
