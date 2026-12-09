@@ -1,5 +1,5 @@
 ok   2000 samples played, 0 dropped
-  output jitter of the device clock over 259 periods: p50 66.5 us, p99 81.5 us, p99.9 91.5 us, max 91.2 us
-  42 frames played as zeros: before the first block and while the graph was late by more than the margin
-  ok   the file holds the 2072 frames the device played
+  output jitter of the device clock over 263 periods: p50 78.5 us, p99 154.5 us, p99.9 176.5 us, max 176.1 us
+  64 frames played as zeros: before the first block and while the graph was late by more than the margin
+  ok   the file holds the 2104 frames the device played
 All audio output checks passed.
