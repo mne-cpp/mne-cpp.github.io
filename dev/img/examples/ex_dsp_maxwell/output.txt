@@ -6,7 +6,7 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   SSS keeps the inside dipole (error 0.00052) and removes the uniform field (residual 6.04e-13)
+  ok   SSS keeps the inside dipole (error 0.00052) and removes the uniform field (residual 6.57e-13)
 [BadChannelsMaxwell::find] Detected 3 bad channel(s) out of 306 MEG channels.
   ok   BadChannelsMaxwell::find ranks MEG 0423 worst (z = 151), flagged: MEG 0422, MEG 0423, MEG 0421
   ok   MovementCompensation without movement equals SSS; head positions round-trip

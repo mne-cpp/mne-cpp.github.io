@@ -22,10 +22,6 @@ Reading curvature...
 [done]
 	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.orig
 [done]
-QCommandLineParser: option not defined: "doMovie"
-QCommandLineParser: option not defined: "doMovie"
-QCommandLineParser: option not defined: "doMovie"
-QCommandLineParser: option not defined: "doMovie"
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif...
 Reading resources/data/MNE-sample-data/MEG/sample/sample_audvis-ave.fif ...
 Line frequency is not defined
@@ -546,4 +542,4 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 4)
 	364 out of 366 channels remain after picking
-pair 1: lh S_circular_insula_inf at (-39.1, 18.6, 59.7) mm and rh S_central at (46.5, 28.4, 75.1) mm, head coordinates; subspace correlation 0.541
+pair 1: lh G_temp_sup-Lateral at (-58.9, 8.0, 57.2) mm and rh S_temporal_transverse at (42.8, 11.1, 65.0) mm, head coordinates; subspace correlation 0.814
