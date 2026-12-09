@@ -532,3 +532,8 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 3)
 	305 out of 306 channels remain after picking
+pair 1: rh G_rectus at (0.0, 69.4, 22.4) mm and rh S_orbital-H_Shaped at (21.3, 77.4, 33.9) mm, head coordinates; subspace correlation 0.816
+pair 2: lh G_front_inf-Orbital at (-43.9, 55.2, 37.3) mm and rh Pole_temporal at (35.0, 33.7, 26.1) mm, head coordinates; subspace correlation 0.596
+pair 3: rh G_orbital at (33.1, 56.8, 34.1) mm and rh G_orbital at (17.5, 47.0, 33.2) mm, head coordinates; subspace correlation 0.538
+pair 4: lh G_orbital at (-37.5, 80.9, 29.4) mm and lh G_rectus at (-7.3, 60.9, 28.2) mm, head coordinates; subspace correlation 0.511
+pair 5: lh G_temporal_inf at (-54.6, -0.2, 35.1) mm and rh S_orbital-H_Shaped at (17.0, 59.1, 35.9) mm, head coordinates; subspace correlation 0.450

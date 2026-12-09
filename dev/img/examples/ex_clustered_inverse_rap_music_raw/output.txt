@@ -549,3 +549,4 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 3)
 	364 out of 366 channels remain after picking
+pair 1: lh G_temp_sup-Lateral at (-58.9, 8.0, 57.2) mm and rh G_temp_sup-Plan_tempo at (51.6, 5.0, 64.9) mm, head coordinates; subspace correlation 0.795

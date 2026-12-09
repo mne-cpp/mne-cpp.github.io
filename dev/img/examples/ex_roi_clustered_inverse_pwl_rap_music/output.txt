@@ -381,3 +381,25 @@ failed! Label contains no sources.
 failed! Label contains no sources.
 Clustering...
 [done]
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	8 projection items activated.
+	Regularize EEG: 0.100000
+	Created an SSP operator for EEG (dimension = 1).
+	Regularize GRAD: 0.100000
+	Regularize MAG: 0.100000
+	Created an SSP operator for MAG (dimension = 3).
+Created an SSP operator (subspace dimension = 1)
+	59 out of 60 channels remain after picking
+pair 1: lh G_precuneus at (-13.9, -15.8, 83.3) mm and rh G_precuneus at (-1.1, -14.4, 99.7) mm, head coordinates; subspace correlation 0.941
+pair 2: lh S_postcentral at (-53.7, 18.5, 79.7) mm and lh S_postcentral at (-43.8, 16.2, 91.9) mm, head coordinates; subspace correlation 0.766
+pair 3: lh G_precentral at (-60.3, 43.4, 70.4) mm and lh G_precentral at (-52.8, 48.1, 87.4) mm, head coordinates; subspace correlation 0.632
+pair 4: lh S_postcentral at (-53.7, 18.5, 79.7) mm and rh G_precentral at (45.5, 37.6, 94.4) mm, head coordinates; subspace correlation 0.625
+pair 5: lh G_precentral at (-60.3, 43.4, 70.4) mm and lh S_postcentral at (-51.4, 27.8, 87.8) mm, head coordinates; subspace correlation 0.548
+pair 6: lh G_precentral at (-52.8, 48.1, 87.4) mm and lh S_postcentral at (-53.7, 18.5, 79.7) mm, head coordinates; subspace correlation 0.599
+pair 7: lh G_precuneus at (-13.9, -15.8, 83.3) mm and rh G_precentral at (54.1, 40.7, 76.4) mm, head coordinates; subspace correlation 0.572
