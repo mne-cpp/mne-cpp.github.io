@@ -1,4 +1,4 @@
 ok   80 blocks of 25 through the ONNX model equal the cumulative sum of the recording (relative error 1.3e-15)
-  ok   placement by measured latency: median run 2.0 us on 1 thread, 2.1 us on 2; kept 1
+  ok   placement by measured latency: median run 2.0 us on 1 thread, 2.0 us on 2; kept 1
   ONNX Runtime allocates inside Run, so the node reports allocation_free = false
 All inference checks passed.
