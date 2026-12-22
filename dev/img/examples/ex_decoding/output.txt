@@ -1,6 +1,10 @@
 ok   CSP log-power features separate 40 of 40 epochs
   ok   SPoC power follows log(target): |r| 0.995637 > 0.9
   ok   SSD component 0 recovers the 10 Hz source: |r| 0.991483 > 0.9
+  ok   CSP read back from its HDF5 file transforms as before
+  ok   SSD read back from its HDF5 file transforms as before
+filters_ in csp.h5: float64 little-endian of shape 2 x 4
+  ok   the HDF5 dataset holds the CSP's filters bit for bit
 component 0 eog confidence 0.970832
 component 1 ecg confidence 0.940644
 component 2 muscle confidence 0.99956

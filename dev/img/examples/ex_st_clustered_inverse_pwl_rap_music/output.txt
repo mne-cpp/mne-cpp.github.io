@@ -3,14 +3,14 @@ Reading surface...
 	
 Reading curvature...
 [done]
-	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.orig
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.inflated
 [done]
 Reading surface...
 	computing normals
 	
 Reading curvature...
 [done]
-	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.orig
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.inflated
 [done]
 Reading annotation...
 	Reading from version 2
@@ -21,6 +21,16 @@ Reading annotation...
 	Reading from version 2
 	colortable with 76 entries read
 	(originally /autofs/space/birn_044/users/christophe_atlas_rebuild//scripts_2008/Simple_surface_labels2009.txt)
+[done]
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
+[done]
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
 [done]
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
 Reading forward solution from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
@@ -60,8 +70,26 @@ Line frequency is not defined
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
-	306 out of 366 channels remain after picking
-Read 12000 samples.
+	305 out of 366 channels remain after picking
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+Created an SSP operator (subspace dimension = 3)
+Simulated 19.979520700871944 s of MEG data (305 channels, 120 windows of 100 samples), noise drawn from sample_audvis-cov.fif (seed 42):
+  lh vertex 80451: aparc transversetemporal, aparc.a2009s G_temp_sup-G_T_transv, MRI (-43.3, -13.6, 34.1) mm, 120 nAm at 37 Hz
+  rh vertex 84134: aparc transversetemporal, aparc.a2009s G_temp_sup-G_T_transv, MRI (39.8, -15.1, 31.7) mm, 180 nAm at 43 Hz
 Cluster forward solution using cityblock.
 Cluster Left Hemisphere
 	Cluster 2 / 76 G_and_S_frontomargin...
@@ -517,13 +545,8 @@ Cluster Right Hemisphere
 [added]
 Clustering...
 [done]
-Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
-	366 x 366 full covariance (kind = 1) found.
-	Read a total of 4 projection items:
-		PCA-v1 (1 x 102) active
-		PCA-v2 (1 x 102) active
-		PCA-v3 (1 x 102) active
-		Average EEG reference (1 x 60) active
+  lh vertex 80451 lies in the cluster 'G_temp_sup-G_T_transv' of 19 sources, whose centroid (vertex 85373) is 6.6 mm away; the nearest centroid is 4.8 mm away
+  rh vertex 84134 lies in the cluster 'G_temp_sup-G_T_transv' of 16 sources, whose centroid (vertex 92722) is 8.6 mm away; the nearest centroid is 7.9 mm away
 	7 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
@@ -531,9 +554,20 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Regularize MAG: 0.100000
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 3)
-	305 out of 306 channels remain after picking
-pair 1: rh G_rectus at (0.0, 69.4, 22.4) mm and rh S_orbital-H_Shaped at (21.3, 77.4, 33.9) mm, head coordinates; subspace correlation 0.816
-pair 2: lh G_front_inf-Orbital at (-43.9, 55.2, 37.3) mm and rh Pole_temporal at (35.0, 33.7, 26.1) mm, head coordinates; subspace correlation 0.596
-pair 3: rh G_orbital at (33.1, 56.8, 34.1) mm and rh G_orbital at (17.5, 47.0, 33.2) mm, head coordinates; subspace correlation 0.538
-pair 4: lh G_orbital at (-37.5, 80.9, 29.4) mm and lh G_rectus at (-7.3, 60.9, 28.2) mm, head coordinates; subspace correlation 0.511
-pair 5: lh G_temporal_inf at (-54.6, -0.2, 35.1) mm and rh S_orbital-H_Shaped at (17.0, 59.1, 35.9) mm, head coordinates; subspace correlation 0.450
+	305 out of 305 channels remain after picking
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+  whitened SNR of the lh source in its windows: 0.110; the energy of its whitened field in a window is 4.2 times the largest eigenvalue of the whitened noise of the window
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+  whitened SNR of the rh source in its windows: 0.091; the energy of its whitened field in a window is 3.5 times the largest eigenvalue of the whitened noise of the window
+0 to 5 s, both sources on: pair 1 correlation median 0.953; 60 strong pairs (correlation >= 0.7), 0 without a dipole within 10 mm of a source that is on; the lh source has a dipole of a strong pair within 10 mm in 30 of 30 windows (median 4.8 mm); the rh source has a dipole of a strong pair within 10 mm in 30 of 30 windows (median 7.9 mm)
+5 to 10 s, left source on: pair 1 correlation median 0.952; 30 strong pairs (correlation >= 0.7), 0 without a dipole within 10 mm of a source that is on; the lh source has a dipole of a strong pair within 10 mm in 30 of 30 windows (median 4.8 mm)
+10 to 15 s, right source on: pair 1 correlation median 0.936; 30 strong pairs (correlation >= 0.7), 0 without a dipole within 10 mm of a source that is on; the rh source has a dipole of a strong pair within 10 mm in 30 of 30 windows (median 8.6 mm)
+15 to 20 s, no source on: pair 1 correlation median 0.376; 0 strong pairs (correlation >= 0.7), 0 without a dipole within 10 mm of a source that is on
+pair 1: lh G_Ins_lg_and_S_cent_ins at MRI (-34.9, -5.5, 39.1) mm and lh S_temporal_transverse at MRI (-47.8, -13.8, 32.3) mm; subspace correlation 0.954
+pair 2: rh Lat_Fis-post at MRI (35.7, -19.6, 45.5) mm and rh S_temporal_transverse at MRI (47.3, -17.2, 30.2) mm; subspace correlation 0.928

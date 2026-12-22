@@ -4,74 +4,44 @@
     "frame": "mri",
     "points": [
         {
-            "hemi": "rh",
+            "hemi": "lh",
             "name": "pair 1",
             "role": "dipole",
-            "value": 0.8155847731258209,
-            "vertex": 149346
-        },
-        {
-            "hemi": "rh",
-            "name": "pair 1",
-            "role": "dipole",
-            "value": 0.8155847731258209,
-            "vertex": 149201
+            "value": 0.9539660094149918,
+            "vertex": 90422
         },
         {
             "hemi": "lh",
-            "name": "pair 2",
+            "name": "pair 1",
             "role": "dipole",
-            "value": 0.5959976904093637,
-            "vertex": 132105
+            "value": 0.9539660094149918,
+            "vertex": 80471
         },
         {
             "hemi": "rh",
             "name": "pair 2",
             "role": "dipole",
-            "value": 0.5959976904093637,
-            "vertex": 125783
+            "value": 0.927600462483819,
+            "vertex": 77530
         },
         {
             "hemi": "rh",
-            "name": "pair 3",
+            "name": "pair 2",
             "role": "dipole",
-            "value": 0.5376696728152136,
-            "vertex": 137793
+            "value": 0.927600462483819,
+            "vertex": 80439
+        },
+        {
+            "hemi": "lh",
+            "name": "left source",
+            "role": "true_source",
+            "vertex": 80451
         },
         {
             "hemi": "rh",
-            "name": "pair 3",
-            "role": "dipole",
-            "value": 0.5376696728152136,
-            "vertex": 131865
-        },
-        {
-            "hemi": "lh",
-            "name": "pair 4",
-            "role": "dipole",
-            "value": 0.5112977123800652,
-            "vertex": 149582
-        },
-        {
-            "hemi": "lh",
-            "name": "pair 4",
-            "role": "dipole",
-            "value": 0.5112977123800652,
-            "vertex": 139880
-        },
-        {
-            "hemi": "lh",
-            "name": "pair 5",
-            "role": "dipole",
-            "value": 0.45042473947832307,
-            "vertex": 85943
-        },
-        {
-            "hemi": "rh",
-            "name": "pair 5",
-            "role": "dipole",
-            "value": 0.45042473947832307,
-            "vertex": 138479
+            "name": "right source",
+            "role": "true_source",
+            "vertex": 84134
         }
     ],
     "surface": "white"

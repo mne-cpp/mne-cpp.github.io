@@ -7,5 +7,87 @@ Line frequency is not defined
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif...
 [Epochs::readEpochs] 73 matching events found
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
+[Epochs::checkForArtifact] No channels found to scan for artifacts. Do not reject. Returning.
 [Epochs::readEpochs] Read a total of 73 epochs of type 3 and marked 0 for rejection.
 Read 73 epochs of event 3, 0 rejected.
+Creating tag directory for src/examples/ex_read_epochs/../../tests/test_io_epochs_python/data/sample-epo.fif...
+Line frequency is not defined
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	4 projection items activated.
+src/examples/ex_read_epochs/../../tests/test_io_epochs_python/data/sample-epo.fif holds 21 epochs of 24 channels from -0.093 to 0.293 s (auditory/left = 1, auditory/right = 2, visual/left = 3, visual/right = 4).

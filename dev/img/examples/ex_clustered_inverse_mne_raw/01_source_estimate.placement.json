@@ -7,19 +7,19 @@
             "hemi": "rh",
             "name": "rh S_temporal_transverse",
             "role": "peak_source",
-            "value": 35.3269575918761,
+            "value": 36.01864004490703,
             "vertex": 80439
         },
         {
             "hemi": "lh",
             "role": "peak",
-            "value": 19.912893295288086,
-            "vertex": 70849
+            "value": 20.10668182373047,
+            "vertex": 70858
         },
         {
             "hemi": "rh",
             "role": "peak",
-            "value": 35.30618667602539,
+            "value": 35.99828338623047,
             "vertex": 76562
         }
     ],

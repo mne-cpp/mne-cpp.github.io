@@ -26,11 +26,14 @@ Line frequency is not defined
   filter/order (int, -, block_boundary): 4
   filter/l_freq (double, Hz, block_boundary): 1
   filter/h_freq (double, Hz, block_boundary): 40
+  filter/family (choice, -, block_boundary): butter
+  filter/rp (double, dB, block_boundary): 1
+  filter/rs (double, dB, block_boundary): 40
   ok   Application command scan.stop added
 RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
-  ok   Registry: 9 operations, 4 device controls, 18 node parameters and results; 4 notifications, version 4
+  ok   Registry: 9 operations, 4 device controls, 21 node parameters and results; 4 notifications, version 4
   ok   devices/amp/gain set to 2 through the registry and read back
-  ok   An order of 99 is refused: the parameters of 'pipeline/filter/order' do not match its schema; /value: 99 is above the maximum 16 (Read the entry's 'params' schema.)
+  ok   An order of 99 is refused: the parameters of 'pipeline/filter/order' do not match its schema; /value: 99 is above the maximum 16 (value: an integer from 1 to 16)
 {"apply":"block_boundary","binding":"internal","default_shortcut":"","description":"Upper cut-off of low-pass, band-pass and band-stop filters.","effects":["configure"],"enabled":true,"examples":[{"value":40},{}],"group":"Filter","id":"pipeline/filter/h_freq","invocable":true,"kind":"parameter","label":"Low-pass cut-off","menu_path":"","params":{"additionalProperties":false,"properties":{"at":{"default":"now","description":"When the change takes effect: \"now\" (the next block) or the earliest sample index.","minimum":0,"type":["string","integer"]},"value":{"description":"Upper cut-off of low-pass, band-pass and band-stop filters.","minimum":0,"title":"Low-pass cut-off","type":"number","x-step":1,"x-unit":"Hz"}},"type":"object"},"result":{"additionalProperties":false,"properties":{"apply":{"type":"string"},"ticket":{"description":"Identifies the change in the commits.","type":"integer"},"value":{"description":"Upper cut-off of low-pass, band-pass and band-stop filters.","minimum":0,"title":"Low-pass cut-off","type":"number","x-step":1,"x-unit":"Hz"}},"required":["value"],"type":"object"},"source":"pipeline","ui_hints":{"default":40,"minimum":0,"step":1,"widget":"slider"},"version":"1","when":""}
   ok   pipeline/filter/h_freq set to 8 Hz while the graph runs: {"apply":"block_boundary","ticket":1,"value":8}
 Projection::make_projector - No projectors nproj=0
@@ -74,10 +77,12 @@ Projection::make_projector - No projectors nproj=0
   ok   The values in effect are saved into a parameter tree, so the setup reloads with them
   ok   pipeline/average/results/evoked: {"channels":376,"codes":[1,2,3,4,5,32],"kind":"evoked","name":"evoked","nave":[4,4,4,3,1,1],"sample":3392,"samples":150,"version":16}
   ok   A 64x64x30 volume stream reaches the engine with its geometry
-  ok   A reader attached to the shared ring 'mne20380-0' by its name and read 64 frames
+  ok   A reader attached to the shared ring 'mne26582-0' by its name and read 64 frames
   operator 'ex_engine_live' changed control.grant
   agent 'assistant' changed pipeline/filter/h_freq
-  ok   Over the control channel an agent read the cut-off, was refused to change it ('pipeline/filter/h_freq' changes the acquisition and agents may only observe), and changed it once granted
+  ok   Over the control channel an agent read the cut-off, was refused to change it ('pipeline/filter/h_freq' changes the session, and agents may only observe until they may act), and changed it once granted
+  remembered grant: remembered, session grant: session, refused: refused
+  ok   A remembered grant lets agents configure but not stimulate; the session grant also stimulates; a refusal allows nothing
 Creating tag directory for memory...
 Line frequency is not defined
 	Read a total of 4 projection items:
@@ -85,5 +90,5 @@ Line frequency is not defined
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
-  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_20380/live_raw.fif
+  ok   RecordingOutput wrote 1000 samples and 1 annotation to /tmp/ex_engine_live_26582/live_raw.fif
 All live engine checks passed.

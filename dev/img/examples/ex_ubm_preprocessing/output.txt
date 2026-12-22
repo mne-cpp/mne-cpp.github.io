@@ -1,0 +1,16 @@
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
+EEG: 60 channels, 55543 samples at 200 Hz; x 1x60x1600 (16 tokens of 100 samples per channel), channel_positions 1x60x3
+MEG: 306 channels, 55543 samples at 200 Hz; x 1x306x1600 (16 tokens of 100 samples per channel), channel_positions 1x306x8
+MEG after scaling: |median| <= 0.0e+00, interquartile range 1.0000 to 1.0000
+Topmost electrode EEG 031 at MNI305 (15.0, -25.1, 104.4) mm
+Creating tag directory for resources/general/hpiAlignment/fsaverage-head.fif...
+	Completing triangulation info...
+Adding additional geometry info
+[done]
+	1 BEM surfaces read

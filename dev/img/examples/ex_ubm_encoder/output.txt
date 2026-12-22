@@ -1,0 +1,21 @@
+Universal Brain Model 0.1.1 by Meta FAIR: files under CC-BY-NC-4.0 (non-commercial use only)
+Store /home/runner/.config/mne-cpp/models: 0.0 MiB in use
+  universal-brain-xtiny-eeg        1823872 parameters  not yet published  not installed  licence not accepted
+  universal-brain-tiny-eeg         5579392 parameters  not yet published  not installed  licence not accepted
+  universal-brain-small-eeg       21559936 parameters  not yet published  not installed  licence not accepted
+  universal-brain-base-eeg        85371520 parameters  not yet published  not installed  licence not accepted
+  universal-brain-xtiny-meg        1824512 parameters  not yet published  not installed  licence not accepted
+  universal-brain-tiny-meg         5580352 parameters  not yet published  not installed  licence not accepted
+  universal-brain-small-meg       21561856 parameters  not yet published  not installed  licence not accepted
+  universal-brain-base-meg        85375360 parameters  not yet published  not installed  licence not accepted
+An agent accepting the licence of universal-brain-xtiny-eeg: a licence is accepted by a person, never by an agent, a script or the control channel (D53)
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
+No encoder given. Make one with random weights (no licence involved):
+  python scripts/ml/export_ubm_onnx.py --sizes xtiny --devices meg --out <folder>
+and pass --model <folder>/universal-brain-xtiny-meg-fp32-seed33.onnx.

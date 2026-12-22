@@ -20,3 +20,5 @@ Coordinate transformation: head -> MRI (surface RAS)
 	 0.009985  0.812405 -0.583009	  11.30 mm
 	-0.035787  0.582954  0.811716	 -27.56 mm
 	 0.000000  0.000000  0.000000      1.00
+Creating tag directory for out/Release/resources/general/hpiAlignment/fsaverage-fiducials.fif...
+mne coreg fit: 3 iterations, 74 of 78 head shape points kept, mean distance to the scalp 1.90 mm, largest 5.67 mm

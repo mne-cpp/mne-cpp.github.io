@@ -3,14 +3,14 @@ Reading surface...
 	
 Reading curvature...
 [done]
-	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.orig
+	Read a surface with 155407 vertices from resources/data/MNE-sample-data/subjects/sample/surf/lh.inflated
 [done]
 Reading surface...
 	computing normals
 	
 Reading curvature...
 [done]
-	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.orig
+	Read a surface with 156866 vertices from resources/data/MNE-sample-data/subjects/sample/surf/rh.inflated
 [done]
 Reading annotation...
 	Reading from version 2
@@ -21,6 +21,16 @@ Reading annotation...
 	Reading from version 2
 	colortable with 76 entries read
 	(originally /autofs/space/birn_044/users/christophe_atlas_rebuild//scripts_2008/Simple_surface_labels2009.txt)
+[done]
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
+[done]
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
 [done]
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
 Reading forward solution from resources/data/MNE-sample-data/MEG/sample/sample_audvis-meg-eeg-oct-6-fwd.fif...
@@ -57,6 +67,7 @@ Converting labels from annotation...
 [done]
 Converting labels from annotation...
 [done]
+Scanned labels: lh G_precentral-lh, lh G_precuneus-lh, lh S_cingul-Marginalis-lh, lh S_postcentral-lh, rh G_precentral-rh, rh G_precuneus-rh, rh S_cingul-Marginalis-rh, rh S_postcentral-rh
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
 Line frequency is not defined
 	Read a total of 3 projection items:
@@ -64,8 +75,26 @@ Line frequency is not defined
 		PCA-v2 (1 x 102) idle
 		PCA-v3 (1 x 102) idle
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
-	60 out of 366 channels remain after picking
-Read 40000 samples.
+	59 out of 366 channels remain after picking
+Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
+	366 x 366 full covariance (kind = 1) found.
+	Read a total of 4 projection items:
+		PCA-v1 (1 x 102) active
+		PCA-v2 (1 x 102) active
+		PCA-v3 (1 x 102) active
+		Average EEG reference (1 x 60) active
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+Created an SSP operator (subspace dimension = 1)
+Simulated 19.979520700871944 s of EEG data (59 channels, 40 windows of 300 samples), noise drawn from sample_audvis-cov.fif (seed 42):
+  lh vertex 73742: aparc precentral, aparc.a2009s G_precentral, MRI (-37.0, -18.4, 79.6) mm, 40 nAm at 10 Hz
+  rh vertex 17927: aparc precuneus, aparc.a2009s G_precuneus, MRI (4.6, -64.1, 51.0) mm, 60 nAm at 12 Hz
 Cluster forward solution using cityblock.
 Cluster Left Hemisphere
 	Cluster 2 / 76 G_and_S_frontomargin...
@@ -381,13 +410,8 @@ Cluster Right Hemisphere
 [placement/empty-cluster] failed! Label contains no sources.
 Clustering...
 [done]
-Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis-cov.fif...
-	366 x 366 full covariance (kind = 1) found.
-	Read a total of 4 projection items:
-		PCA-v1 (1 x 102) active
-		PCA-v2 (1 x 102) active
-		PCA-v3 (1 x 102) active
-		Average EEG reference (1 x 60) active
+  lh vertex 73742 lies in the cluster 'G_precentral' of 15 sources, whose centroid (vertex 76117) is 7.9 mm away; the nearest centroid is 7.9 mm away
+  rh vertex 17927 lies in the cluster 'G_precuneus' of 20 sources, whose centroid (vertex 26034) is 6.3 mm away; the nearest centroid is 6.3 mm away
 	8 projection items activated.
 	Regularize EEG: 0.100000
 	Created an SSP operator for EEG (dimension = 1).
@@ -395,11 +419,20 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Regularize MAG: 0.100000
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 1)
-	59 out of 60 channels remain after picking
-pair 1: lh G_precuneus at (-13.9, -15.8, 83.3) mm and rh G_precuneus at (-1.1, -14.4, 99.7) mm, head coordinates; subspace correlation 0.941
-pair 2: lh S_postcentral at (-53.7, 18.5, 79.7) mm and lh S_postcentral at (-43.8, 16.2, 91.9) mm, head coordinates; subspace correlation 0.766
-pair 3: lh G_precentral at (-60.3, 43.4, 70.4) mm and lh G_precentral at (-52.8, 48.1, 87.4) mm, head coordinates; subspace correlation 0.632
-pair 4: lh S_postcentral at (-53.7, 18.5, 79.7) mm and rh G_precentral at (45.5, 37.6, 94.4) mm, head coordinates; subspace correlation 0.625
-pair 5: lh G_precentral at (-60.3, 43.4, 70.4) mm and lh S_postcentral at (-51.4, 27.8, 87.8) mm, head coordinates; subspace correlation 0.548
-pair 6: lh G_precentral at (-52.8, 48.1, 87.4) mm and lh S_postcentral at (-53.7, 18.5, 79.7) mm, head coordinates; subspace correlation 0.599
-pair 7: lh G_precuneus at (-13.9, -15.8, 83.3) mm and rh G_precentral at (54.1, 40.7, 76.4) mm, head coordinates; subspace correlation 0.572
+	59 out of 59 channels remain after picking
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+  whitened SNR of the lh source in its windows: 0.182; the energy of its whitened field in a window is 3.8 times the largest eigenvalue of the whitened noise of the window
+	Converting to surface-based source orientations...
+	Average patch normals will be employed in the rotation to the local surface coordinates...
+[done]
+	Converted the forward solution into the fixed-orientation mode.
+  whitened SNR of the rh source in its windows: 0.142; the energy of its whitened field in a window is 2.9 times the largest eigenvalue of the whitened noise of the window
+0 to 5 s, both sources on: pair 1 correlation median 0.989; 20 strong pairs (correlation >= 0.9), 0 without a dipole within 10 mm of a source that is on; the lh source has a dipole of a strong pair within 10 mm in 10 of 10 windows (median 7.9 mm); the rh source has a dipole of a strong pair within 10 mm in 10 of 10 windows (median 6.3 mm)
+5 to 10 s, left source on: pair 1 correlation median 0.989; 10 strong pairs (correlation >= 0.9), 0 without a dipole within 10 mm of a source that is on; the lh source has a dipole of a strong pair within 10 mm in 10 of 10 windows (median 7.9 mm)
+10 to 15 s, right source on: pair 1 correlation median 0.988; 10 strong pairs (correlation >= 0.9), 0 without a dipole within 10 mm of a source that is on; the rh source has a dipole of a strong pair within 10 mm in 10 of 10 windows (median 6.3 mm)
+15 to 20 s, no source on: pair 1 correlation median 0.687; 0 strong pairs (correlation >= 0.9), 0 without a dipole within 10 mm of a source that is on
+pair 1: lh G_precentral at MRI (-33.1, -28.3, 80.2) mm and lh G_precentral at MRI (-43.9, -16.3, 76.5) mm; subspace correlation 0.993
+pair 2: rh G_precuneus at MRI (7.3, -68.0, 56.9) mm and rh G_precuneus at MRI (5.8, -58.7, 48.0) mm; subspace correlation 0.981

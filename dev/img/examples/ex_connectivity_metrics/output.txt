@@ -11,12 +11,12 @@ PLV 0-1: 0.682129
   ok   DSWPLI 0-1 0.69213 > 0-2 0.0865436 + 0.3
   ok   PLV 0-1 0.682129 > 0-2 0.226117 + 0.3
   ok   COR 0-1 0.4214 within 0.05 of 0.42, |0-2| < 0.1
-  ok   XCOR 0-1 0.538689 > 2 x |0-2|
+  ok   XCOR 0-1 0.864475 > 2 x |0-2|
   ok   MVARModel stores order 4 and evaluates H(f) at 5 frequencies
   ok   |A_3(1,0)| 0.989627 > 0.5: channel 1 depends on channel 0 three samples back
-  ok   GC 0->1 0.998062 > 2 x 1->0 0.0223088
-  ok   DTF 0->1 0.467926 > 2 x 1->0 0.0348477
-  ok   PDC 0->1 0.674185 > 2 x 1->0 0.176825
+  ok   GC 0->1 0.806577 > 2 x 1->0 0.0105563
+  ok   DTF 0->1 0.501551 > 2 x 1->0 0.0162732
+  ok   PDC 0->1 0.703412 > 2 x 1->0 0.112306
   ok   manual network: mirrored adjacency, one edge above 0.5
   ok   node 1: degree 2, thresholded degree 1, strength 1.1
 All connectivity checks passed.

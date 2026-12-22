@@ -6,4 +6,14 @@ ok   lp40 (Cosine): |H(10 Hz)| 1.00088, |H(100 Hz)| 5.34946e-05
   ok   overlap-add over 4 blocks equals the delayed 10 Hz tone (max error 0.00092553)
   ok   trigger detection finds the two onsets and their ends
   ok   FilterKernelFile round trip keeps all 256 taps exactly
+FIR, window method (firwin), Hamming window, 1983 taps (3.302 s), zero phase (non-causal, delay removed)
+  -6 dB at 0.502 and 44.990 Hz, ripple 0.0457 dB, attenuation 51.8 dB
+  ok   FIR -6 dB points 0.502 and 44.990 Hz, half a transition outside the edges
+  ok   Butterworth |H(40 Hz)| = 0.707106781186548 = 1/sqrt(2), stable
+  ok   elliptic of least order 7: 1.000 dB ripple, 100.0 dB attenuation
+  ok   notch: 56.9 dB at 60 Hz
+  ok   band-pass and notch keep 10 Hz and remove 60 Hz (max error 0.00156096)
+  ok   firwin has unit gain at 0 Hz, remez converges, kaiser_beta(60) = 0.1102 (60 - 8.7)
+  ok   cheby1 of order 4 in 2 sections, buttord gives order 8, iirnotch removes 60 Hz
+  ok   design_raw_filter designs the band filter and the notch; the JSON round trip keeps every parameter
 All dsp filter checks passed.

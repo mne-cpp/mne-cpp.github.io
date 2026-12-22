@@ -542,4 +542,10 @@ Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audv
 	Created an SSP operator for MAG (dimension = 3).
 Created an SSP operator (subspace dimension = 4)
 	364 out of 366 channels remain after picking
+	306 out of 366 channels remain after picking
+Created an SSP operator (subspace dimension = 3)
+	305 out of 306 channels remain after picking
+trap_music: source 1834 at (-58.9, 8.0, 57.2) mm (head), subspace correlation 0.795
+trap_music: source 5304 at (52.9, 7.5, 76.2) mm (head), subspace correlation 0.564
+together they explain 53.9 % of the whitened data
 pair 1: lh G_temp_sup-Lateral at (-58.9, 8.0, 57.2) mm and rh S_temporal_transverse at (42.8, 11.1, 65.0) mm, head coordinates; subspace correlation 0.814

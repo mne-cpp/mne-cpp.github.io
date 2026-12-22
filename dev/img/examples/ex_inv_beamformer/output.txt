@@ -65,7 +65,9 @@ DICS::makeDICS - Leadfield: 305 channels x 70 sources (n_orient=3), 1 frequencie
 DICS::makeDICS - Done. 1 frequency filters computed.
   ok   DICS: DICS power for a 10 Hz CSD matches mne.beamformer.apply_dics_csd
   ok   RAPMUSIC/PowellRAPMUSIC/MUSICDipolePair: the exhaustive scan finds sources 10 and 50 (correlation 1), Powell a pair at 0.9962
-  ok   TRAPMUSIC: TRAP-MUSIC finds both sources one at a time, oriented along z
+Created an SSP operator (subspace dimension = 3)
+	305 out of 305 channels remain after picking
+  ok   fit_music_dipoles: TRAP-MUSIC finds both sources one at a time, oriented along z
 Reading surface...
 	computing normals
 	

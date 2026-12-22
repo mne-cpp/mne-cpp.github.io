@@ -6,10 +6,19 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   SSS keeps the inside dipole (error 0.00052) and removes the uniform field (residual 6.04e-13)
-[BadChannelsMaxwell::find] Detected 3 bad channel(s) out of 306 MEG channels.
-  ok   BadChannelsMaxwell::find ranks MEG 0423 worst (z = 151), flagged: MEG 0422, MEG 0423, MEG 0421
-  ok   MovementCompensation without movement equals SSS; head positions round-trip
+  ok   SSS basis: 71 internal and 15 external moments, condition 59, origin (-4.2, 16.4, 51.8) mm
+  ok   SSS keeps the internal field (error 4.33e-15) and removes the external one (residual 2.7e-14)
+	4 projection items activated.
+84 coil definitions read
+	4 projection items activated.
+  ok   reconstruct_proj of the internal field: 364 channels, error 0.0164 after the projectors, 0.000697 after the reconstruction
+  ok   reconstruct_proj through the internal moments up to order 3 as forward solution: 305 MEG channels, error 2.18e-12
+  ok   read the recording
+find_bad_channels_maxwell: 3 noisy and 0 flat of 306 MEG channels
+  ok   find_bad_channels_maxwell: noisy MEG 1032, MEG 2313, MEG 2443, flat 
+  ok   MovementCompensation at the recorded head position equals SSS (difference 3.86e-17); head positions round-trip
+  ok   annotate_movement marks the turn of 20 deg/s from 1 s to 1.5 s; average head position and transforms
   ok   FineCalibration round-trips a magnetometer line
-  ok   filter_chpi keeps 10 Hz (1.000) and removes the 83 Hz coil (-0.000)
+  ok   filter_chpi keeps 10 Hz (1.000) and removes the 83 Hz coil (0.000)
+  ok   maxwell_filter of the recording
 All dsp Maxwell checks passed.

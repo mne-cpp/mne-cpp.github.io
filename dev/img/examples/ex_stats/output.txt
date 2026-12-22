@@ -21,5 +21,9 @@ ok   one-sample t = scipy (max error 1.77636e-15)
   ok   mesh adjacency: 0-1 and 1-3 connected, 0-3 not, symmetric
   ok   spatio-temporal adjacency links (v0,t2) to (v0,t3) and (v1,t2)
   ok   channels 2-4 form one negative cluster, 1/501 <= p 0.00199601 < 0.05
-  ok   the planted effect at channel 6, sample 20 is a significant cluster (p 0.00199601); the corners are not
+  ok   negative peak -2 at 0.08 s = -2 at 0.08 s
+  ok   area of the positive lobe 0.09 = 0.09
+  ok   half of the peak reached at 0.02 s and left at 0.05 s = 0.02 and 0.05
+  ok   half of the signed area reached at 0.03 s = 0.03
+  ok   the planted effect at channel 6, sample 20 is a significant cluster (p 0.00598802); the corners are not
 All statistics checks passed.

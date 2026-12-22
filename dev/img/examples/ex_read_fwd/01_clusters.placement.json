@@ -7,25 +7,19 @@
             "hemi": "lh",
             "name": "bankssts",
             "role": "cluster",
-            "vertex": 54508
-        },
-        {
-            "hemi": "lh",
-            "name": "bankssts",
-            "role": "cluster",
             "vertex": 62964
         },
         {
             "hemi": "lh",
             "name": "bankssts",
             "role": "cluster",
-            "vertex": 65735
+            "vertex": 61796
         },
         {
             "hemi": "lh",
-            "name": "caudalanteriorcingulate",
+            "name": "bankssts",
             "role": "cluster",
-            "vertex": 131111
+            "vertex": 54508
         },
         {
             "hemi": "lh",
@@ -37,25 +31,13 @@
             "hemi": "lh",
             "name": "caudalanteriorcingulate",
             "role": "cluster",
+            "vertex": 131111
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalanteriorcingulate",
+            "role": "cluster",
             "vertex": 102946
-        },
-        {
-            "hemi": "lh",
-            "name": "caudalmiddlefrontal",
-            "role": "cluster",
-            "vertex": 113370
-        },
-        {
-            "hemi": "lh",
-            "name": "caudalmiddlefrontal",
-            "role": "cluster",
-            "vertex": 84946
-        },
-        {
-            "hemi": "lh",
-            "name": "caudalmiddlefrontal",
-            "role": "cluster",
-            "vertex": 102813
         },
         {
             "hemi": "lh",
@@ -67,19 +49,37 @@
             "hemi": "lh",
             "name": "caudalmiddlefrontal",
             "role": "cluster",
+            "vertex": 113370
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalmiddlefrontal",
+            "role": "cluster",
+            "vertex": 102813
+        },
+        {
+            "hemi": "lh",
+            "name": "caudalmiddlefrontal",
+            "role": "cluster",
             "vertex": 94480
         },
         {
             "hemi": "lh",
-            "name": "cuneus",
+            "name": "caudalmiddlefrontal",
             "role": "cluster",
-            "vertex": 22788
+            "vertex": 84946
         },
         {
             "hemi": "lh",
             "name": "cuneus",
             "role": "cluster",
             "vertex": 3488
+        },
+        {
+            "hemi": "lh",
+            "name": "cuneus",
+            "role": "cluster",
+            "vertex": 22788
         },
         {
             "hemi": "lh",
@@ -103,91 +103,55 @@
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 38181
+            "vertex": 91974
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 41981
+            "vertex": 83356
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 93159
+            "vertex": 121349
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 57332
+            "vertex": 36973
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 72444
+            "vertex": 106939
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 115412
+            "vertex": 68538
         },
         {
             "hemi": "lh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 83345
+            "vertex": 52256
         },
         {
             "hemi": "lh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 18966
+            "vertex": 30001
         },
         {
             "hemi": "lh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 45501
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 32687
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 18077
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 32808
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 28682
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 27577
-        },
-        {
-            "hemi": "lh",
-            "name": "inferiorparietal",
-            "role": "cluster",
-            "vertex": 4519
+            "vertex": 9063
         },
         {
             "hemi": "lh",
@@ -199,19 +163,55 @@
             "hemi": "lh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 17880
+            "vertex": 45501
         },
         {
             "hemi": "lh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 14639
+            "vertex": 32808
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 27577
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 18966
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 31265
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 23753
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 21610
+        },
+        {
+            "hemi": "lh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 15537
         },
         {
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 71192
+            "vertex": 48213
         },
         {
             "hemi": "lh",
@@ -223,31 +223,49 @@
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 77154
+            "vertex": 75870
         },
         {
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 113087
+            "vertex": 119422
         },
         {
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 100162
+            "vertex": 57353
         },
         {
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 52171
+            "vertex": 102554
         },
         {
             "hemi": "lh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 120392
+            "vertex": 59636
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 49124
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 61769
+        },
+        {
+            "hemi": "lh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 54596
         },
         {
             "hemi": "lh",
@@ -259,37 +277,7 @@
             "hemi": "lh",
             "name": "isthmuscingulate",
             "role": "cluster",
-            "vertex": 45259
-        },
-        {
-            "hemi": "lh",
-            "name": "isthmuscingulate",
-            "role": "cluster",
-            "vertex": 58244
-        },
-        {
-            "hemi": "lh",
-            "name": "isthmuscingulate",
-            "role": "cluster",
-            "vertex": 47997
-        },
-        {
-            "hemi": "lh",
-            "name": "isthmuscingulate",
-            "role": "cluster",
-            "vertex": 45417
-        },
-        {
-            "hemi": "lh",
-            "name": "lateraloccipital",
-            "role": "cluster",
-            "vertex": 29280
-        },
-        {
-            "hemi": "lh",
-            "name": "lateraloccipital",
-            "role": "cluster",
-            "vertex": 23188
+            "vertex": 42703
         },
         {
             "hemi": "lh",
@@ -301,19 +289,37 @@
             "hemi": "lh",
             "name": "lateraloccipital",
             "role": "cluster",
+            "vertex": 10346
+        },
+        {
+            "hemi": "lh",
+            "name": "lateraloccipital",
+            "role": "cluster",
             "vertex": 2450
         },
         {
             "hemi": "lh",
             "name": "lateraloccipital",
             "role": "cluster",
-            "vertex": 17338
+            "vertex": 20647
         },
         {
             "hemi": "lh",
             "name": "lateraloccipital",
             "role": "cluster",
-            "vertex": 14774
+            "vertex": 23216
+        },
+        {
+            "hemi": "lh",
+            "name": "lateraloccipital",
+            "role": "cluster",
+            "vertex": 29280
+        },
+        {
+            "hemi": "lh",
+            "name": "lateralorbitofrontal",
+            "role": "cluster",
+            "vertex": 126022
         },
         {
             "hemi": "lh",
@@ -325,13 +331,7 @@
             "hemi": "lh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
-            "vertex": 138283
-        },
-        {
-            "hemi": "lh",
-            "name": "lateralorbitofrontal",
-            "role": "cluster",
-            "vertex": 130562
+            "vertex": 146264
         },
         {
             "hemi": "lh",
@@ -343,13 +343,13 @@
             "hemi": "lh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
-            "vertex": 152716
+            "vertex": 138283
         },
         {
             "hemi": "lh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
-            "vertex": 141473
+            "vertex": 135669
         },
         {
             "hemi": "lh",
@@ -361,13 +361,7 @@
             "hemi": "lh",
             "name": "lingual",
             "role": "cluster",
-            "vertex": 41877
-        },
-        {
-            "hemi": "lh",
-            "name": "lingual",
-            "role": "cluster",
-            "vertex": 29469
+            "vertex": 26744
         },
         {
             "hemi": "lh",
@@ -379,25 +373,13 @@
             "hemi": "lh",
             "name": "lingual",
             "role": "cluster",
-            "vertex": 29348
+            "vertex": 33241
         },
         {
             "hemi": "lh",
-            "name": "medialorbitofrontal",
+            "name": "lingual",
             "role": "cluster",
-            "vertex": 137790
-        },
-        {
-            "hemi": "lh",
-            "name": "medialorbitofrontal",
-            "role": "cluster",
-            "vertex": 112832
-        },
-        {
-            "hemi": "lh",
-            "name": "medialorbitofrontal",
-            "role": "cluster",
-            "vertex": 149528
+            "vertex": 45828
         },
         {
             "hemi": "lh",
@@ -409,13 +391,37 @@
             "hemi": "lh",
             "name": "medialorbitofrontal",
             "role": "cluster",
-            "vertex": 146917
+            "vertex": 146878
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "cluster",
+            "vertex": 112832
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "cluster",
+            "vertex": 137790
+        },
+        {
+            "hemi": "lh",
+            "name": "medialorbitofrontal",
+            "role": "cluster",
+            "vertex": 149528
         },
         {
             "hemi": "lh",
             "name": "middletemporal",
             "role": "cluster",
-            "vertex": 99954
+            "vertex": 115248
+        },
+        {
+            "hemi": "lh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 80690
         },
         {
             "hemi": "lh",
@@ -427,25 +433,19 @@
             "hemi": "lh",
             "name": "middletemporal",
             "role": "cluster",
-            "vertex": 84308
+            "vertex": 96303
         },
         {
             "hemi": "lh",
             "name": "middletemporal",
             "role": "cluster",
-            "vertex": 71066
-        },
-        {
-            "hemi": "lh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 115248
+            "vertex": 63256
         },
         {
             "hemi": "lh",
             "name": "parahippocampal",
             "role": "cluster",
-            "vertex": 101281
+            "vertex": 68477
         },
         {
             "hemi": "lh",
@@ -457,13 +457,7 @@
             "hemi": "lh",
             "name": "parahippocampal",
             "role": "cluster",
-            "vertex": 68477
-        },
-        {
-            "hemi": "lh",
-            "name": "paracentral",
-            "role": "cluster",
-            "vertex": 35955
+            "vertex": 101281
         },
         {
             "hemi": "lh",
@@ -475,7 +469,19 @@
             "hemi": "lh",
             "name": "paracentral",
             "role": "cluster",
+            "vertex": 35955
+        },
+        {
+            "hemi": "lh",
+            "name": "paracentral",
+            "role": "cluster",
             "vertex": 57737
+        },
+        {
+            "hemi": "lh",
+            "name": "parsopercularis",
+            "role": "cluster",
+            "vertex": 126770
         },
         {
             "hemi": "lh",
@@ -487,31 +493,25 @@
             "hemi": "lh",
             "name": "parsopercularis",
             "role": "cluster",
+            "vertex": 128543
+        },
+        {
+            "hemi": "lh",
+            "name": "parsopercularis",
+            "role": "cluster",
             "vertex": 114862
-        },
-        {
-            "hemi": "lh",
-            "name": "parsopercularis",
-            "role": "cluster",
-            "vertex": 130322
-        },
-        {
-            "hemi": "lh",
-            "name": "parsopercularis",
-            "role": "cluster",
-            "vertex": 126770
-        },
-        {
-            "hemi": "lh",
-            "name": "parsorbitalis",
-            "role": "cluster",
-            "vertex": 139817
         },
         {
             "hemi": "lh",
             "name": "parsorbitalis",
             "role": "cluster",
             "vertex": 148520
+        },
+        {
+            "hemi": "lh",
+            "name": "parsorbitalis",
+            "role": "cluster",
+            "vertex": 139817
         },
         {
             "hemi": "lh",
@@ -547,43 +547,31 @@
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 93848
+            "vertex": 33480
         },
         {
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 56550
+            "vertex": 80208
         },
         {
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 47404
+            "vertex": 47456
         },
         {
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 77563
+            "vertex": 41031
         },
         {
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 32145
-        },
-        {
-            "hemi": "lh",
-            "name": "postcentral",
-            "role": "cluster",
-            "vertex": 44863
-        },
-        {
-            "hemi": "lh",
-            "name": "postcentral",
-            "role": "cluster",
-            "vertex": 63702
+            "vertex": 57637
         },
         {
             "hemi": "lh",
@@ -595,7 +583,7 @@
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 89067
+            "vertex": 67733
         },
         {
             "hemi": "lh",
@@ -607,7 +595,31 @@
             "hemi": "lh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 39699
+            "vertex": 93848
+        },
+        {
+            "hemi": "lh",
+            "name": "postcentral",
+            "role": "cluster",
+            "vertex": 89067
+        },
+        {
+            "hemi": "lh",
+            "name": "postcentral",
+            "role": "cluster",
+            "vertex": 68908
+        },
+        {
+            "hemi": "lh",
+            "name": "posteriorcingulate",
+            "role": "cluster",
+            "vertex": 70468
+        },
+        {
+            "hemi": "lh",
+            "name": "posteriorcingulate",
+            "role": "cluster",
+            "vertex": 56684
         },
         {
             "hemi": "lh",
@@ -629,27 +641,9 @@
         },
         {
             "hemi": "lh",
-            "name": "posteriorcingulate",
-            "role": "cluster",
-            "vertex": 56684
-        },
-        {
-            "hemi": "lh",
-            "name": "posteriorcingulate",
-            "role": "cluster",
-            "vertex": 70468
-        },
-        {
-            "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 91318
-        },
-        {
-            "hemi": "lh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 107498
+            "vertex": 98077
         },
         {
             "hemi": "lh",
@@ -661,31 +655,49 @@
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 52551
+            "vertex": 58780
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 70376
+            "vertex": 109468
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 56351
+            "vertex": 82435
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 87743
+            "vertex": 73793
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 68774
+            "vertex": 106507
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 73957
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 42181
+        },
+        {
+            "hemi": "lh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 87709
         },
         {
             "hemi": "lh",
@@ -697,67 +709,19 @@
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 102057
+            "vertex": 113829
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 80010
+            "vertex": 98328
         },
         {
             "hemi": "lh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 39552
-        },
-        {
-            "hemi": "lh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 98077
-        },
-        {
-            "hemi": "lh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 70144
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 48820
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 34135
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 36342
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 27099
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 21231
-        },
-        {
-            "hemi": "lh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 11736
+            "vertex": 73742
         },
         {
             "hemi": "lh",
@@ -769,7 +733,43 @@
             "hemi": "lh",
             "name": "precuneus",
             "role": "cluster",
-            "vertex": 21329
+            "vertex": 21050
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 11736
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 34135
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 21288
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 30151
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 46484
+        },
+        {
+            "hemi": "lh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 33772
         },
         {
             "hemi": "lh",
@@ -793,7 +793,7 @@
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 152311
+            "vertex": 142503
         },
         {
             "hemi": "lh",
@@ -805,13 +805,13 @@
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 127352
+            "vertex": 135272
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 135981
+            "vertex": 152311
         },
         {
             "hemi": "lh",
@@ -823,13 +823,13 @@
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 150894
+            "vertex": 149945
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 135872
+            "vertex": 130119
         },
         {
             "hemi": "lh",
@@ -841,85 +841,37 @@
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 145080
+            "vertex": 140073
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 117770
+            "vertex": 144682
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 136120
+            "vertex": 114624
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 145994
+            "vertex": 152159
         },
         {
             "hemi": "lh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 152245
+            "vertex": 145808
         },
         {
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 76015
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 133300
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 90016
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 102701
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 143876
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 67416
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 78635
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 100488
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 129253
+            "vertex": 94402
         },
         {
             "hemi": "lh",
@@ -931,25 +883,43 @@
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 114387
+            "vertex": 102701
         },
         {
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 91031
+            "vertex": 68715
         },
         {
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 115674
+            "vertex": 78635
         },
         {
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 99042
+            "vertex": 81039
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 63481
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 111197
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 136622
         },
         {
             "hemi": "lh",
@@ -961,79 +931,43 @@
             "hemi": "lh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 81023
+            "vertex": 111361
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 92405
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 94407
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 81013
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 122583
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 123485
         },
         {
             "hemi": "lh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 41310
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 16269
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 25718
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 27294
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 32352
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 48763
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 9662
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 8029
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 32383
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 11968
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 2760
-        },
-        {
-            "hemi": "lh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 16639
+            "vertex": 30973
         },
         {
             "hemi": "lh",
@@ -1049,21 +983,69 @@
         },
         {
             "hemi": "lh",
-            "name": "superiortemporal",
+            "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 107658
+            "vertex": 8029
         },
         {
             "hemi": "lh",
-            "name": "superiortemporal",
+            "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 93955
+            "vertex": 364
         },
         {
             "hemi": "lh",
-            "name": "superiortemporal",
+            "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 61660
+            "vertex": 11968
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 27294
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 21041
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 16639
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 2760
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 34930
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 36233
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 48733
+        },
+        {
+            "hemi": "lh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 9662
         },
         {
             "hemi": "lh",
@@ -1075,7 +1057,13 @@
             "hemi": "lh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 61690
+            "vertex": 107658
+        },
+        {
+            "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "cluster",
+            "vertex": 61660
         },
         {
             "hemi": "lh",
@@ -1091,9 +1079,21 @@
         },
         {
             "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "cluster",
+            "vertex": 93955
+        },
+        {
+            "hemi": "lh",
+            "name": "superiortemporal",
+            "role": "cluster",
+            "vertex": 61690
+        },
+        {
+            "hemi": "lh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 42515
+            "vertex": 76540
         },
         {
             "hemi": "lh",
@@ -1105,13 +1105,25 @@
             "hemi": "lh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 52995
+            "vertex": 50220
+        },
+        {
+            "hemi": "lh",
+            "name": "supramarginal",
+            "role": "cluster",
+            "vertex": 42515
         },
         {
             "hemi": "lh",
             "name": "supramarginal",
             "role": "cluster",
             "vertex": 77685
+        },
+        {
+            "hemi": "lh",
+            "name": "supramarginal",
+            "role": "cluster",
+            "vertex": 66631
         },
         {
             "hemi": "lh",
@@ -1129,25 +1141,13 @@
             "hemi": "lh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 62694
+            "vertex": 55521
         },
         {
             "hemi": "lh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 52834
-        },
-        {
-            "hemi": "lh",
-            "name": "supramarginal",
-            "role": "cluster",
-            "vertex": 47817
-        },
-        {
-            "hemi": "lh",
-            "name": "supramarginal",
-            "role": "cluster",
-            "vertex": 76540
+            "vertex": 51623
         },
         {
             "hemi": "lh",
@@ -1159,13 +1159,13 @@
             "hemi": "lh",
             "name": "temporalpole",
             "role": "cluster",
-            "vertex": 128012
+            "vertex": 132385
         },
         {
             "hemi": "lh",
             "name": "temporalpole",
             "role": "cluster",
-            "vertex": 132385
+            "vertex": 128012
         },
         {
             "hemi": "lh",
@@ -1183,19 +1183,7 @@
             "hemi": "lh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 105475
-        },
-        {
-            "hemi": "lh",
-            "name": "insula",
-            "role": "cluster",
             "vertex": 127706
-        },
-        {
-            "hemi": "lh",
-            "name": "insula",
-            "role": "cluster",
-            "vertex": 90363
         },
         {
             "hemi": "lh",
@@ -1207,7 +1195,19 @@
             "hemi": "lh",
             "name": "insula",
             "role": "cluster",
+            "vertex": 91507
+        },
+        {
+            "hemi": "lh",
+            "name": "insula",
+            "role": "cluster",
             "vertex": 75355
+        },
+        {
+            "hemi": "lh",
+            "name": "insula",
+            "role": "cluster",
+            "vertex": 109557
         },
         {
             "hemi": "lh",
@@ -1219,7 +1219,13 @@
             "hemi": "rh",
             "name": "bankssts",
             "role": "cluster",
-            "vertex": 60035
+            "vertex": 63774
+        },
+        {
+            "hemi": "rh",
+            "name": "bankssts",
+            "role": "cluster",
+            "vertex": 63567
         },
         {
             "hemi": "rh",
@@ -1229,15 +1235,9 @@
         },
         {
             "hemi": "rh",
-            "name": "bankssts",
-            "role": "cluster",
-            "vertex": 65038
-        },
-        {
-            "hemi": "rh",
             "name": "caudalanteriorcingulate",
             "role": "cluster",
-            "vertex": 133152
+            "vertex": 120463
         },
         {
             "hemi": "rh",
@@ -1249,13 +1249,13 @@
             "hemi": "rh",
             "name": "caudalanteriorcingulate",
             "role": "cluster",
-            "vertex": 120463
+            "vertex": 133152
         },
         {
             "hemi": "rh",
             "name": "caudalmiddlefrontal",
             "role": "cluster",
-            "vertex": 108848
+            "vertex": 101969
         },
         {
             "hemi": "rh",
@@ -1273,13 +1273,13 @@
             "hemi": "rh",
             "name": "caudalmiddlefrontal",
             "role": "cluster",
-            "vertex": 93237
+            "vertex": 108848
         },
         {
             "hemi": "rh",
             "name": "caudalmiddlefrontal",
             "role": "cluster",
-            "vertex": 101969
+            "vertex": 93237
         },
         {
             "hemi": "rh",
@@ -1303,25 +1303,7 @@
             "hemi": "rh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 71917
-        },
-        {
-            "hemi": "rh",
-            "name": "fusiform",
-            "role": "cluster",
-            "vertex": 33670
-        },
-        {
-            "hemi": "rh",
-            "name": "fusiform",
-            "role": "cluster",
-            "vertex": 84565
-        },
-        {
-            "hemi": "rh",
-            "name": "fusiform",
-            "role": "cluster",
-            "vertex": 97514
+            "vertex": 36531
         },
         {
             "hemi": "rh",
@@ -1333,25 +1315,31 @@
             "hemi": "rh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 112535
+            "vertex": 71917
         },
         {
             "hemi": "rh",
             "name": "fusiform",
             "role": "cluster",
-            "vertex": 48906
+            "vertex": 120128
         },
         {
             "hemi": "rh",
-            "name": "inferiorparietal",
+            "name": "fusiform",
             "role": "cluster",
-            "vertex": 11990
+            "vertex": 106191
         },
         {
             "hemi": "rh",
-            "name": "inferiorparietal",
+            "name": "fusiform",
             "role": "cluster",
-            "vertex": 44420
+            "vertex": 50147
+        },
+        {
+            "hemi": "rh",
+            "name": "fusiform",
+            "role": "cluster",
+            "vertex": 84565
         },
         {
             "hemi": "rh",
@@ -1363,37 +1351,49 @@
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
+            "vertex": 24754
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiorparietal",
+            "role": "cluster",
             "vertex": 5800
         },
         {
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 41307
+            "vertex": 23186
         },
         {
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 34571
+            "vertex": 16625
         },
         {
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 23144
+            "vertex": 10740
         },
         {
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 18327
+            "vertex": 11990
         },
         {
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 24754
+            "vertex": 41361
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiorparietal",
+            "role": "cluster",
+            "vertex": 26319
         },
         {
             "hemi": "rh",
@@ -1405,31 +1405,7 @@
             "hemi": "rh",
             "name": "inferiorparietal",
             "role": "cluster",
-            "vertex": 16721
-        },
-        {
-            "hemi": "rh",
-            "name": "inferiortemporal",
-            "role": "cluster",
-            "vertex": 93089
-        },
-        {
-            "hemi": "rh",
-            "name": "inferiortemporal",
-            "role": "cluster",
-            "vertex": 73179
-        },
-        {
-            "hemi": "rh",
-            "name": "inferiortemporal",
-            "role": "cluster",
-            "vertex": 116843
-        },
-        {
-            "hemi": "rh",
-            "name": "inferiortemporal",
-            "role": "cluster",
-            "vertex": 60259
+            "vertex": 48485
         },
         {
             "hemi": "rh",
@@ -1441,37 +1417,37 @@
             "hemi": "rh",
             "name": "inferiortemporal",
             "role": "cluster",
+            "vertex": 56210
+        },
+        {
+            "hemi": "rh",
+            "name": "inferiortemporal",
+            "role": "cluster",
             "vertex": 104051
         },
         {
             "hemi": "rh",
             "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 52495
+            "vertex": 66860
         },
         {
             "hemi": "rh",
-            "name": "isthmuscingulate",
+            "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 58641
+            "vertex": 93089
         },
         {
             "hemi": "rh",
-            "name": "isthmuscingulate",
+            "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 65059
+            "vertex": 80825
         },
         {
             "hemi": "rh",
-            "name": "isthmuscingulate",
+            "name": "inferiortemporal",
             "role": "cluster",
-            "vertex": 63305
-        },
-        {
-            "hemi": "rh",
-            "name": "isthmuscingulate",
-            "role": "cluster",
-            "vertex": 53218
+            "vertex": 116843
         },
         {
             "hemi": "rh",
@@ -1483,31 +1459,37 @@
             "hemi": "rh",
             "name": "isthmuscingulate",
             "role": "cluster",
-            "vertex": 47158
+            "vertex": 58641
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 60811
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 65059
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 53218
+        },
+        {
+            "hemi": "rh",
+            "name": "isthmuscingulate",
+            "role": "cluster",
+            "vertex": 50986
         },
         {
             "hemi": "rh",
             "name": "lateraloccipital",
             "role": "cluster",
-            "vertex": 17241
-        },
-        {
-            "hemi": "rh",
-            "name": "lateraloccipital",
-            "role": "cluster",
-            "vertex": 3071
-        },
-        {
-            "hemi": "rh",
-            "name": "lateraloccipital",
-            "role": "cluster",
-            "vertex": 22359
-        },
-        {
-            "hemi": "rh",
-            "name": "lateraloccipital",
-            "role": "cluster",
-            "vertex": 7324
+            "vertex": 30823
         },
         {
             "hemi": "rh",
@@ -1519,7 +1501,25 @@
             "hemi": "rh",
             "name": "lateraloccipital",
             "role": "cluster",
-            "vertex": 30823
+            "vertex": 7324
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "cluster",
+            "vertex": 3071
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "cluster",
+            "vertex": 17241
+        },
+        {
+            "hemi": "rh",
+            "name": "lateraloccipital",
+            "role": "cluster",
+            "vertex": 22359
         },
         {
             "hemi": "rh",
@@ -1537,13 +1537,7 @@
             "hemi": "rh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
-            "vertex": 130035
-        },
-        {
-            "hemi": "rh",
-            "name": "lateralorbitofrontal",
-            "role": "cluster",
-            "vertex": 139236
+            "vertex": 149253
         },
         {
             "hemi": "rh",
@@ -1555,13 +1549,25 @@
             "hemi": "rh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
+            "vertex": 139236
+        },
+        {
+            "hemi": "rh",
+            "name": "lateralorbitofrontal",
+            "role": "cluster",
             "vertex": 153871
         },
         {
             "hemi": "rh",
             "name": "lateralorbitofrontal",
             "role": "cluster",
-            "vertex": 149253
+            "vertex": 130035
+        },
+        {
+            "hemi": "rh",
+            "name": "lingual",
+            "role": "cluster",
+            "vertex": 57408
         },
         {
             "hemi": "rh",
@@ -1579,12 +1585,6 @@
             "hemi": "rh",
             "name": "lingual",
             "role": "cluster",
-            "vertex": 57408
-        },
-        {
-            "hemi": "rh",
-            "name": "lingual",
-            "role": "cluster",
             "vertex": 52383
         },
         {
@@ -1597,13 +1597,13 @@
             "hemi": "rh",
             "name": "medialorbitofrontal",
             "role": "cluster",
-            "vertex": 143443
+            "vertex": 152605
         },
         {
             "hemi": "rh",
             "name": "medialorbitofrontal",
             "role": "cluster",
-            "vertex": 146141
+            "vertex": 147562
         },
         {
             "hemi": "rh",
@@ -1615,43 +1615,43 @@
             "hemi": "rh",
             "name": "medialorbitofrontal",
             "role": "cluster",
-            "vertex": 152605
-        },
-        {
-            "hemi": "rh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 77989
-        },
-        {
-            "hemi": "rh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 95185
-        },
-        {
-            "hemi": "rh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 110442
-        },
-        {
-            "hemi": "rh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 124009
-        },
-        {
-            "hemi": "rh",
-            "name": "middletemporal",
-            "role": "cluster",
-            "vertex": 68184
+            "vertex": 139984
         },
         {
             "hemi": "rh",
             "name": "middletemporal",
             "role": "cluster",
             "vertex": 40325
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 103965
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 118885
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 74287
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 84436
+        },
+        {
+            "hemi": "rh",
+            "name": "middletemporal",
+            "role": "cluster",
+            "vertex": 95185
         },
         {
             "hemi": "rh",
@@ -1669,19 +1669,7 @@
             "hemi": "rh",
             "name": "paracentral",
             "role": "cluster",
-            "vertex": 56628
-        },
-        {
-            "hemi": "rh",
-            "name": "paracentral",
-            "role": "cluster",
             "vertex": 33904
-        },
-        {
-            "hemi": "rh",
-            "name": "paracentral",
-            "role": "cluster",
-            "vertex": 56393
         },
         {
             "hemi": "rh",
@@ -1691,9 +1679,15 @@
         },
         {
             "hemi": "rh",
-            "name": "parsopercularis",
+            "name": "paracentral",
             "role": "cluster",
-            "vertex": 117416
+            "vertex": 56628
+        },
+        {
+            "hemi": "rh",
+            "name": "paracentral",
+            "role": "cluster",
+            "vertex": 56393
         },
         {
             "hemi": "rh",
@@ -1709,21 +1703,21 @@
         },
         {
             "hemi": "rh",
+            "name": "parsopercularis",
+            "role": "cluster",
+            "vertex": 117416
+        },
+        {
+            "hemi": "rh",
             "name": "parsorbitalis",
             "role": "cluster",
-            "vertex": 147602
+            "vertex": 151772
         },
         {
             "hemi": "rh",
             "name": "parsorbitalis",
             "role": "cluster",
             "vertex": 142026
-        },
-        {
-            "hemi": "rh",
-            "name": "parstriangularis",
-            "role": "cluster",
-            "vertex": 135986
         },
         {
             "hemi": "rh",
@@ -1741,13 +1735,13 @@
             "hemi": "rh",
             "name": "parstriangularis",
             "role": "cluster",
-            "vertex": 126344
+            "vertex": 141136
         },
         {
             "hemi": "rh",
-            "name": "pericalcarine",
+            "name": "parstriangularis",
             "role": "cluster",
-            "vertex": 7179
+            "vertex": 131580
         },
         {
             "hemi": "rh",
@@ -1757,45 +1751,33 @@
         },
         {
             "hemi": "rh",
-            "name": "postcentral",
+            "name": "pericalcarine",
             "role": "cluster",
-            "vertex": 93739
+            "vertex": 7179
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 91397
+            "vertex": 72464
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 80050
+            "vertex": 47944
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 68664
+            "vertex": 80108
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 38085
-        },
-        {
-            "hemi": "rh",
-            "name": "postcentral",
-            "role": "cluster",
-            "vertex": 87561
-        },
-        {
-            "hemi": "rh",
-            "name": "postcentral",
-            "role": "cluster",
-            "vertex": 33790
+            "vertex": 40927
         },
         {
             "hemi": "rh",
@@ -1807,25 +1789,61 @@
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 45146
+            "vertex": 87561
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 46591
+            "vertex": 97091
         },
         {
             "hemi": "rh",
             "name": "postcentral",
             "role": "cluster",
-            "vertex": 97121
+            "vertex": 91397
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "cluster",
+            "vertex": 72363
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "cluster",
+            "vertex": 35254
+        },
+        {
+            "hemi": "rh",
+            "name": "postcentral",
+            "role": "cluster",
+            "vertex": 38047
         },
         {
             "hemi": "rh",
             "name": "posteriorcingulate",
             "role": "cluster",
-            "vertex": 80010
+            "vertex": 69741
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "cluster",
+            "vertex": 83827
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "cluster",
+            "vertex": 72469
+        },
+        {
+            "hemi": "rh",
+            "name": "posteriorcingulate",
+            "role": "cluster",
+            "vertex": 84948
         },
         {
             "hemi": "rh",
@@ -1841,93 +1859,21 @@
         },
         {
             "hemi": "rh",
-            "name": "posteriorcingulate",
+            "name": "precentral",
             "role": "cluster",
-            "vertex": 87462
-        },
-        {
-            "hemi": "rh",
-            "name": "posteriorcingulate",
-            "role": "cluster",
-            "vertex": 72469
-        },
-        {
-            "hemi": "rh",
-            "name": "posteriorcingulate",
-            "role": "cluster",
-            "vertex": 69741
+            "vertex": 86318
         },
         {
             "hemi": "rh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 73429
+            "vertex": 77167
         },
         {
             "hemi": "rh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 103511
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 47730
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 61658
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 60623
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 82491
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 64165
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 77393
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 76049
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 47703
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 89925
-        },
-        {
-            "hemi": "rh",
-            "name": "precentral",
-            "role": "cluster",
-            "vertex": 108072
+            "vertex": 91089
         },
         {
             "hemi": "rh",
@@ -1939,7 +1885,73 @@
             "hemi": "rh",
             "name": "precentral",
             "role": "cluster",
-            "vertex": 104532
+            "vertex": 71078
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 92416
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 108072
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 76049
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 72226
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 53950
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 47730
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 43552
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 103511
+        },
+        {
+            "hemi": "rh",
+            "name": "precentral",
+            "role": "cluster",
+            "vertex": 59191
+        },
+        {
+            "hemi": "rh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 11570
+        },
+        {
+            "hemi": "rh",
+            "name": "precuneus",
+            "role": "cluster",
+            "vertex": 25674
         },
         {
             "hemi": "rh",
@@ -1951,13 +1963,13 @@
             "hemi": "rh",
             "name": "precuneus",
             "role": "cluster",
-            "vertex": 37503
+            "vertex": 31741
         },
         {
             "hemi": "rh",
             "name": "precuneus",
             "role": "cluster",
-            "vertex": 8466
+            "vertex": 34114
         },
         {
             "hemi": "rh",
@@ -1975,25 +1987,13 @@
             "hemi": "rh",
             "name": "precuneus",
             "role": "cluster",
-            "vertex": 31741
-        },
-        {
-            "hemi": "rh",
-            "name": "precuneus",
-            "role": "cluster",
-            "vertex": 27203
-        },
-        {
-            "hemi": "rh",
-            "name": "precuneus",
-            "role": "cluster",
             "vertex": 39932
         },
         {
             "hemi": "rh",
             "name": "precuneus",
             "role": "cluster",
-            "vertex": 22900
+            "vertex": 37503
         },
         {
             "hemi": "rh",
@@ -2011,43 +2011,13 @@
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 122558
-        },
-        {
-            "hemi": "rh",
-            "name": "rostralmiddlefrontal",
-            "role": "cluster",
             "vertex": 113858
         },
         {
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 153376
-        },
-        {
-            "hemi": "rh",
-            "name": "rostralmiddlefrontal",
-            "role": "cluster",
-            "vertex": 152803
-        },
-        {
-            "hemi": "rh",
-            "name": "rostralmiddlefrontal",
-            "role": "cluster",
-            "vertex": 155123
-        },
-        {
-            "hemi": "rh",
-            "name": "rostralmiddlefrontal",
-            "role": "cluster",
-            "vertex": 146499
-        },
-        {
-            "hemi": "rh",
-            "name": "rostralmiddlefrontal",
-            "role": "cluster",
-            "vertex": 146006
+            "vertex": 155583
         },
         {
             "hemi": "rh",
@@ -2059,37 +2029,73 @@
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 136617
+            "vertex": 148387
         },
         {
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 126888
+            "vertex": 153376
         },
         {
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 145914
+            "vertex": 122558
         },
         {
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 130554
+            "vertex": 143664
         },
         {
             "hemi": "rh",
             "name": "rostralmiddlefrontal",
             "role": "cluster",
-            "vertex": 155583
+            "vertex": 138190
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "cluster",
+            "vertex": 148544
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "cluster",
+            "vertex": 155123
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "cluster",
+            "vertex": 148003
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "cluster",
+            "vertex": 124282
+        },
+        {
+            "hemi": "rh",
+            "name": "rostralmiddlefrontal",
+            "role": "cluster",
+            "vertex": 132306
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 152408
+            "vertex": 146435
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 136338
         },
         {
             "hemi": "rh",
@@ -2101,37 +2107,31 @@
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 85931
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorfrontal",
-            "role": "cluster",
             "vertex": 108619
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 112680
+            "vertex": 79840
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 130371
+            "vertex": 155681
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 82434
+            "vertex": 85931
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 98793
+            "vertex": 152408
         },
         {
             "hemi": "rh",
@@ -2143,13 +2143,19 @@
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 98661
+            "vertex": 121338
         },
         {
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 142228
+            "vertex": 98793
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorfrontal",
+            "role": "cluster",
+            "vertex": 79714
         },
         {
             "hemi": "rh",
@@ -2161,37 +2167,19 @@
             "hemi": "rh",
             "name": "superiorfrontal",
             "role": "cluster",
-            "vertex": 84739
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorfrontal",
-            "role": "cluster",
-            "vertex": 74543
+            "vertex": 98677
         },
         {
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 17782
+            "vertex": 19168
         },
         {
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 22887
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 9383
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 35423
+            "vertex": 8573
         },
         {
             "hemi": "rh",
@@ -2203,19 +2191,13 @@
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 9525
+            "vertex": 8640
         },
         {
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 4266
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 11958
+            "vertex": 6520
         },
         {
             "hemi": "rh",
@@ -2227,13 +2209,7 @@
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 8640
-        },
-        {
-            "hemi": "rh",
-            "name": "superiorparietal",
-            "role": "cluster",
-            "vertex": 22027
+            "vertex": 35423
         },
         {
             "hemi": "rh",
@@ -2245,37 +2221,73 @@
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 31249
+            "vertex": 22027
         },
         {
             "hemi": "rh",
             "name": "superiorparietal",
             "role": "cluster",
-            "vertex": 4771
+            "vertex": 11958
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 12651
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 29911
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 1406
+        },
+        {
+            "hemi": "rh",
+            "name": "superiorparietal",
+            "role": "cluster",
+            "vertex": 19153
         },
         {
             "hemi": "rh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 117694
+            "vertex": 119794
         },
         {
             "hemi": "rh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 108160
+            "vertex": 98301
         },
         {
             "hemi": "rh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 129177
+            "vertex": 72785
         },
         {
             "hemi": "rh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 81783
+            "vertex": 125704
+        },
+        {
+            "hemi": "rh",
+            "name": "superiortemporal",
+            "role": "cluster",
+            "vertex": 86573
+        },
+        {
+            "hemi": "rh",
+            "name": "superiortemporal",
+            "role": "cluster",
+            "vertex": 84275
         },
         {
             "hemi": "rh",
@@ -2287,37 +2299,19 @@
             "hemi": "rh",
             "name": "superiortemporal",
             "role": "cluster",
-            "vertex": 97197
-        },
-        {
-            "hemi": "rh",
-            "name": "superiortemporal",
-            "role": "cluster",
-            "vertex": 91636
-        },
-        {
-            "hemi": "rh",
-            "name": "superiortemporal",
-            "role": "cluster",
-            "vertex": 72843
+            "vertex": 102559
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 75092
+            "vertex": 66163
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 59704
-        },
-        {
-            "hemi": "rh",
-            "name": "supramarginal",
-            "role": "cluster",
-            "vertex": 56979
+            "vertex": 59701
         },
         {
             "hemi": "rh",
@@ -2335,37 +2329,43 @@
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 60895
+            "vertex": 49657
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 70046
+            "vertex": 66190
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 45668
+            "vertex": 58448
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 51779
+            "vertex": 64743
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 64652
+            "vertex": 75092
         },
         {
             "hemi": "rh",
             "name": "supramarginal",
             "role": "cluster",
-            "vertex": 64662
+            "vertex": 63216
+        },
+        {
+            "hemi": "rh",
+            "name": "supramarginal",
+            "role": "cluster",
+            "vertex": 49475
         },
         {
             "hemi": "rh",
@@ -2389,37 +2389,25 @@
             "hemi": "rh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 110230
+            "vertex": 91535
         },
         {
             "hemi": "rh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 122861
+            "vertex": 98114
         },
         {
             "hemi": "rh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 88981
+            "vertex": 119874
         },
         {
             "hemi": "rh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 117699
-        },
-        {
-            "hemi": "rh",
-            "name": "insula",
-            "role": "cluster",
-            "vertex": 118553
-        },
-        {
-            "hemi": "rh",
-            "name": "insula",
-            "role": "cluster",
-            "vertex": 75103
+            "vertex": 80299
         },
         {
             "hemi": "rh",
@@ -2431,7 +2419,19 @@
             "hemi": "rh",
             "name": "insula",
             "role": "cluster",
-            "vertex": 94890
+            "vertex": 118553
+        },
+        {
+            "hemi": "rh",
+            "name": "insula",
+            "role": "cluster",
+            "vertex": 110230
+        },
+        {
+            "hemi": "rh",
+            "name": "insula",
+            "role": "cluster",
+            "vertex": 122861
         }
     ],
     "surface": "white"

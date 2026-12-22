@@ -6,7 +6,7 @@ Line frequency is not defined
 		PCA-v3 (1 x 102) idle
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
-  ok   noise_reduction_stream smooths EEG 001: sample-to-sample change 0.00173 uV -> 0.000729 uV
+  ok   noise_reduction_stream smooths EEG 001: sample-to-sample change 5.65 uV -> 2.39 uV
 RegistryLoader: Loaded 9 ops from out/Release/resources/mna/mna-registry.json (provider: mne-cpp )
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/sample_audvis_trunc_raw.fif...
 Line frequency is not defined
@@ -52,12 +52,6 @@ Fiff::read_named_matrix: Desired named matrix (kind = 3523) not available
 	Average patch normals will be employed in the rotation to the local surface coordinates...
 [done]
 	Applying loose dipole orientations. Loose value of 0.200000.
-	8 projection items activated.
-	Regularize EEG: 0.100000
-	Created an SSP operator for EEG (dimension = 1).
-	Regularize GRAD: 0.050000
-	Regularize MAG: 0.050000
-	Created an SSP operator for MAG (dimension = 3).
 	Creating the depth weighting matrix...
 	203 planar channels
 	limit = 7616/7928 = 10.006490
@@ -77,12 +71,6 @@ Projection::make_projector - No projectors nproj=0
 Projection::make_projector - No projectors nproj=0
 	The projection vectors do not apply to these channels
 	4 projection items activated.
-	8 projection items activated.
-	Regularize EEG: 0.100000
-	Created an SSP operator for EEG (dimension = 1).
-	Regularize GRAD: 0.050000
-	Regularize MAG: 0.050000
-	Created an SSP operator for MAG (dimension = 3).
 	Creating the depth weighting matrix...
 	203 planar channels
 	limit = 7616/7928 = 10.006490
@@ -90,8 +78,8 @@ Projection::make_projector - No projectors nproj=0
 Projection::make_projector - No projectors nproj=0
 Warning in Covariance::prepare_noise_cov: No projections applied since no projectors specified or projector dimensions do not match!
 Projection::make_projector - No projectors nproj=0
-  ok   inverse_dspm: 61 blocks; 8 covariances published, the last of 5600 degrees of freedom
-  ok   source_estimate_stream localized 1 averages of event 1 with the operator of the newest covariance; the last of 6 epochs, 7928 sources
+  ok   inverse_dspm: 61 blocks; 8 covariances published, the last of 5599 degrees of freedom
+  ok   source_estimate_stream localized 2 averages of event 1 with the operator of the newest covariance; the last of 6 epochs, 7928 sources
   ok   the live h_freq of the noise reduction is in the setup's attributes
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/test_hpiFit_raw.fif...
 	Range : 6600 ... 12720  =     11.000 ...    21.200 secs
@@ -149,10 +137,10 @@ head coordinates.
 Checking that the sources are inside the inner skull 
 and at least    5.0 mm away
  (will take a few...)
-1 source space points omitted because they are outside the inner skull surface.
-331 source space points omitted because of the    5.0-mm distance limit.
 2 source space points omitted because they are outside the inner skull surface.
 364 source space points omitted because of the    5.0-mm distance limit.
+1 source space points omitted because they are outside the inner skull surface.
+331 source space points omitted because of the    5.0-mm distance limit.
 Computing patch statistics...
 	Triangle 
 normals and neighboring triangles...

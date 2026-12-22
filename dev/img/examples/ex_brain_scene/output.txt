@@ -10,6 +10,7 @@ ok   GeometryInfo projects the sensors onto vertices 0 and 15; geodesic distance
   ok   BrainSurface: a downward ray hits the patch 5 cm below, nearest vertex 2
   ok   MeshFactory: the marker sphere spans 5 mm around its centre, the rod has triangles
   ok   SourceEstimateOverlay: the peak is white on Hot, sub-threshold vertices keep the cortex grey
+  ok   source_color: the strongest negative value is the cyan end of mne, a weak one transparent
   ok   DipoleObject: a ray through the second dipole picks index 1 at 0.138 m
   ok   Render streams: four patch vertices, two dipole instances, a live render key
   ok   NetworkObject: thresholding at 0.5 leaves one edge and its two nodes

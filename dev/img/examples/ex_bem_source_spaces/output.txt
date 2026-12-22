@@ -27,6 +27,38 @@ Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/
 [done]
 	2 source spaces read
   ok   SourceSpaces/SourceSpaceHemisphere: oct-6 source space with patches like mne.read_source_spaces
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
+[done]
+Reading surface...
+	computing normals
+	Read a surface with 155407 vertices from resources/data/mne-cpp-test-data/subjects/sample/surf/lh.white
+[done]
+Converting labels from annotation...
+[done]
+Reading annotation...
+	Reading from version 2
+	colortable with 36 entries read
+	(originally /autofs/space/terrier_001/users/nicks/freesurfer/average/colortable_desikan_killiany.txt)
+[done]
+Reading surface...
+	computing normals
+	Read a surface with 156866 vertices from resources/data/mne-cpp-test-data/subjects/sample/surf/rh.white
+[done]
+Converting labels from annotation...
+[done]
+  ok   label_adjacency: 68 aparc labels, superior temporal touches transverse temporal, not lateral occipital
+Creating tag directory for resources/data/MNE-sample-data/subjects/sample/bem/volume-7mm-src.fif...
+	Completing triangulation info...
+[done]
+	Completing selection triangulation info...
+[done]
+	Completing triangle and vertex neighboring info...
+[done]
+	1 source spaces read
+  ok   volume_label_adjacency: Left-Hippocampus touches Left-Amygdala, not Right-Hippocampus
 Triangle file : created by gramfort on Thu Sep 15 19:44:31 2011
  nvert = 155407 ntri = 310810
 	Triangle 
@@ -38,6 +70,7 @@ normals and neighboring triangles...
 	Distances between neighboring vertices...
 [932430 distances done]
   ok   SourceSpace::load_surface reads lh.white like nibabel read_geometry
+  ok   tessellate_octahedron and nearest_sources_on_surface give the points and patches of the oct-6 source space
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-oct-6-src.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/MEG/sample/all-trans.fif...
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
@@ -89,10 +122,9 @@ Line frequency is not defined
   ok   Epochs/EpochData: 6 epochs of event 1 match mne.Epochs
   ok   Epochs::average matches mne Epochs.average
 [Epochs::readEpochs] 6 matching events found
-[Epochs::checkForArtifact] Reject trial because of channel MEG 0143
-[Epochs::checkForArtifact] Reject trial because of channel EEG 015
-[Epochs::checkForArtifact] Reject trial because of channel MEG 0143
-[Epochs::readEpochs] Read a total of 6 epochs of type 1 and marked 3 for rejection.
+[Epochs::readEpochs] Reject trial because of channel EEG 023
+[Epochs::readEpochs] Reject trial because of channel EEG 015
+[Epochs::readEpochs] Read a total of 6 epochs of type 1 and marked 2 for rejection.
   ok   Epochs rejection keeps the epochs mne.Epochs(reject=...) keeps
 Creating tag directory for src/examples/ex_bem_source_spaces/../../tests/test_fwd_ctf_comp_python/data/ctf_grade3_raw.fif...
 Line frequency is not defined
@@ -100,17 +132,17 @@ Line frequency is not defined
 	Range : 0 ... 20  =      0.000 ...     0.042 secs
   ok   Compensation: grade 3 -> 0 like raw.apply_gradient_compensation
   ok   AverageDescription: one category averages like mne.Epochs with a baseline
-[Covariance::compute_from_epochs] Rejected epoch at 13988 EEG 001 : 0.0 uV > 0.0 uV
-[Covariance::compute_from_epochs] Rejected epoch at 14385 EEG 015 : 0.0 uV > 0.0 uV
-[Covariance::compute_from_epochs] Rejected epoch at 14826 EEG 007 : 0.0 uV > 0.0 uV
-[Covariance::compute_from_epochs] Rejected epoch at 15620 EEG 001 : 0.0 uV > 0.0 uV
-[Covariance::compute_from_epochs] Rejected epoch at 16856 EEG 015 : 0.0 uV > 0.0 uV
-[Covariance::compute_from_epochs] Rejected epoch at 17266 EEG 001 : 0.1 uV > 0.0 uV
+[Covariance::compute_from_epochs] Rejected epoch at 13988 EEG 001 : 77.5 uV > 46.5 uV
+[Covariance::compute_from_epochs] Rejected epoch at 14385 EEG 015 : 47.6 uV > 46.5 uV
+[Covariance::compute_from_epochs] Rejected epoch at 14826 EEG 007 : 54.0 uV > 46.5 uV
+[Covariance::compute_from_epochs] Rejected epoch at 15620 EEG 001 : 48.8 uV > 46.5 uV
+[Covariance::compute_from_epochs] Rejected epoch at 16856 EEG 015 : 51.5 uV > 46.5 uV
+[Covariance::compute_from_epochs] Rejected epoch at 17266 EEG 001 : 273.9 uV > 46.5 uV
 [Covariance::compute_from_epochs] Computed: 376 channels, 6 epochs, 366 total samples.
   ok   CovDescription: pre-stimulus windows with EEG rejection give nfree 365 like mne.compute_covariance
 Creating tag directory for src/examples/ex_bem_source_spaces/../../tests/test_fiff_raw_formats_python/data/raw_sss_raw.fif...
   ok   SSSInfo: Maxwell filter parameters like info['proc_history'] of the fixture
-Creating tag directory for /tmp/ex_bem_source_spaces-B1kieB4I/audvis-eve.fif...
+Creating tag directory for /tmp/ex_bem_source_spaces-6hn2yEdc/audvis-eve.fif...
 	4 projection items activated.
   ok   Events/Projection: event file round trip and SSP projector like mne.find_events / make_projector
 Creating tag directory for resources/data/mne-cpp-test-data/subjects/sample/bem/sample-5120-bem.fif...
@@ -133,6 +165,6 @@ Reading surface...
 	computing normals
 	Read a surface with 642 vertices from src/examples/ex_bem_source_spaces/../../tests/test_fwd_source_space_ops_python/data/morph-subjects/large/surf/lh.sphere.reg
 [done]
-Creating tag directory for /tmp/ex_bem_source_spaces-B1kieB4I/small-large-morph.fif...
+Creating tag directory for /tmp/ex_bem_source_spaces-6hn2yEdc/small-large-morph.fif...
   ok   MorphMap: sphere-registered morph map like mne.read_morph_map, saved and reloaded
 All mne checks passed.

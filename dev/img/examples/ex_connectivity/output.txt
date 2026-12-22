@@ -31,19 +31,19 @@ Line frequency is not defined
 	Range : 25800 ... 192599  =     42.956 ...   320.670 secs
 Creating tag directory for resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw-eve.fif...
 [Epochs::readEpochs] 72 matching events found
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel MEG 1411
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel MEG 1711
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
-[Epochs::checkForArtifact] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel MEG 1711
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
+[Epochs::readEpochs] Reject trial because of channel EOG 061
 [Epochs::readEpochs] Read a total of 72 epochs of type 1 and marked 13 for rejection.
 [Epochs::average] Calculate evoked. 
 [Epochs::average] 59 averages used [done]
@@ -554,16 +554,16 @@ Creating non pca whitener.
 	Total rank is 360
 	Creating the depth weighting matrix...
 	203 planar channels
-	limit = 244/243 = 9.785535
-	scale = 8.83806e-09 exp = 0.8
+	limit = 244/243 = 9.760005
+	scale = 8.88436e-09 exp = 0.8
 	Computing inverse operator with 364 channels.
 	Creating the source covariance matrix
 	Applying loose dipole orientations. Loose value of 0.200000.
 	Whitening the forward solution.
 	Adjusting source covariance matrix.
 Computing SVD of whitened and weighted lead field matrix.
-	largest singular value = 4.184641
-	scaling factor to adjust the trace = 225996412598877376.000000
+	largest singular value = 4.139401
+	scaling factor to adjust the trace = 225569564289877824.000000
 	Set minimum norm method to dSPM.
 Preparing the inverse operator for use...
 	Scaled noise and source covariance from nave = 1 to nave = 1

@@ -1,0 +1,2 @@
+Welch PSD of 60 s at 100 Hz in 0.20 Hz bins: alpha peak at 9.80 to 9.80 Hz in EEG 1-8 (put in at 9.8 Hz), 8.2 to 24.6 dB above the background 2 Hz away
+Saved 4 figures of the SDL3 example's views, drawn offscreen by the software renderer of mne_viz

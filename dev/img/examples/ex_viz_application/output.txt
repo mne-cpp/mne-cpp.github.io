@@ -1,0 +1,8 @@
+menus: File Edit View Example Window Help; 50 palette entries; 'Set the frequency' asks for 1 argument(s)
+control endpoint 'ex_viz_application'; edit.undo would take back 'Set the frequency to 8 Hz'
+Application Example frame times, software renderer:
+  screenshot                      1 frames  p50   46.88 ms  p90   46.88 ms  p99   46.88 ms  max   46.88 ms
+step 'signal': the signal hidden yes and shown again yes by edit.undo; inspector mode 'always' undone to 'automatic'
+tools: 2, measure chosen by its command yes
+Sweeping 1 to 8 Hz: done, 64 zero crossings (closed form 64)
+frequency 8 Hz, 15 zero crossings within 1 s (closed form 2 f - 1 = 15)
