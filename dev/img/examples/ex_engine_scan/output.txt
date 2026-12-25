@@ -183,6 +183,6 @@ Composing the field computation matrix...
 4 processors. I will use 6 threads : 2 source spaces x 3 source components.
 Computing MEG at 7498 source locations (free orientations)...
 done.
-  ok   head_tracking: 29 head positions accepted, the last 0.4 mm from the reference; forward_stream computed its solution of 7498 sources 3 times as the head moved
+  ok   head_tracking: 39 head positions accepted, the last 6.6 mm from the reference; forward_stream computed its solution of 7498 sources 3 times as the head moved
   ok   connectivity_stream published 10 coherence networks of 102 gradiometers
 All MNE Scan node checks passed.

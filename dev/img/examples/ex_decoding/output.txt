@@ -1,4 +1,7 @@
-ok   CSP log-power features separate 40 of 40 epochs
+ok   K-means recovers both simulated conditions from unlabelled channel powers
+  ok   CSP log-power features separate 40 of 40 epochs
+  ok   Riemannian MDM identifies held-out trial 38
+  ok   Riemannian MDM identifies held-out trial 39
   ok   SPoC power follows log(target): |r| 0.995637 > 0.9
   ok   SSD component 0 recovers the 10 Hz source: |r| 0.991483 > 0.9
   ok   CSP read back from its HDF5 file transforms as before

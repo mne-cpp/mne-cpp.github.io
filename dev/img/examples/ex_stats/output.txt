@@ -9,9 +9,9 @@ ok   one-sample t = scipy (max error 1.77636e-15)
   ok   F = scipy (max error 4.61853e-14)
   ok   ANOVA p = scipy (max error 9.99201e-16)
   ok   df 2 and 15
-  ok   Bonferroni = mne (max error 0)
-  ok   Holm = closed form (max error 2.77556e-17)
-  ok   FDR = mne (max error 1.38778e-17)
+  ok   Bonferroni = mne
+  ok   Holm = closed form
+  ok   FDR = mne
   ok   shrinkage LW 0.201822, OAS 0.439324 = sklearn
   ok   LW covariance row 0 = sklearn (max error 5.55112e-17)
   ok   OAS covariance row 0 = sklearn (max error 6.93889e-18)

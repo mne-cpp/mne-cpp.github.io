@@ -1,4 +1,7 @@
-ok   pinv = numpy.linalg.pinv (max error 1.9984e-15)
+ok   bipolar EEG differences are 4 and 3 microvolts
+  ok   shared electrode gives negative noise covariance (max error 0)
+  ok   sparse and dense montages agree
+  ok   pinv = numpy.linalg.pinv (max error 1.9984e-15)
   ok   condition number 2.61803 = numpy.linalg.cond
   ok   percent baseline = mne.baseline.rescale (max error 0)
   ok   gcd(84, 36) = 12, 10 choose 2 = 45

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">mne_mcp (mne mcp) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne_mcp (mne mcp) | MNE-CPP"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"Command-Line Tools","item":"https://mne-cpp.github.io/dev/docs/manual/tools-overview"},{"@type":"ListItem","position":3,"name":"mne_mcp","item":"https://mne-cpp.github.io/dev/docs/manual/tools-mcp"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.887f9f78.css">
-<script src="/dev/assets/js/runtime~main.9083bebd.js" defer="defer"></script>
-<script src="/dev/assets/js/main.ad762e8a.js" defer="defer"></script>
+<title data-rh="true">mne_mcp (mne mcp) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne_mcp (mne mcp) | MNE-CPP"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/tools-mcp/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"Command-Line Tools","item":"https://mne-cpp.github.io/dev/docs/manual/tools-overview"},{"@type":"ListItem","position":3,"name":"mne_mcp","item":"https://mne-cpp.github.io/dev/docs/manual/tools-mcp"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
+<script src="/dev/assets/js/runtime~main.8ffa2bee.js" defer="defer"></script>
+<script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -15,7 +15,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview">Overview<a href="#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
 <p><code>mne_mcp</code> is the MCP gateway of MNE-CPP: a <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener noreferrer" class="">Model Context Protocol</a> server that lets
 an agent (Claude, Copilot, Codex, Gemini, a script built on an MCP SDK) use MNE-CPP on this computer through one
-entry (D50). The design calls it <code>mne mcp</code>; until the <code>mne</code> dispatcher exists, <code>mne mcp</code> is the executable <code>mne_mcp</code>.
+entry point. Run <code>mne_mcp</code> to start the gateway. Its default client name is <code>mne mcp</code>.
 An agent reaches three kinds of things through it:</p>
 <ul>
 <li class=""><strong>The running applications</strong>, above all the acquisition service of MNE Scan (<code>mne_scan --headless --control</code>). The
@@ -103,7 +103,7 @@ known gets one tool, e.g. <code>mne_app_ex_viz_application</code> for the exampl
 description lists the commands with their parameters, effects and examples; the annotations follow the effects.</p>
 <ul>
 <li class=""><strong>On demand.</strong> If the application does not run, the first call starts it without a window (<code>&lt;app&gt; --headless --control --grant-agents</code>), waits for its instance file and forwards the call; the result says <code>&quot;launched&quot;: true</code>.
-An instance the gateway started may act (D50).</li>
+Agents may act in instances the gateway starts this way.</li>
 <li class=""><strong>Idle shutdown.</strong> An instance the gateway started is stopped (<code>app.quit</code>, else a signal) after <code>--idle</code> seconds
 without a call, and when the gateway ends. <code>mne_instances</code> <code>list</code> marks these instances <code>started_by_gateway</code>.</li>
 <li class=""><strong>The user&#x27;s instance.</strong> An instance the user started is used as it is and never stopped: there agents observe
@@ -127,8 +127,8 @@ The descriptions are remembered per executable and modification time in <code>&l
 and every path the tool declares as output must lie in a write root, every input in a read or write root; paths a
 tool does not declare are not checked, so it runs in the write root.</li>
 <li class=""><strong>Not offered.</strong> Tools that acquire, record, stimulate or serve over the network (<code>mne_acq</code>, <code>mne_acq_bench</code>,
-<code>mne_rt_server</code>) and the gateway itself: acquisition goes through MNE Scan, where agents act only with the operator&#x27;s grant (D67).</li>
-<li class=""><strong>Licences.</strong> An agent can never accept a licence for the user (D53): an <code>accept-license</code> argument is refused.</li>
+<code>mne_rt_server</code>) and the gateway itself: acquisition goes through MNE Scan, where agents act only with the operator&#x27;s grant.</li>
+<li class=""><strong>Licences.</strong> An agent cannot accept a licence for the user. The gateway refuses the <code>accept-license</code> argument.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="resources">Resources<a href="#resources" class="hash-link" aria-label="Direct link to Resources" title="Direct link to Resources" translate="no">​</a></h2>
 <table><thead><tr><th>URI</th><th>Content</th></tr></thead><tbody><tr><td><code>mne://instances</code></td><td>The running applications and their access</td></tr><tr><td><code>mne://instances/{instance}/status</code></td><td><code>observe.status</code>: state, run counters, buffers, recording, alerts</td></tr><tr><td><code>mne://instances/{instance}/alerts</code></td><td>The last 20 alerts</td></tr><tr><td><code>mne://instances/{instance}/results</code></td><td>Summaries of the published results</td></tr></tbody></table>
@@ -154,7 +154,7 @@ recording as an annotation, e.g. <code>agent &#x27;mne mcp&#x27;: pipeline/filte
 results are summaries, raw samples stay in the application.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="agent-consent">Agent consent<a href="#agent-consent" class="hash-link" aria-label="Direct link to Agent consent" title="Direct link to Agent consent" translate="no">​</a></h3>
-<p>Four decisions say whether agents may act in an application, in this order (D67):</p>
+<p>To determine whether agents may act, the application checks these settings in order:</p>
 <table><thead><tr><th>Decision</th><th>Where</th><th>Effect</th></tr></thead><tbody><tr><td>The administrator&#x27;s policy</td><td><code>agents.allowed = false</code> in <code>policy.json</code></td><td>Refuses agents everywhere, observing too; nothing below grants them</td></tr><tr><td>The consent switch</td><td><code>agents.allowed</code> of <code>settings.json</code> (MNE Launcher › Settings › AI agents, <code>mne_mcp --agents</code>)</td><td>Off refuses agents everywhere, observing too; nothing below grants them</td></tr><tr><td>The remembered grant</td><td><code>agents.act.&lt;program&gt;</code> of <code>settings.json</code>, e.g. <code>{&quot;agents&quot;: {&quot;act&quot;: {&quot;mne_browse&quot;: true}}}</code></td><td>Every new instance of the application starts with agents allowed to act, for every effect except stimulation</td></tr><tr><td>The session grant</td><td><code>control.grant</code> / <code>control.revoke</code> of an operator, <code>app.grant_agents</code> / <code>app.revoke_agents</code> in the window</td><td>Agents may act in this instance, with every effect; revoking also suspends a remembered grant for the session</td></tr></tbody></table>
 <ul>
 <li class=""><strong>Remember the grant.</strong> The grant dialog offers <strong>Always allow agents to act in &lt;App&gt;</strong> besides the grant for
@@ -169,15 +169,15 @@ observe. <code>ui.inspect</code> reports it as <code>control.grant</code> (<code
 <li class=""><strong>Operator only.</strong> The commands of consent have the effect <code>consent</code>, which no agent ever has: an agent calling
 <code>app.grant_agents</code>, <code>app.revoke_agents</code>, <code>app.agents</code>, <code>control.grant</code>, <code>control.revoke</code> or <code>control.remember</code> is refused with
 <code>forbidden</code>, also after a grant.</li>
-<li class=""><strong>MNE Scan.</strong> The remembered grant covers MNE Scan as every application, except stimulation: that needs the
-operator&#x27;s grant of the session (D67). The window&#x27;s own endpoint (<code>mne_scan_window</code>, its <code>ui.*</code> commands) follows
+<li class=""><strong>MNE Scan.</strong> A remembered grant does not cover stimulation. The operator must grant permission for the current
+session. The window&#x27;s own endpoint (<code>mne_scan_window</code>, its <code>ui.*</code> commands) follows
 the service&#x27;s grant, and <code>ui.invoke</code> counts a service command by the service&#x27;s effects, so stimulation stays out
 there too. What agents may do there is below.</li>
 <li class=""><strong>Nothing outside the program.</strong> With <code>MNE_CPP_OPEN_URLS=0</code> (every test, the workflow runs, the UI sweep) no command
 opens a web browser (<code>app.help</code>, MNE Scan&#x27;s Help, never from its headless window), the file manager, a file dialog of the system or another
 application (MNE Inspect&#x27;s handover); <code>app.help {&quot;open&quot;: false}</code> only returns the address.</li>
-<li class=""><strong>Not even observing.</strong> While the policy or the consent switch refuses agents, the control channel refuses an agent
-every command, also those that only observe (&quot;observing always, once agents are allowed at all&quot;, D67).</li>
+<li class=""><strong>Not even observing.</strong> If either the policy or the consent switch disables agents, the control channel refuses
+all agent commands, including those that only observe.</li>
 <li class=""><strong>For developers.</strong> <code>mne/engine/agent_grant.h</code> has the levels (<code>AgentGrantLevel</code>), the query
 <code>AgentGrant::allows(effects)</code> and <code>read_agent_grant</code> / <code>write_remembered_grant</code>; <code>AgentGrant::kRememberedEffects</code>
 excludes <code>EffectStimulate</code>. The control channel (<code>ControlServer::agent_grant()</code>) applies them to every agent call.</li>
@@ -219,8 +219,7 @@ see <a class="" href="/dev/docs/development/writingtest/#live-mcp-journeys">Writ
 design of the gateway</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="agents-in-mne-scan">Agents in MNE Scan<a href="#agents-in-mne-scan" class="hash-link" aria-label="Direct link to Agents in MNE Scan" title="Direct link to Agents in MNE Scan" translate="no">​</a></h3>
-<p>Agents push the edge of brain recording with the operator (D67): automated, optimised recordings of human brain data.
-Their rights are graded; only the operator grants them, an agent never grants itself.</p>
+<p>Agents can automate parts of a recording. Only the operator can grant them permission to act.</p>
 <table><thead><tr><th>With</th><th>An agent may</th></tr></thead><tbody><tr><td>Agents allowed at all (policy and switch)</td><td>Observe: <code>scan.status</code>, <code>observe.*</code>, <code>stream.*</code>, <code>recording.status</code>, <code>recording.disk</code>, <code>stimulation.status</code>, <code>ui.inspect</code>, <code>ui.screenshot</code></td></tr><tr><td>The remembered or the session grant</td><td>Configure the pipeline (setups, filters, averaging, inverse, display), start and stop the acquisition, add markers, open and connect devices, real ones too, and record within the rules below</td></tr><tr><td>The session grant and a protocol the operator confirmed</td><td>Stimulate within the operator&#x27;s limits</td></tr></tbody></table>
 <p><strong>Recording by agents.</strong></p>
 <ul>

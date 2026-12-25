@@ -7,70 +7,70 @@
             "hemi": "lh",
             "name": "pair 1",
             "role": "dipole",
-            "value": 0.7957458447814165,
+            "value": 0.7957458447814171,
             "vertex": 76814
         },
         {
             "hemi": "rh",
             "name": "pair 1",
             "role": "dipole",
-            "value": 0.7957458447814165,
+            "value": 0.7957458447814171,
             "vertex": 80439
         },
         {
             "hemi": "rh",
             "name": "pair 2",
             "role": "dipole",
-            "value": 0.6260412464605237,
+            "value": 0.6260412464605235,
             "vertex": 97091
         },
         {
             "hemi": "rh",
             "name": "pair 2",
             "role": "dipole",
-            "value": 0.6260412464605237,
+            "value": 0.6260412464605235,
             "vertex": 103994
         },
         {
             "hemi": "lh",
             "name": "pair 3",
             "role": "dipole",
-            "value": 0.6061301359686787,
+            "value": 0.6061301359686783,
             "vertex": 59315
         },
         {
             "hemi": "lh",
             "name": "pair 3",
             "role": "dipole",
-            "value": 0.6061301359686787,
+            "value": 0.6061301359686783,
             "vertex": 60601
         },
         {
             "hemi": "lh",
             "name": "pair 4",
             "role": "dipole",
-            "value": 0.5231938517426746,
+            "value": 0.523193851742674,
             "vertex": 34184
         },
         {
             "hemi": "rh",
             "name": "pair 4",
             "role": "dipole",
-            "value": 0.5231938517426746,
+            "value": 0.523193851742674,
             "vertex": 43141
         },
         {
             "hemi": "lh",
             "name": "pair 5",
             "role": "dipole",
-            "value": 0.48285458029425543,
+            "value": 0.4828545802942551,
             "vertex": 98373
         },
         {
             "hemi": "rh",
             "name": "pair 5",
             "role": "dipole",
-            "value": 0.48285458029425543,
+            "value": 0.4828545802942551,
             "vertex": 128165
         }
     ],
