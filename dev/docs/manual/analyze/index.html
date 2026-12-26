@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">MNE Analyze | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/analyze/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="MNE Analyze | MNE-CPP"><meta data-rh="true" name="description" content="MNE Analyze takes MEG and EEG data from the measurement to source estimates on the cortex along the steps of the MNE"><meta data-rh="true" property="og:description" content="MNE Analyze takes MEG and EEG data from the measurement to source estimates on the cortex along the steps of the MNE"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/analyze/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/analyze/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/analyze/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"MNE Analyze","item":"https://mne-cpp.github.io/dev/docs/manual/analyze"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.8ffa2bee.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.aac2ef53.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -260,7 +260,7 @@ coordinates (<code>analyze.forward.compute</code>, a job). It takes the source s
 <code>bem/&lt;subject&gt;-oct-6-src.fif</code> and the subject&#x27;s three-layer solution), the sensors of the measurement opened last and
 the head to MRI transform of the Alignment step (or a <code>-trans.fif</code> or operator opened); <code>analyze.forward.status</code> says
 which. It writes <code>&lt;stem&gt;-meg-eeg-oct-6-fwd.fif</code> next to the measurement and opens it.</p>
-<p><img decoding="async" loading="lazy" alt="The Forward step" src="/dev/assets/images/step-forward-b4ee5c7eb7dfc63e000c03ebb9260a30.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Forward step" src="/dev/assets/images/step-forward-d423aabcbc0db387d20230e360644d3e.png" width="1440" height="900" class="img_ev3q"></p>
 <p>For the MNE sample data (<code>sample_audvis_raw.fif</code>, <code>sample-oct-6-src.fif</code>, the 5120-5120-5120 BEM solution,
 <code>sample_audvis_raw-trans.fif</code>) MNE Analyze keeps the same 3732 and 3766 sources as MNE-Python 1.11, leaves out the same
 366 and 332, and its 366 × 22494 gain matrix equals MNE-Python&#x27;s to 6·10⁻⁶ of the largest entry
@@ -281,7 +281,7 @@ chosen per channel type and the rank of the data (estimated from the data by def
 <p>The step also averages the epochs into an evoked response (<code>analyze.evoked.average</code>, a job), as
 <code>mne.Epochs(...).average()</code> with the tutorial&#x27;s <code>.pick(&quot;meg&quot;)</code> when <strong>Channels</strong> is <code>meg</code>, writes <code>&lt;stem&gt;-ave.fif</code> and
 opens it for the Inverse step.</p>
-<p><img decoding="async" loading="lazy" alt="The Covariance step" src="/dev/assets/images/step-covariance-ea60acdb8d6ef35b4aa698db80ccbc5c.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Covariance step" src="/dev/assets/images/step-covariance-fd0d63fe7b0a0e969dee9cefe561a921.png" width="1440" height="900" class="img_ev3q"></p>
 <p>For events 1 to 4 of the sample data MNE Analyze keeps the same 234 of 289 epochs as MNE-Python (nfree 28313); the 364
 channels of the regularised covariance equal MNE-Python&#x27;s to 4·10⁻⁹, and the empty-room covariance of
 <code>ernoise_raw.fif</code> (305 channels, nfree 65999) to 5·10⁻⁹. On the tutorial&#x27;s epochs (<code>sample_audvis_filt-0-40_raw.fif</code>,
@@ -300,8 +300,8 @@ applies it. For the sample data its 364 channels, 7498 sources and singular valu
 the estimates of the left auditory response peak where MNE-Python&#x27;s do: dSPM at 103.2 ms on vertex 66907 of the left
 superior temporal gyrus (16.46), sLORETA and eLORETA at 104.9 ms on vertex 61817 and MNE at 104.9 ms on vertex 60696,
 both in the bank of the superior temporal sulcus; the dSPM of the fixed operator peaks on vertex 66907 too.</p>
-<p><img decoding="async" loading="lazy" alt="The Inverse step with the dSPM of the left auditory response" src="/dev/assets/images/step-inverse-18f07ab976c7602c752048fa59c2e85f.png" width="1440" height="900" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="The dSPM of the operator made in MNE Analyze: the left superior temporal gyrus at 103 ms" src="/dev/assets/images/cookbook-dspm-7b61f8122515a420833b2d5e3a6d33d7.png" width="900" height="700" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Inverse step with the dSPM of the left auditory response" src="/dev/assets/images/step-inverse-0e41f72336d749d12389df65d90cbf50.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The dSPM of the operator made in MNE Analyze: the left superior temporal gyrus at 103 ms" src="/dev/assets/images/cookbook-dspm-b4f3c0765858129bd6c019b660e7fd61.png" width="900" height="700" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="results">Results<a href="#results" class="hash-link" aria-label="Direct link to Results" title="Direct link to Results" translate="no">​</a></h2>
 <p><strong>Results › Compute Source Estimate</strong> (<code>analyze.results.apply_inverse</code>) applies the inverse operator opened last to a
 condition of the evoked responses opened last, as <code>mne.minimum_norm.apply_inverse</code> does: the mean before the stimulus
@@ -344,7 +344,7 @@ registered spheres (<code>morph-maps/sample-fsaverage-morph.fif</code> when it i
 estimate as <code>-lh.stc</code> and <code>-rh.stc</code> and shows it on fsaverage&#x27;s cortex; the measurement, BEM and alignment of the
 subject it came from are not shown on fsaverage. <code>analyze.morph.show</code> goes back to the subject&#x27;s own estimate and
 forth (undoable). fsaverage has to be in the subjects folder: <code>mne.datasets.fetch_fsaverage(subjects_dir)</code> puts it there.</p>
-<p><img decoding="async" loading="lazy" alt="The Morph step: the dSPM on fsaverage" src="/dev/assets/images/step-morph-0fd8c3ff1f85cc3b563208c703418dc0.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Morph step: the dSPM on fsaverage" src="/dev/assets/images/step-morph-4dae82b01dcb96e6fc339364ee9261bb.png" width="1440" height="900" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="The dSPM of the left auditory response morphed to fsaverage" src="/dev/assets/images/morph-brain-aef5c8220b669782e79530b25e13a096.png" width="900" height="700" class="img_ev3q"></p>
 <p>For the sample data the morph matrix has the same 20484 × 7498 shape, 668249 non-zeros and 17 and 14 smoothing steps
 as MNE-Python&#x27;s, and the morphed dSPM peaks where MNE-Python&#x27;s does: at 101.6 ms on vertex 7718 of fsaverage&#x27;s left
@@ -355,7 +355,7 @@ operator of the sample data; the values agree to 10⁻⁵ of the peak.</p>
 (<code>analyze.movie.export</code>, a job): one frame every step from the start to the end time (the sample nearest each time),
 each with its time in the corner, as numbered PNG frames and an animated PNG (<code>movie.png</code>) that plays them in a loop,
 into a folder next to the evoked responses. The view keeps the time it had.</p>
-<p><img decoding="async" loading="lazy" alt="The Movie step" src="/dev/assets/images/step-movie-1d354ecf5a60c313db6c9ab413566e85.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Movie step" src="/dev/assets/images/step-movie-900f507218b449d0dd8a3eebc93e1404.png" width="1440" height="900" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dipoles">Dipoles<a href="#dipoles" class="hash-link" aria-label="Direct link to Dipoles" title="Direct link to Dipoles" translate="no">​</a></h2>
 <p>The <strong>Dipoles</strong> step fits equivalent current dipoles as <code>mne.fit_dipole(evoked, cov, bem, trans)</code> and MNE-C&#x27;s
 <code>mne_dipole_fit</code> do (<code>analyze.dipoles.fit</code>, a job): one dipole at every sample of a window of a condition&#x27;s evoked
@@ -377,11 +377,11 @@ nearest vertex of the white matter surface with its aparc label, and its distanc
 the inner skull is reported as a placement warning. <code>analyze.dipoles.save</code> writes MNE-C&#x27;s <code>.dip</code> or xfit&#x27;s <code>.bdip</code> (with
 the confidence volume), <code>analyze.dipoles.load</code> reads them, also MNE-Python&#x27;s. Fitting, selecting and loading are undone
 and redone; the session keeps the dipoles.</p>
-<p><img decoding="async" loading="lazy" alt="The Dipoles step: the dipoles of the left auditory N100 in the brain, at the MRI crosshair and over time" src="/dev/assets/images/step-dipoles-fe955c4eb7b4b61ba7be8cbe1a1a0b1b.png" width="1440" height="900" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="The Dipoles step in Dark" src="/dev/assets/images/step-dipoles-dark-5fdd8e2f912ac00755d7011acc5b2195.png" width="1440" height="900" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="The dipoles of the left-ear tones from 70 to 80 ms in the right hemisphere, the best one at 73 ms in a glass bubble" src="/dev/assets/images/dipoles-brain-f3898c8ef89e57cc4b09c33a8a84970e.png" width="900" height="700" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="The best dipole at the MRI crosshair on the right superior temporal gyrus" src="/dev/assets/images/dipoles-mri-7b352c1cb40c5285a1ffeadc6ca6d03c.png" width="900" height="360" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="Goodness of fit and amplitude of the dipoles over time" src="/dev/assets/images/dipoles-courses-eeba27590925b09c1632e457f49df27c.png" width="900" height="520" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Dipoles step: the dipoles of the left auditory N100 in the brain, at the MRI crosshair and over time" src="/dev/assets/images/step-dipoles-8e21147bd95ea3eb1a7bc620e1f5bb98.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Dipoles step in Dark" src="/dev/assets/images/step-dipoles-dark-27ee77d9e85c605f9c1a3c77d630a6ae.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The dipoles of the left-ear tones from 70 to 80 ms in the right hemisphere, the best one at 73 ms in a glass bubble" src="/dev/assets/images/dipoles-brain-b6f19a03355e4deade0d43313b02c94c.png" width="900" height="700" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The best dipole at the MRI crosshair on the right superior temporal gyrus" src="/dev/assets/images/dipoles-mri-2209b49eb8cb348197d3cad077841fe9.png" width="900" height="360" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Goodness of fit and amplitude of the dipoles over time" src="/dev/assets/images/dipoles-courses-6c5cf4aae9314af79804069543ecbf08.png" width="900" height="520" class="img_ev3q"></p>
 <p>For the left and right auditory responses of the sample data from 70 to 80 ms (the tutorial &quot;Source localization with
 equivalent current dipole (ECD) fit&quot;), every dipole lies within 0.11 mm of MNE-Python&#x27;s, its orientation within 0.1°,
 its amplitude within 0.5 %, its goodness of fit within 0.05 % (<code>test_analyze_dipoles</code>). Each tone is answered strongest
@@ -427,8 +427,8 @@ fit of the fields to the data, each dipole&#x27;s share of the goodness of fit i
 the amplitudes and the goodness of fit are those of <code>mne.fit_dipole(evoked, cov, bem, trans, pos=pos, ori=ori)</code>. The
 <strong>Dipole time courses</strong> tile draws the course of each, the inspector the model&#x27;s explained variance. <code>analyze.dipoles.forget</code>
 removes kept dipoles. Keeping, forgetting and refitting are undone and redone.</p>
-<p><img decoding="async" loading="lazy" alt="Two kept dipoles of the left-ear tones from above: the right auditory cortex (blue, fitted to the right temporal channels) and the left one (orange, to the left temporal channels)" src="/dev/assets/images/dipoles-refit-brain-44fc9fed5e3415b88b536981b1e9cfef.png" width="900" height="700" class="img_ev3q"></p>
-<p><img decoding="async" loading="lazy" alt="The two dipoles refitted together over 50 to 150 ms: the right one peaks at 77 ms, the left one at 100 ms" src="/dev/assets/images/dipoles-refit-courses-ed0bb9fe35bd3bd57480f898d2614523.png" width="900" height="520" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Two kept dipoles of the left-ear tones from above: the right auditory cortex (blue, fitted to the right temporal channels) and the left one (orange, to the left temporal channels)" src="/dev/assets/images/dipoles-refit-brain-1e708c1c2bae4ca65b53a1c9294e8445.png" width="900" height="700" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The two dipoles refitted together over 50 to 150 ms: the right one peaks at 77 ms, the left one at 100 ms" src="/dev/assets/images/dipoles-refit-courses-52ce24b73b218935c1ad555791fd66b8.png" width="900" height="520" class="img_ev3q"></p>
 <p>For the sample data the fits to the gradiometers (203 channels) and to the 39 channels of the right or left temporal
 region agree with MNE-Python&#x27;s on the same channels: every dipole within 0.14 mm, its orientation within 1°, its
 amplitude within 1 % of the window&#x27;s largest, its goodness of fit within 0.2 % points; the best dipole of each lies on
