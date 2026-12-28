@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::ConductorModel | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::ConductorModel | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/bem/conductormodel.h"><meta data-rh="true" property="og:description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/bem/conductormodel.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forward Library","item":"https://mne-cpp.github.io/dev/docs/api/fwd/"},{"@type":"ListItem","position":2,"name":"ConductorModel","item":"https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.12d14f31.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.b6284243.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -1304,16 +1304,16 @@ Opaque pointer to the <a class="" href="/dev/docs/api/fwd/conductor-model/"><cod
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fwd_sphere_fieldrd-q-coils-bval-client">fwd_sphere_field(rd, Q, coils, Bval, client)<a href="#fwd_sphere_fieldrd-q-coils-bval-client" class="hash-link" aria-label="Direct link to fwd_sphere_field(rd, Q, coils, Bval, client)" title="Direct link to fwd_sphere_field(rd, Q, coils, Bval, client)" translate="no">​</a></h3>
 <p>Callback: compute the spherical-model magnetic field at coils.</p>
-<p>Matches the fwdFieldFunc signature.</p>
+<p>Skips singular integration points at the sphere origin, at the dipole or on the line segment between them.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
 <p><strong>rd</strong> : <em>const Eigen::Vector3f &amp;</em>
-<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position (3-element array).</p>
+<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position in the coil frame (m).</p>
 </li>
 <li class="">
 <p><strong>Q</strong> : <em>const Eigen::Vector3f &amp;</em>
-<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> components (xyz).</p>
+Current dipole moment (A m).</p>
 </li>
 <li class="">
 <p><strong>coils</strong> : <em><a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> &amp;</em>
@@ -1321,11 +1321,11 @@ MEG coil definitions.</p>
 </li>
 <li class="">
 <p><strong>Bval</strong> : <em>Eigen::Ref&lt; Eigen::VectorXf &gt;</em>
-Output magnetic fields.</p>
+Weighted magnetic fields (T for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>client</strong> : *void **
-Opaque pointer to client data (sphere model origin).</p>
+<a class="" href="/dev/docs/api/math/sphere/"><code>Sphere</code></a> origin in the coil frame (three floats in m).</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>
@@ -1335,12 +1335,12 @@ Opaque pointer to client data (sphere model origin).</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fwd_sphere_field_vecrd-coils-bval-client">fwd_sphere_field_vec(rd, coils, Bval, client)<a href="#fwd_sphere_field_vecrd-coils-bval-client" class="hash-link" aria-label="Direct link to fwd_sphere_field_vec(rd, coils, Bval, client)" title="Direct link to fwd_sphere_field_vec(rd, coils, Bval, client)" translate="no">​</a></h3>
 <p>Callback: compute the spherical-model vector magnetic field at coils.</p>
-<p>Returns one row per cardinal dipole direction (x, y, z). Matches the fwdVecFieldFunc signature.</p>
+<p>Returns one row per cardinal dipole direction (x, y, z). As in <code>fwd_sphere_field()</code>, singular integration points are skipped.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
 <p><strong>rd</strong> : <em>const Eigen::Vector3f &amp;</em>
-<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position (3-element array).</p>
+<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position in the coil frame (m).</p>
 </li>
 <li class="">
 <p><strong>coils</strong> : <em><a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> &amp;</em>
@@ -1348,11 +1348,11 @@ MEG coil definitions.</p>
 </li>
 <li class="">
 <p><strong>Bval</strong> : <em>Eigen::Ref&lt; Eigen::MatrixXf &gt;</em>
-Output fields (3 x ncoil matrix, row-major).</p>
+Gains (3 x ncoil, T/(A m) for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>client</strong> : *void **
-Opaque pointer to client data.</p>
+<a class="" href="/dev/docs/api/math/sphere/"><code>Sphere</code></a> origin in the coil frame (three floats in m).</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>
@@ -1362,16 +1362,16 @@ Opaque pointer to client data.</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fwd_sphere_field_gradrd-q-coils-bval-xgrad-ygrad-zgrad-client">fwd_sphere_field_grad(rd, Q, coils, Bval, xgrad, ygrad, zgrad, client)<a href="#fwd_sphere_field_gradrd-q-coils-bval-xgrad-ygrad-zgrad-client" class="hash-link" aria-label="Direct link to fwd_sphere_field_grad(rd, Q, coils, Bval, xgrad, ygrad, zgrad, client)" title="Direct link to fwd_sphere_field_grad(rd, Q, coils, Bval, xgrad, ygrad, zgrad, client)" translate="no">​</a></h3>
 <p>Callback: compute the spherical-model magnetic field and its position gradient at coils.</p>
-<p>Matches the fwdFieldGradFunc signature.</p>
+<p>At the sphere centre the field vanishes but its position gradient generally does not. As in <code>fwd_sphere_field()</code>, singular integration points are skipped.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
 <p><strong>rd</strong> : <em>const Eigen::Vector3f &amp;</em>
-<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position (3-element array).</p>
+<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> position in the coil frame (m).</p>
 </li>
 <li class="">
 <p><strong>Q</strong> : <em>const Eigen::Vector3f &amp;</em>
-<a class="" href="/dev/docs/api/inv/dipole/"><code>Dipole</code></a> components (xyz).</p>
+Current dipole moment (A m).</p>
 </li>
 <li class="">
 <p><strong>coils</strong> : <em><a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> &amp;</em>
@@ -1379,23 +1379,23 @@ MEG coil definitions.</p>
 </li>
 <li class="">
 <p><strong>Bval</strong> : <em>Eigen::Ref&lt; Eigen::VectorXf &gt;</em>
-Output magnetic fields.</p>
+Weighted magnetic fields (T for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>xgrad</strong> : <em>Eigen::Ref&lt; Eigen::VectorXf &gt;</em>
-Gradient with respect to x.</p>
+Derivative with respect to dipole x (T/m for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>ygrad</strong> : <em>Eigen::Ref&lt; Eigen::VectorXf &gt;</em>
-Gradient with respect to y.</p>
+Derivative with respect to dipole y (T/m for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>zgrad</strong> : <em>Eigen::Ref&lt; Eigen::VectorXf &gt;</em>
-Gradient with respect to z.</p>
+Derivative with respect to dipole z (T/m for magnetometers).</p>
 </li>
 <li class="">
 <p><strong>client</strong> : *void **
-Opaque pointer to client data.</p>
+<a class="" href="/dev/docs/api/math/sphere/"><code>Sphere</code></a> origin in the coil frame (three floats in m).</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>

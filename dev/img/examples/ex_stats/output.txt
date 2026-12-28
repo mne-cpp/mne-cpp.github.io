@@ -13,8 +13,8 @@ ok   one-sample t = scipy (max error 1.77636e-15)
   ok   Holm = closed form
   ok   FDR = mne
   ok   shrinkage LW 0.201822, OAS 0.439324 = sklearn
-  ok   LW covariance row 0 = sklearn (max error 5.55112e-17)
-  ok   OAS covariance row 0 = sklearn (max error 6.93889e-18)
+  ok   LW covariance row 0 = sklearn (max error 1.11022e-16)
+  ok   OAS covariance row 0 = sklearn (max error 1.11022e-16)
   ok   autoSelect returns a 3 x 3 covariance and a method index 0-5
   ok   ledoit_wolf_covariance in float: shrinkage 0.201822
   ok   factor_analysis_covariance: 3 x 1 loadings after 200 iterations
@@ -25,5 +25,5 @@ ok   one-sample t = scipy (max error 1.77636e-15)
   ok   area of the positive lobe 0.09 = 0.09
   ok   half of the peak reached at 0.02 s and left at 0.05 s = 0.02 and 0.05
   ok   half of the signed area reached at 0.03 s = 0.03
-  ok   the planted effect at channel 6, sample 20 is a significant cluster (p 0.00199601); the corners are not
+  ok   the planted effect at channel 6, sample 20 is a significant cluster (p 0.00598802); the corners are not
 All statistics checks passed.

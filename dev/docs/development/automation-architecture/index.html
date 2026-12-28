@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, implemented in parts (the registry, the control channel, the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, implemented in parts (the registry, the control channel, the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.12d14f31.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.b6284243.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -319,7 +319,8 @@ and its result schema, and <code>--progress</code> with <code>add_progress_optio
 <code>fail()</code> (a JSON error with the code of the reader&#x27;s <code>ErrorCode</code> or <code>usage</code>) and
 <code>progress()</code> write them. The information tools (<code>mne_show_fiff</code>, <code>mne_list_proj</code>,
 <code>mne_evoked_data_summary</code>, <code>mne_compare_fif_files</code>, <code>mne_check_eeg_locations</code>,
-<code>mne_list_coil_def</code>, <code>mne_check_surface</code>, <code>mne_show_mna</code>) have <code>--json</code> results;
+<code>mne_list_coil_def</code>, <code>mne_check_surface</code>, <code>mne_show_mna</code>, <code>mne_collect_transforms</code>) and
+<code>mne_change_nave</code> have <code>--json</code> results;
 <code>mne_make_morph_maps</code> reports progress. <code>test_tool_smoke</code> checks every description and
 <code>scripts/validate_tool_descriptions.py</code> validates them against the JSON Schema
 meta-schema in CI. Not yet: <code>run_standalone</code>, the <code>mne</code> dispatcher, <code>--control</code> and

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">HDF5 (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/hdf5/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="HDF5 (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Decision D66, TASK 29 of the 3.0 plan. In place: the HDF5 reader and writer of mne_io (T29.1), the h5io layer and"><meta data-rh="true" property="og:description" content="Decision D66, TASK 29 of the 3.0 plan. In place: the HDF5 reader and writer of mne_io (T29.1), the h5io layer and"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/hdf5/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/hdf5/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/hdf5/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HDF5","item":"https://mne-cpp.github.io/dev/docs/development/hdf5"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.12d14f31.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.b6284243.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -36,8 +36,11 @@ outside the subset below, <code>NotFound</code> for a missing object, <code>Inva
 <p>What MNE-CPP reads or writes unchanged is compared bit for bit with MNE-Python; what it computes from the files on the
 machine the test runs on (averages, applied filters and morphs) by value within a stated relative tolerance, as fitted
 values differ in the last bits between platforms. Every file MNE-CPP writes is read back by MNE-Python
-(<code>make_*_oracle.py --verify</code>, <code>mnecpp_written_oracle.json</code>). EEGLAB files of MATLAB v5 to v7 (not HDF5) are not read
-yet.</p>
+(<code>make_*_oracle.py --verify</code>, <code>mnecpp_written_oracle.json</code>).</p>
+<p>For MATLAB v5 to v7 and v7.3 files, <code>read_mat()</code> selects the reader. On a two-dimensional numeric or logical
+<code>MATLABValue</code>, <code>matrixView()</code> borrows the real values without a copy; keep the variable alive and unchanged while
+using it. <code>toMatrix()</code> returns an independent <code>mne::Matrix&lt;double&gt;</code>. Both preserve MATLAB&#x27;s column-major order:
+<code>matrix[row, column]</code> uses zero-based indices. For complex arrays, <code>imaginary()</code> holds the imaginary parts.</p>
 <p>Where MNE-Python 1.13.2 is wrong, MNE-CPP does it right and the test says so: <code>read_source_estimate</code> sorts the vertices
 of only the first two source spaces (a mixed estimate with unsorted vertices loses its volume rows or fails);
 <code>read_eog_regression</code> leaves <code>info_</code> a dict, so <code>apply()</code> of a model read from a file fails; <code>read_raw_snirf</code> divides
