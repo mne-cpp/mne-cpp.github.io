@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">MNE Scan | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/scan/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="MNE Scan | MNE-CPP"><meta data-rh="true" name="description" content="MNE Scan acquires and processes neurophysiological data in real time: MEG and EEG from amplifiers and MEG systems,"><meta data-rh="true" property="og:description" content="MNE Scan acquires and processes neurophysiological data in real time: MEG and EEG from amplifiers and MEG systems,"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/scan/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/scan/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/scan/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"MNE Scan","item":"https://mne-cpp.github.io/dev/docs/manual/scan"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.aac2ef53.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.12d14f31.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
 <p>MNE Scan acquires and processes neurophysiological data in real time: MEG and EEG from amplifiers and MEG systems,
 fNIRS, and imaging streams such as MRI k-space, real-time fMRI volumes and functional ultrasound frames. It records
 everything to FIFF and stores its setups in MNA projects.</p>
-<p><img decoding="async" loading="lazy" alt="MNE Scan recording the MNE sample data in the MEG/EEG evoked layout" src="/dev/assets/images/record-meg-4d1cabe43e66a387a41f7450cf7cebcb.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="MNE Scan recording the MNE sample data in the MEG/EEG evoked layout" src="/dev/assets/images/record-meg-a3b94cb01d3721e8502334094e457536.png" width="1440" height="900" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-is-built">How it is built<a href="#how-it-is-built" class="hash-link" aria-label="Direct link to How it is built" title="Direct link to How it is built" translate="no">​</a></h2>
 <p>MNE Scan 3.0 consists of two processes:</p>
 <ul>
@@ -73,7 +73,7 @@ SNIRF conversion and write the sidecars. Review opens the first recording; see
 <p>The tools read the live traces and those of the recording opened in Review; MNE Scan changes nothing in a recording,
 so it has none of the editing tools of MNE Browse, and the marker keys (<code>1</code>, <code>2</code>, <code>M</code>) keep adding markers.</p>
 <table><thead><tr><th>Tool</th><th>Key</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Navigate</strong></td><td><code>V</code></td><td>The traces as they are: the wheel scrolls and zooms, a drag moves through what was recorded</td></tr><tr><td><strong>Zoom</strong></td><td><code>Z</code></td><td>A box dragged over the frozen traces zooms into their time and channels; <strong>Back</strong>, <strong>Fit</strong>, <strong>Channels</strong> and <strong>Amplitude</strong> in the context bar; <code>Ctrl+=</code>, <code>Ctrl+−</code>, <code>Ctrl+0</code>, and the wheel with <code>Alt</code> (amplitude) or <code>Ctrl+Shift</code> (channels) also while the traces run</td></tr><tr><td><strong>Measure</strong></td><td>-</td><td>Two cursors on one channel: Δt, ΔA in the unit of the channel, 1/Δt, peak-to-peak and RMS, with <strong>Snap to</strong> peak or zero crossing; chosen with its button, as <code>M</code> adds a note</td></tr><tr><td><strong>Probe</strong></td><td><code>I</code></td><td>The time, channel and value under the pointer</td></tr></tbody></table>
-<p><img decoding="async" loading="lazy" alt="The Measure tool on EEG 001 in the live traces of the sample replay" src="/dev/assets/images/tool-measure-21fb8f91342513691f6983d595b68eac.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Measure tool on EEG 001 in the live traces of the sample replay" src="/dev/assets/images/tool-measure-3546a0bf7443e3d6e9620bb33ef59498.png" width="1440" height="900" class="img_ev3q"></p>
 <p>A view added while you work - e.g. the tab of a further condition of the averages - does not take the focus from the
 view you measure in. <code>tool.&lt;id&gt;</code>, <code>ui.tool.select</code>, <code>ui.tool.readout</code> and <code>ui.tool.apply</code> of the window&#x27;s control
 endpoint do the same for scripts and agents.</p>
@@ -90,13 +90,13 @@ FIFF recording or of a BIDS <code>_electrodes.tsv</code> or <code>_coordsystem.j
 coordinates; additional points refine only its height. The front view looks along the nasion axis. <strong>Sphere</strong> in the
 points list measures distance to the sphere fitted to the other points, not to the displayed template.</p>
 <p><img decoding="async" loading="lazy" alt="The Digitize step after the fiducials: the scalp of fsaverage scaled to them, the stylus over the first HPI coil, the
-next point to take" src="/dev/assets/images/digitize-next-90fd3c97a739e57782dd5416c989c41e.png" width="1440" height="900" class="img_ev3q"></p>
+next point to take" src="/dev/assets/images/digitize-next-0f445acf086b1d467c60c6573e4b2f52.png" width="1440" height="900" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="The Digitize step of MNE Scan: the MNE sample subject digitized by the simulated stylus, fiducials at the nasion and
-the ears, the EEG electrodes and the head shape points on the scalp" src="/dev/assets/images/digitize-60976b00fa5332900a05cd0cbfc8cbf0.png" width="1440" height="900" class="img_ev3q"></p>
+the ears, the EEG electrodes and the head shape points on the scalp" src="/dev/assets/images/digitize-cf3db96cd40debac1d031b587ff5751a.png" width="1440" height="900" class="img_ev3q"></p>
 <p>Once the fiducials and at least three HPI coils are taken, the head position node of the setup (<code>head_position_stream</code>)
 fits the head position with the digitized coils, and the head view shows the MEG helmet where the newest fit puts it.</p>
 <p><img decoding="async" loading="lazy" alt="The cHPI example after the Digitize step: the MEG helmet around the head where the fit with the four digitized coils
-puts it" src="/dev/assets/images/digitize-helmet-1cd102739ca5f7963302e365341f92d2.png" width="1440" height="900" class="img_ev3q"></p>
+puts it" src="/dev/assets/images/digitize-helmet-7a13fdc51163180125e83f6b3b723058.png" width="1440" height="900" class="img_ev3q"></p>
 <p>A recording started then writes the digitization into its measurement info - the fiducials, HPI coils, EEG
 electrodes and head shape points in head coordinates, and the device to head transform of the newest fit made with
 the digitized coils - and saves the digitization beside it as <code>&lt;recording&gt;-dig.fif</code> (<code>sub-01_raw.fif</code> gives

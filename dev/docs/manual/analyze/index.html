@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">MNE Analyze | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/manual/analyze/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="MNE Analyze | MNE-CPP"><meta data-rh="true" name="description" content="MNE Analyze takes MEG and EEG data from the measurement to source estimates on the cortex along the steps of the MNE"><meta data-rh="true" property="og:description" content="MNE Analyze takes MEG and EEG data from the measurement to source estimates on the cortex along the steps of the MNE"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/manual/analyze/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/analyze/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/manual/analyze/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Manual","item":"https://mne-cpp.github.io/dev/docs/manual/intro"},{"@type":"ListItem","position":2,"name":"MNE Analyze","item":"https://mne-cpp.github.io/dev/docs/manual/analyze"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.aac2ef53.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.12d14f31.js" defer="defer"></script>
 <script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
 </head>
 <body>
@@ -185,7 +185,7 @@ each step with its options, generated from the step&#x27;s command:</p>
 The FreeSurfer steps run FreeSurfer&#x27;s programs and need it installed: start MNE Analyze from a shell in which
 <code>$FREESURFER_HOME/SetUpFreeSurfer.sh</code> was sourced. Without it the panel says so and the steps are off; the MNE sample
 subject has every surface they make.</p>
-<p><img decoding="async" loading="lazy" alt="The Anatomy step with the oct-6 source space and the three-layer BEM of the MNE sample subject" src="/dev/assets/images/step-anatomy-0ba25839e327644c9c508caf0c7fc937.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Anatomy step with the oct-6 source space and the three-layer BEM of the MNE sample subject" src="/dev/assets/images/step-anatomy-2e6f0838a6cd0cab647fc801b9118569.png" width="1440" height="900" class="img_ev3q"></p>
 <p>The sources appear on the white matter surface they lie on, and the BEM surfaces as glass around the brain:</p>
 <p><img decoding="async" loading="lazy" alt="The sources of the oct-6 source space on the white matter surface" src="/dev/assets/images/anatomy-source-space-0cb2f06ac3649bad9279fcdd28627adc.png" width="900" height="700" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="The three-layer BEM: scalp, outer skull and inner skull around the white matter surface" src="/dev/assets/images/anatomy-bem-brain-95a1766703f028ec09068943507fec39.png" width="900" height="700" class="img_ev3q"></p>
@@ -197,7 +197,7 @@ table of the skull:</p>
 same 4098 and 2562 sources per hemisphere, the same triangulation, nearest sources and patches; the one- and three-layer
 ico-4 BEM models have the same surfaces, and their solutions agree to 3·10⁻⁸ (entries up to 1.2). The tests
 <code>test_fwd_anatomy_setup</code> and <code>test_analyze_headless</code> check this on every run.</p>
-<p><img decoding="async" loading="lazy" alt="The Anatomy step in Dark" src="/dev/assets/images/anatomy-dark-374d58882d5b0ef29c53e376b150d6d0.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Anatomy step in Dark" src="/dev/assets/images/anatomy-dark-cd53006eb24cd74140d33e43ef061916.png" width="1440" height="900" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="alignment">Alignment<a href="#alignment" class="hash-link" aria-label="Direct link to Alignment" title="Direct link to Alignment" translate="no">​</a></h2>
 <p>The <strong>Alignment</strong> step aligns the head coordinate frame of a measurement with the MRI of the subject, as the cookbook&#x27;s
 section <em>Aligning the coordinate frames</em> and MNE-Python&#x27;s coregistration (<code>mne coreg</code>, <code>mne.coreg.Coregistration</code>) do,
@@ -260,7 +260,7 @@ coordinates (<code>analyze.forward.compute</code>, a job). It takes the source s
 <code>bem/&lt;subject&gt;-oct-6-src.fif</code> and the subject&#x27;s three-layer solution), the sensors of the measurement opened last and
 the head to MRI transform of the Alignment step (or a <code>-trans.fif</code> or operator opened); <code>analyze.forward.status</code> says
 which. It writes <code>&lt;stem&gt;-meg-eeg-oct-6-fwd.fif</code> next to the measurement and opens it.</p>
-<p><img decoding="async" loading="lazy" alt="The Forward step" src="/dev/assets/images/step-forward-d423aabcbc0db387d20230e360644d3e.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Forward step" src="/dev/assets/images/step-forward-5709abfa95bd3e11f92b52fdda69157e.png" width="1440" height="900" class="img_ev3q"></p>
 <p>For the MNE sample data (<code>sample_audvis_raw.fif</code>, <code>sample-oct-6-src.fif</code>, the 5120-5120-5120 BEM solution,
 <code>sample_audvis_raw-trans.fif</code>) MNE Analyze keeps the same 3732 and 3766 sources as MNE-Python 1.11, leaves out the same
 366 and 332, and its 366 × 22494 gain matrix equals MNE-Python&#x27;s to 6·10⁻⁶ of the largest entry
@@ -344,7 +344,7 @@ registered spheres (<code>morph-maps/sample-fsaverage-morph.fif</code> when it i
 estimate as <code>-lh.stc</code> and <code>-rh.stc</code> and shows it on fsaverage&#x27;s cortex; the measurement, BEM and alignment of the
 subject it came from are not shown on fsaverage. <code>analyze.morph.show</code> goes back to the subject&#x27;s own estimate and
 forth (undoable). fsaverage has to be in the subjects folder: <code>mne.datasets.fetch_fsaverage(subjects_dir)</code> puts it there.</p>
-<p><img decoding="async" loading="lazy" alt="The Morph step: the dSPM on fsaverage" src="/dev/assets/images/step-morph-4dae82b01dcb96e6fc339364ee9261bb.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Morph step: the dSPM on fsaverage" src="/dev/assets/images/step-morph-0fd8c3ff1f85cc3b563208c703418dc0.png" width="1440" height="900" class="img_ev3q"></p>
 <p><img decoding="async" loading="lazy" alt="The dSPM of the left auditory response morphed to fsaverage" src="/dev/assets/images/morph-brain-aef5c8220b669782e79530b25e13a096.png" width="900" height="700" class="img_ev3q"></p>
 <p>For the sample data the morph matrix has the same 20484 × 7498 shape, 668249 non-zeros and 17 and 14 smoothing steps
 as MNE-Python&#x27;s, and the morphed dSPM peaks where MNE-Python&#x27;s does: at 101.6 ms on vertex 7718 of fsaverage&#x27;s left
@@ -355,7 +355,7 @@ operator of the sample data; the values agree to 10⁻⁵ of the peak.</p>
 (<code>analyze.movie.export</code>, a job): one frame every step from the start to the end time (the sample nearest each time),
 each with its time in the corner, as numbered PNG frames and an animated PNG (<code>movie.png</code>) that plays them in a loop,
 into a folder next to the evoked responses. The view keeps the time it had.</p>
-<p><img decoding="async" loading="lazy" alt="The Movie step" src="/dev/assets/images/step-movie-900f507218b449d0dd8a3eebc93e1404.png" width="1440" height="900" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="The Movie step" src="/dev/assets/images/step-movie-05327abc7770906fbf93186b8ad1b108.png" width="1440" height="900" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dipoles">Dipoles<a href="#dipoles" class="hash-link" aria-label="Direct link to Dipoles" title="Direct link to Dipoles" translate="no">​</a></h2>
 <p>The <strong>Dipoles</strong> step fits equivalent current dipoles as <code>mne.fit_dipole(evoked, cov, bem, trans)</code> and MNE-C&#x27;s
 <code>mne_dipole_fit</code> do (<code>analyze.dipoles.fit</code>, a job): one dipole at every sample of a window of a condition&#x27;s evoked
