@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::SensorCoilSet | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/fwd/sensor-coil-set/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::SensorCoilSet | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/compute/sensorcoilset.h"><meta data-rh="true" property="og:description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/compute/sensorcoilset.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/fwd/sensor-coil-set/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/sensor-coil-set/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/sensor-coil-set/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forward Library","item":"https://mne-cpp.github.io/dev/docs/api/fwd/"},{"@type":"ListItem","position":2,"name":"SensorCoilSet","item":"https://mne-cpp.github.io/dev/docs/api/fwd/sensor-coil-set"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.9641cc1b.js" defer="defer"></script>
-<script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.841a9682.js" defer></script>
+<script src="/dev/assets/js/main.04eb6b13.js" defer></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -145,7 +145,7 @@ This is the coil type we are interested in.</li>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="static-methods">Static Methods<a href="#static-methods" class="hash-link" aria-label="Direct link to Static Methods" title="Direct link to Static Methods" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="create_eeg_elschs-nch-t">create_eeg_els(chs, nch, t)<a href="#create_eeg_elschs-nch-t" class="hash-link" aria-label="Direct link to create_eeg_els(chs, nch, t)" title="Direct link to create_eeg_els(chs, nch, t)" translate="no">​</a></h3>
-<p>Create a EEG coil set definition using a channel information Change the coordinate frame if so desired.</p>
+<p>Create an EEG electrode set from channel positions in head coordinates.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class="">
@@ -158,12 +158,12 @@ Number of channels.</p>
 </li>
 <li class="">
 <p><strong>t</strong> : <em>const <a class="" href="/dev/docs/api/core/transform/">Transform</a> &amp;</em>
-<a class="" href="/dev/docs/api/core/transform/"><code>Transform</code></a> the points using this.</p>
+Optional transform from head coordinates.</p>
 </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul>
-<li class=""><em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> &gt;</em> — The created meg coil set.</li>
+<li class=""><em>std::unique_ptr&lt; <a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> &gt;</em> — The electrodes in head coordinates or the target frame of <code>t</code>.</li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="read_coil_defsname">read_coil_defs(name)<a href="#read_coil_defsname" class="hash-link" aria-label="Direct link to read_coil_defs(name)" title="Direct link to read_coil_defs(name)" translate="no">​</a></h3>

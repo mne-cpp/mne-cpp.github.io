@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::ConductorModel | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::ConductorModel | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/bem/conductormodel.h"><meta data-rh="true" property="og:description" content="Namespace Forward Library &amp;nbsp;·&amp;nbsp; Source: fwd/bem/conductormodel.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forward Library","item":"https://mne-cpp.github.io/dev/docs/api/fwd/"},{"@type":"ListItem","position":2,"name":"ConductorModel","item":"https://mne-cpp.github.io/dev/docs/api/fwd/conductor-model"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.9641cc1b.js" defer="defer"></script>
-<script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.841a9682.js" defer></script>
+<script src="/dev/assets/js/main.04eb6b13.js" defer></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -154,7 +154,7 @@ Output file.</li>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fwd_bem_specify_elsels">fwd_bem_specify_els(els)<a href="#fwd_bem_specify_elsels" class="hash-link" aria-label="Direct link to fwd_bem_specify_els(els)" title="Direct link to fwd_bem_specify_els(els)" translate="no">​</a></h3>
 <p>Precompute the electrode-specific BEM solution.</p>
-<p>Builds the coil-specific solution matrix for EEG electrodes by multiplying the BEM solution with infinite-medium potentials.</p>
+<p>Projects the contacts onto the scalp in MRI coordinates. Electrodes may be in MRI coordinates or, with a head-to-MRI transform, in head coordinates. When the transform is set, dipoles and position gradients are in head coordinates regardless of the electrode frame; otherwise they are in MRI coordinates.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class=""><strong>els</strong> : *<a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> **
@@ -317,7 +317,7 @@ Integration method (FWD_BEM_LIN_FIELD_SIMPLE, _FERGUSON, or _URANKAR).</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="fwd_bem_specify_coilscoils">fwd_bem_specify_coils(coils)<a href="#fwd_bem_specify_coilscoils" class="hash-link" aria-label="Direct link to fwd_bem_specify_coils(coils)" title="Direct link to fwd_bem_specify_coils(coils)" translate="no">​</a></h3>
 <p>Precompute the coil-specific BEM solution for MEG.</p>
-<p>Builds the coil-specific solution matrix by multiplying the BEM solution with the field coefficients.</p>
+<p>Builds the coil-specific solution matrix by multiplying the BEM solution with the field coefficients. Coils may be in MRI coordinates or, with a head-to-MRI transform, in head coordinates. When the transform is set, supply dipole positions (m) and moments (A m) in head coordinates for either coil frame; position gradients then refer to the head axes. Otherwise the dipoles and gradients are in MRI coordinates.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li class=""><strong>coils</strong> : *<a class="" href="/dev/docs/api/fwd/sensor-coil-set/">SensorCoilSet</a> **

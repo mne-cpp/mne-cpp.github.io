@@ -7,7 +7,7 @@ Line frequency is not defined
 		Average EEG reference (1 x 60) idle
 	Range : 12900 ... 18906  =     42.956 ...    62.955 secs
   ok   SSS basis: 71 internal and 15 external moments, condition 59, origin (-4.2, 16.4, 51.8) mm
-  ok   SSS keeps the internal field (error 4.23e-15) and removes the external one (residual 2.41e-14)
+  ok   SSS keeps the internal field (error 4.33e-15) and removes the external one (residual 2.7e-14)
 	4 projection items activated.
 84 coil definitions read
 	4 projection items activated.

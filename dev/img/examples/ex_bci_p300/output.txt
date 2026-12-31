@@ -1,0 +1,1 @@
+Held out: 5 targets, 15 standards. Frozen: 5 hits, 12 false alarms. Adaptive: 5 hits, 0 false alarms.

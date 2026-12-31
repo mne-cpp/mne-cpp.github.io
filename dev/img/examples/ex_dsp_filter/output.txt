@@ -15,5 +15,5 @@ FIR, window method (firwin), Hamming window, 1983 taps (3.302 s), zero phase (no
   ok   band-pass and notch keep 10 Hz and remove 60 Hz (max error 0.00156096)
   ok   firwin has unit gain at 0 Hz, remez converges, kaiser_beta(60) = 0.1102 (60 - 8.7)
   ok   cheby1 of order 4 in 2 sections, buttord gives order 8, iirnotch removes 60 Hz
-  ok   design_raw_filter designs the band filter and the notch; the JSON round trip keeps every parameter
+  ok   filter_raw_in_place applies the band filter and notch to the selected channel and the JSON round trip keeps every parameter
 All dsp filter checks passed.

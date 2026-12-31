@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Automation Architecture (Design) | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Automation Architecture (Design) | MNE-CPP"><meta data-rh="true" name="description" content="Design for MNE-CPP 3.0, implemented in parts (the registry, the control channel, the"><meta data-rh="true" property="og:description" content="Design for MNE-CPP 3.0, implemented in parts (the registry, the control channel, the"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/development/automation-architecture/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Automation Architecture","item":"https://mne-cpp.github.io/dev/docs/development/automation-architecture"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.9641cc1b.js" defer="defer"></script>
-<script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.841a9682.js" defer></script>
+<script src="/dev/assets/js/main.04eb6b13.js" defer></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -306,24 +306,22 @@ results can be cached and retried.</li>
 </ul>
 </li>
 </ul>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>In place</div><div class="admonitionContent_BuS1"><p><code>CommandLineParser</code> (<code>mne_base</code>), which 83 of the 86 tools parse their command line
-with, answers <code>--describe-json</code> for every tool: a document <code>mne-cpp.tool-description/1</code>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>In place</div><div class="admonitionContent_BuS1"><p>All 87 tools answer <code>--describe-json</code> with a <code>mne-cpp.tool-description/1</code> document
 with the tool&#x27;s name, version, description, <code>effects</code>, whether it writes a <code>--json</code>
 result or <code>--progress json</code> lines, and its options and positional arguments as a JSON
 Schema 2020-12 object (types, defaults, choices, ranges, required ones; <code>x-option</code> or
 <code>x-positional</code> say how each is spelled, <code>x-path</code> whether a path is read or written).
-The three tools with a command line of their own describe it the same way. A tool
+A tool
 declares types with <code>CommandLineValueInfo</code>, its effects with <code>set_effects()</code> (a tool
 that declares none counts as one that writes files), <code>--json</code> with <code>add_json_option()</code>
 and its result schema, and <code>--progress</code> with <code>add_progress_option()</code>; <code>print_result()</code>,
 <code>fail()</code> (a JSON error with the code of the reader&#x27;s <code>ErrorCode</code> or <code>usage</code>) and
-<code>progress()</code> write them. The information tools (<code>mne_show_fiff</code>, <code>mne_list_proj</code>,
-<code>mne_evoked_data_summary</code>, <code>mne_compare_fif_files</code>, <code>mne_check_eeg_locations</code>,
-<code>mne_list_coil_def</code>, <code>mne_check_surface</code>, <code>mne_show_mna</code>, <code>mne_collect_transforms</code>) and
-<code>mne_change_nave</code> have <code>--json</code> results;
-<code>mne_make_morph_maps</code> reports progress. <code>test_tool_smoke</code> checks every description and
-<code>scripts/validate_tool_descriptions.py</code> validates them against the JSON Schema
-meta-schema in CI. Not yet: <code>run_standalone</code>, the <code>mne</code> dispatcher, <code>--control</code> and
+<code>progress()</code> write them. The current Windows build has 44 tools with structured results.
+For example, forward averaging returns normalized weights and reports whether it combined
+gradients. The conversion checks also read back the exported MAT arrays to verify the
+samples, sampling frequency and epoch times. Run the validator against your installation to discover the supported commands.</p><div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#F8F8F2;--prism-background-color:#282A36"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#F8F8F2;background-color:#282A36"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#F8F8F2"><span class="token plain">python scripts/validate_tool_descriptions.py out/Release/bin --list-json</span><br></div></code></pre></div></div><p><code>mne_make_morph_maps</code> reports progress. <code>test_tool_smoke</code> checks every description.
+CI runs the validator with <code>--check-results</code> and the Python <code>jsonschema</code> package to
+check actual fixture outputs against each tool&#x27;s declared result schema. Not yet: <code>run_standalone</code>, the <code>mne</code> dispatcher, <code>--control</code> and
 <code>--mcp</code> per tool, <code>--overwrite</code> everywhere.</p></div></div>
 <p>Only one engine owns a device at a time. Long term, acquisition runs in a process of
 its own and the MNE Scan window attaches to it, so closing or restarting the window

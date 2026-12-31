@@ -1,0 +1,4 @@
+Block 1: r(A) = 0.0424, r(B) = 0.9942; selected B
+Block 2: r(A) = 0.9995, r(B) = -0.0110; selected A
+Block 3: r(A) = 0.0237, r(B) = 0.9943; selected B
+Block 4: r(A) = 0.9994, r(B) = -0.0186; selected A

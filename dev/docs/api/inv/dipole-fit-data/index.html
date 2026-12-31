@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">mne::DipoleFitData | MNE-CPP</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" name="twitter:image" content="https://mne-cpp.github.io/dev/img/mne-cpp-social-card.png"><meta data-rh="true" property="og:url" content="https://mne-cpp.github.io/dev/docs/api/inv/dipole-fit-data/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="mne::DipoleFitData | MNE-CPP"><meta data-rh="true" name="description" content="Namespace Inverse Library &amp;nbsp;·&amp;nbsp; Source: inv/dipolefit/dipolefitdata.h"><meta data-rh="true" property="og:description" content="Namespace Inverse Library &amp;nbsp;·&amp;nbsp; Source: inv/dipolefit/dipolefitdata.h"><link data-rh="true" rel="icon" href="/dev/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://mne-cpp.github.io/dev/docs/api/inv/dipole-fit-data/"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/inv/dipole-fit-data/" hreflang="en"><link data-rh="true" rel="alternate" href="https://mne-cpp.github.io/dev/docs/api/inv/dipole-fit-data/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inverse Library","item":"https://mne-cpp.github.io/dev/docs/api/inv/"},{"@type":"ListItem","position":2,"name":"DipoleFitData","item":"https://mne-cpp.github.io/dev/docs/api/inv/dipole-fit-data"}]}</script><link rel="stylesheet" href="/dev/katex.min.css"><link rel="stylesheet" href="/dev/assets/css/styles.76d4eb5b.css">
-<script src="/dev/assets/js/runtime~main.9641cc1b.js" defer="defer"></script>
-<script src="/dev/assets/js/main.e6b701e5.js" defer="defer"></script>
+<script src="/dev/assets/js/runtime~main.841a9682.js" defer></script>
+<script src="/dev/assets/js/main.04eb6b13.js" defer></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -87,7 +87,7 @@ Standard deviation for EEG channels (V).</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scale_noise_covf-nave">scale_noise_cov(f, nave)<a href="#scale_noise_covf-nave" class="hash-link" aria-label="Direct link to scale_noise_cov(f, nave)" title="Direct link to scale_noise_cov(f, nave)" translate="no">​</a></h3>
 <p>Scale the noise-covariance matrix for a given number of averages.</p>
-<p>Re-decomposes the covariance after scaling by nave_old / nave_new.</p>
+<p>Rescales the active covariance and its eigenvalues by nave_old / nave_new and rebuilds the whitener. Both average counts must be positive.</p>
 <p>Refactored: scale_noise_cov (dipole_fit_setup.c)</p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -107,7 +107,7 @@ Number of averages in the current data.</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="scale_dipole_fit_noise_covf-nave">scale_dipole_fit_noise_cov(f, nave)<a href="#scale_dipole_fit_noise_covf-nave" class="hash-link" aria-label="Direct link to scale_dipole_fit_noise_cov(f, nave)" title="Direct link to scale_dipole_fit_noise_cov(f, nave)" translate="no">​</a></h3>
 <p>Scale dipole-fit noise covariance for a given number of averages.</p>
-<p>Wrapper around <code>scale_noise_cov()</code> called from the dipole-fit pipeline.</p>
+<p>Scales the active covariance as <code>scale_noise_cov()</code> does, unless the noise levels are fixed, in which case the current weighting is kept.</p>
 <p>Refactored: scale_dipole_fit_noise_cov (dipole_fit_setup.c)</p>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -127,8 +127,7 @@ Number of averages.</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="select_dipole_fit_noise_covf-meas-nave-sels">select_dipole_fit_noise_cov(f, meas, nave, sels)<a href="#select_dipole_fit_noise_covf-meas-nave-sels" class="hash-link" aria-label="Direct link to select_dipole_fit_noise_cov(f, meas, nave, sels)" title="Direct link to select_dipole_fit_noise_cov(f, meas, nave, sels)" translate="no">​</a></h3>
 <p>Select and weight the noise-covariance for the active channel set.</p>
-<p>Channels present in the measurement data selection receive unit weight; omitted channels receive a reduced weight.</p>
-<p>When <code>meas</code> is nullptr the function simply scales the noise covariance for nave = 1 (initial setup case).</p>
+<p>Each call starts from the original single-trial covariance. Omitted channels have their noise standard deviation multiplied by 30. Passing a null <code>sels</code> clears any previous weighting. Fixed noise and null <code>meas</code> use nave = 1; otherwise nave must be positive. A failed selection leaves the active covariance and whitener intact.</p>
 <p>Refactored: select_dipole_fit_noise_cov (dipole_fit_setup.c)</p>
 <p><strong>Parameters:</strong></p>
 <ul>

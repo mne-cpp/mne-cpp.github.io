@@ -1,0 +1,8 @@
+Creating tag directory for out/Release/resources/data/MNE-sample-data/MEG/sample/sample_audvis_raw.fif...
+Line frequency is not defined
+	Read a total of 3 projection items:
+		PCA-v1 (1 x 102) idle
+		PCA-v2 (1 x 102) idle
+		PCA-v3 (1 x 102) idle
+Actual rows, predicted columns (left, right): [23, 1], [0, 24].
+Balanced accuracy: 97.92%. Previous-label control: 46/48. One run only.
